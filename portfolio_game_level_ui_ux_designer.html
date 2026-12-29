@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tu Nombre — Game, Level & UI/UX Designer</title>
+
+  <!-- Google Fonts: Inter (texto y títulos) y JetBrains Mono (etiquetas técnicas) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            // Paleta editorial sobria
+            bgDark: '#0F1115',
+            cardDark: '#161920',
+            borderDark: '#262A34',
+            accent: '#E59866', // Ámbar/cobre profesional
+            accentHover: '#D98652',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Transiciones suaves para cambio de tema y pestañas */
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .section-view {
+      animation: fadeIn 0.22s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Scrollbar discreta para el modal de caso de estudio */
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #374151;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+
+<body class="bg-gray-50 text-gray-900 dark:bg-bgDark dark:text-[#F3F4F6] font-sans antialiased selection:bg-accent/30 selection:text-accent">
+
+  <!-- ===================================================================== -->
+  <!-- TOPBAR FIJA (SIEMPRE VISIBLE EN TODAS LAS PESTAÑAS)                   -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-white/85 dark:bg-bgDark/85 border-b border-gray-200 dark:border-borderDark">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+
+      <!-- Logo / Nombre -->
+      <a href="#inicio" class="flex items-center gap-2.5 group focus:outline-none">
+        <span class="w-2.5 h-2.5 rounded-sm bg-accent group-hover:rotate-45 transition-transform"></span>
+        <div class="flex flex-col leading-tight">
+          <span class="font-semibold text-sm sm:text-base tracking-tight">Tu Nombre</span>
+          <span class="font-mono text-[11px] text-gray-500 dark:text-[#9CA3AF] hidden sm:inline">Game · Level · UI/UX</span>
+        </div>
+      </a>
+
+      <!-- Navegación Desktop -->
+      <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-1">
+        <a href="#inicio" data-nav="inicio" class="nav-link px-3 py-2 rounded-lg text-sm font-medium transition-colors">Inicio</a>
+        <a href="#game-design" data-nav="game-design" class="nav-link px-3 py-2 rounded-lg text-sm font-medium transition-colors">Game Design</a>
+        <a href="#level-design" data-nav="level-design" class="nav-link px-3 py-2 rounded-lg text-sm font-medium transition-colors">Level Design</a>
+        <a href="#ui-ux" data-nav="ui-ux" class="nav-link px-3 py-2 rounded-lg text-sm font-medium transition-colors">UI/UX</a>
+        <a href="#sobre-mi" data-nav="sobre-mi" class="nav-link px-3 py-2 rounded-lg text-sm font-medium transition-colors">Sobre mí</a>
+      </nav>
+
+      <!-- Acciones rápidas (Copiar enlace, LinkedIn, CV, Tema) -->
+      <div class="flex items-center gap-2">
+        <!-- Botón copiar enlace directo de la sección actual -->
+        <button id="copySectionLinkBtn" title="Copiar enlace directo a esta sección"
+          class="p-2 rounded-lg border border-gray-200 dark:border-borderDark text-gray-600 dark:text-[#9CA3AF] hover:text-gray-900 dark:hover:text-white hover:border-gray-300 dark:hover:border-gray-600 transition-colors"
+          aria-label="Copiar enlace de esta sección">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+          </svg>
+        </button>
+
+        <!-- LinkedIn -->
+        <a id="topbarLinkedin" href="https://linkedin.com/in/tu-usuario" target="_blank" rel="noopener noreferrer" title="Perfil de LinkedIn"
+          class="hidden sm:inline-flex p-2 rounded-lg border border-gray-200 dark:border-borderDark text-gray-600 dark:text-[#9CA3AF] hover:text-gray-900 dark:hover:text-white hover:border-gray-300 dark:hover:border-gray-600 transition-colors"
+          aria-label="LinkedIn">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+          </svg>
+        </a>
+
+        <!-- Botón Descargar CV -->
+        <button onclick="handleCVDownload()"
+          class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-accent hover:bg-accentHover text-bgDark font-semibold text-xs sm:text-sm transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+          </svg>
+          <span>CV</span>
+        </button>
+
+        <!-- Toggle Modo Oscuro / Claro -->
+        <button id="themeToggleBtn" title="Cambiar tema claro/oscuro"
+          class="p-2 rounded-lg border border-gray-200 dark:border-borderDark text-gray-600 dark:text-[#9CA3AF] hover:text-gray-900 dark:hover:text-white transition-colors"
+          aria-label="Cambiar tema">
+          <!-- Icono Sol (visible en oscuro) -->
+          <svg id="sunIcon" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <!-- Icono Luna (visible en claro) -->
+          <svg id="moonIcon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+
+        <!-- Botón Menú Móvil -->
+        <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg border border-gray-200 dark:border-borderDark text-gray-700 dark:text-gray-200" aria-label="Abrir menú">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menú Desplegable Móvil -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-gray-200 dark:border-borderDark bg-white dark:bg-bgDark px-4 py-3 space-y-1">
+      <a href="#inicio" data-nav="inicio" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium">Inicio</a>
+      <a href="#game-design" data-nav="game-design" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium">Game Design</a>
+      <a href="#level-design" data-nav="level-design" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium">Level Design</a>
+      <a href="#ui-ux" data-nav="ui-ux" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium">UI/UX</a>
+      <a href="#sobre-mi" data-nav="sobre-mi" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium">Sobre mí / CV</a>
+      <div class="pt-2 mt-2 border-t border-gray-200 dark:border-borderDark flex gap-2">
+        <button onclick="handleCVDownload()" class="flex-1 py-2.5 px-3 rounded-lg bg-accent text-bgDark font-semibold text-sm text-center">Descargar CV</button>
+        <a href="https://linkedin.com/in/tu-usuario" target="_blank" rel="noopener noreferrer" class="py-2.5 px-4 rounded-lg border border-gray-200 dark:border-borderDark text-sm font-medium">LinkedIn</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- CONTENEDOR PRINCIPAL DE VISTAS AISLADAS                               -->
+  <!-- ===================================================================== -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14 min-h-[calc(100vh-140px)]">
+
+    <!-- 1. SECCIÓN INICIO (#inicio) -->
+    <section id="view-inicio" class="section-view hidden space-y-14">
+      <!-- Hero Conciso -->
+      <div class="max-w-3xl space-y-5">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-gray-200 dark:border-borderDark bg-white dark:bg-cardDark text-xs font-mono text-gray-600 dark:text-[#9CA3AF]">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span>Disponible para puestos Junior · Próximo lanzamiento en Steam</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl font-bold tracking-tight leading-[1.15]">
+          Junior Game, Level &amp; <span class="text-accent">UI/UX Designer</span>
+        </h1>
+
+        <p class="text-base sm:text-lg text-gray-600 dark:text-[#9CA3AF] leading-relaxed">
+          Diseño experiencias de jugador iterando rápido con <em>playtesting</em> real. Llevo creando y publicando proyectos en <strong>Roblox Studio desde 2018</strong>, trabajo en <strong>Unity y Unreal</strong>, y desarrollo interfaces de principio a fin: desde bocetos hasta su montaje en motor listo para programación.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <a href="#game-design" class="px-5 py-2.5 rounded-lg bg-accent hover:bg-accentHover text-bgDark font-semibold text-sm transition-colors">
+            Explorar casos de estudio
+          </a>
+          <button onclick="handleCVDownload()" class="px-5 py-2.5 rounded-lg border border-gray-300 dark:border-borderDark hover:border-gray-400 dark:hover:border-gray-500 font-medium text-sm transition-colors">
+            Descargar CV (PDF)
+          </button>
+          <a href="#sobre-mi" class="px-4 py-2.5 text-sm font-medium text-gray-600 dark:text-[#9CA3AF] hover:text-accent transition-colors">
+            Sobre mí y contacto →
+          </a>
+        </div>
+      </div>
+
+      <!-- 3 Pilares (Accesos directos a secciones aisladas) -->
+      <div>
+        <div class="flex items-center justify-between mb-5">
+          <h2 class="text-xs font-mono uppercase tracking-wider text-gray-500 dark:text-[#9CA3AF]">Especialidades — Vistas por rol</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <a href="#game-design" class="group p-6 rounded-xl bg-white dark:bg-cardDark border border-gray-200 dark:border-borderDark hover:border-accent/60 transition-all">
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-mono text-xs text-accent">01 / SISTEMAS &amp; GAMEPLAY</span>
+              <span class="text-gray-400 group-hover:text-accent group-hover:translate-x-1 transition-all">→</span>
+            </div>
+            <h3 class="text-lg font-semibold mb-2">Game Design</h3>
+            <p class="text-sm text-gray-600 dark:text-[#9CA3AF] leading-relaxed">
+              Bucles de juego, sistemas de combate, <em>game feel</em> y resolución de problemas reales detectados en <em>playtesting</em>.
+            </p>
+          </a>
+
+          <a href="#level-design" class="group p-6 rounded-xl bg-white dark:bg-cardDark border border-gray-200 dark:border-borderDark hover:border-accent/60 transition-all">
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-mono text-xs text-accent">02 / ESPACIO &amp; RITMO</span>
+              <span class="text-gray-400 group-hover:text-accent group-hover:translate-x-1 transition-all">→</span>
+            </div>
+            <h3 class="text-lg font-semibold mb-2">Level Design</h3>
+            <p class="text-sm text-gray-600 dark:text-[#9CA3AF] leading-relaxed">
+              <em>Greyboxing</em>, líneas de visión, guiado espacial sin texto, flujo de coberturas y ritmo de encuentros.
+            </p>
+          </a>
+
+          <a href="#ui-ux" class="group p-6 rounded-xl bg-white dark:bg-cardDark border border-gray-200 dark:border-borderDark hover:border-accent/60 transition-all">
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-mono text-xs text-accent">03 / INTERFAZ END-TO-END</span>
+              <span class="text-gray-400 group-hover:text-accent group-hover:translate-x-1 transition-all">→</span>
+            </div>
+            <h3 class="text-lg font-semibold mb-2">UI/UX Design</h3>
+            <p class="text-sm text-gray-600 dark:text-[#9CA3AF] leading-relaxed">
+              Bocetos, <em>wireframes</em>, creación de <em>assets</em>, feedback visual accesible e importación en motor lista para programación.
+            </p>
+          </a>
+        </div>
+      </div>
+
+      <!-- Cuadrícula de Proyectos Destacados -->
+      <div>
+        <div class="flex items-end justify-between mb-6">
+          <div>
+            <h2 class="text-xs font-mono uppercase tracking-wider text-gray-500 dark:text-[#9CA3AF] mb-1">Selección principal</h2>
+            <h3 class="text-2xl font-bold tracking-tight">Proyectos Destacados</h3>
+          </div>
+          <span class="text-xs text-gray-500 dark:text-[#9CA3AF] hidden sm:inline">Haz clic en cualquier tarjeta para ver el caso de estudio</span>
+        </div>
+        <div id="grid-featured" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Renderizado dinámicamente desde PROJECTS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SECCIÓN AISLADA: GAME DESIGN (#game-design) -->
+    <section id="view-game-design" class="section-view hidden space-y-10">
+      <div class="border-b border-gray-200 dark:border-borderDark pb-8 max-w-3xl">
+        <span class="font-mono text-xs uppercase tracking-wider text-accent">Sección dedicada · Enlace directo: #game-design</span>
+        <h1 class="text-3xl sm:text-4xl font-bold tracking-tight mt-2 mb-3">Game Design &amp; Gameplay</h1>
+        <p class="text-gray-600 dark:text-[#9CA3AF] leading-relaxed">
+          Diseño de sistemas orientados a la experiencia del jugador, prototipado rápido para validar hipótesis cuanto antes e iteración basada en observación real de <em>playtesting</em>.
+        </p>
+      </div>
+      <div id="grid-game-design" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Renderizado dinámicamente desde PROJECTS -->
+      </div>
+    </section>
+
+    <!-- 3. SECCIÓN AISLADA: LEVEL DESIGN (#level-design) -->
+    <section id="view-level-design" class="section-view hidden space-y-10">
+      <div class="border-b border-gray-200 dark:border-borderDark pb-8 max-w-3xl">
+        <span class="font-mono text-xs uppercase tracking-wider text-accent">Sección dedicada · Enlace directo: #level-design</span>
+        <h1 class="text-3xl sm:text-4xl font-bold tracking-tight mt-2 mb-3">Level Design</h1>
+        <p class="text-gray-600 dark:text-[#9CA3AF] leading-relaxed">
+          Construcción de espacios en <em>greybox</em> enfocados en el ritmo (<em>pacing</em>), <em>golden path</em>, líneas de visión, flujo de combate y narrativa ambiental que guía al jugador sin depender de muros invisibles ni texto.
+        </p>
+      </div>
+      <div id="grid-level-design" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Renderizado dinámicamente desde PROJECTS -->
+      </div>
+    </section>
+
+    <!-- 4. SECCIÓN AISLADA: UI/UX (#ui-ux) -->
+    <section id="view-ui-ux" class="section-view hidden space-y-10">
+      <div class="border-b border-gray-200 dark:border-borderDark pb-8 max-w-3xl">
+        <span class="font-mono text-xs uppercase tracking-wider text-accent">Sección dedicada · Enlace directo: #ui-ux</span>
+        <h1 class="text-3xl sm:text-4xl font-bold tracking-tight mt-2 mb-3">UI/UX Design</h1>
+        <p class="text-gray-600 dark:text-[#9CA3AF] leading-relaxed">
+          Flujo completo <strong>end-to-end</strong>: desde la arquitectura de información, bocetos y <em>wireframes</em> hasta la creación de <em>assets</em> visuales, micro-feedback accesible y montaje directo en motor listo para que programación conecte la lógica.
+        </p>
+      </div>
+      <div id="grid-ui-ux" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Renderizado dinámicamente desde PROJECTS -->
+      </div>
+    </section>
+
+    <!-- 5. SECCIÓN SOBRE MÍ / CV (#sobre-mi) -->
+    <section id="view-sobre-mi" class="section-view hidden space-y-12">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <!-- Presentación -->
+        <div class="lg:col-span-2 space-y-5">
+          <span class="font-mono text-xs uppercase tracking-wider text-accent">Perfil &amp; Trayectoria</span>
+          <h1 class="text-3xl sm:text-4xl font-bold tracking-tight">Sobre mí</h1>
+          <div class="space-y-4 text-gray-600 dark:text-[#9CA3AF] leading-relaxed">
+            <p>
+              Soy estudiante de 4º curso de <strong>Diseño de Videojuegos</strong> y llevo diseñando y publicando experiencias en <strong>Roblox Studio desde 2018</strong>. Haber trabajado durante años frente a jugadores reales me enseñó a no enamorarme de una idea en papel y a iterar rápido cuando algo no se entiende o frena el ritmo.
+            </p>
+            <p>
+              Actualmente estoy cerrando el desarrollo de un proyecto universitario con <strong>lanzamiento en Steam este verano</strong>, donde he sido responsable del diseño del sistema de combate, curación y su interfaz. Mi punto fuerte está en la intersección entre <strong>experiencia de jugador, Level Design y UI/UX end-to-end</strong>, con criterio técnico de sistemas (NavMesh, estados de armas, IA enemiga) para comunicarme con fluidez con programación.
+            </p>
+          </div>
+        </div>
+
+        <!-- Caja de Contacto Directo -->
+        <div class="p-6 rounded-xl bg-white dark:bg-cardDark border border-gray-200 dark:border-borderDark h-fit space-y-4">
+          <h2 class="font-semibold text-base">Contacto directo</h2>
+          <p class="text-sm text-gray-600 dark:text-[#9CA3AF]">
+            Abierto a puestos Junior de Game Design, Level Design o UI/UX (presencial o remoto).
+          </p>
+
+          <div class="space-y-2.5 pt-1">
+            <div class="flex items-center justify-between gap-2 p-2.5 rounded-lg bg-gray-50 dark:bg-bgDark border border-gray-200 dark:border-borderDark">
+              <span id="contactEmail" class="font-mono text-xs truncate">tu.email@ejemplo.com</span>
+              <button onclick="copyText('tu.email@ejemplo.com', 'Email copiado al portapapeles')"
+                class="px-2.5 py-1 rounded bg-gray-200 dark:bg-borderDark hover:bg-accent hover:text-bgDark text-xs font-medium transition-colors shrink-0">
+                Copiar
+              </button>
+            </div>
+
+            <button onclick="handleCVDownload()"
+              class="w-full py-2.5 px-4 rounded-lg bg-accent hover:bg-accentHover text-bgDark font-semibold text-sm transition-colors flex items-center justify-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+              </svg>
+              Descargar CV (PDF)
+            </button>
+
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <a href="https://linkedin.com/in/tu-usuario" target="_blank" rel="noopener noreferrer"
+                class="py-2 px-3 rounded-lg border border-gray-200 dark:border-borderDark hover:border-accent text-center text-xs font-medium transition-colors">
+                LinkedIn ↗
+              </a>
+              <a href="https://tu-usuario.itch.io" target="_blank" rel="noopener noreferrer"
+                class="py-2 px-3 rounded-lg border border-gray-200 dark:border-borderDark hover:border-accent text-center text-xs font-medium transition-colors">
+                Itch.io ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Habilidades y Herramientas -->
+      <div>
+        <h2 class="text-xl font-bold mb-5">Habilidades y Herramientas</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="p-5 rounded-xl bg-white dark:bg-cardDark border border-gray-200 dark:border-borderDark space-y-3">
+            <h3 class="font-mono text-xs uppercase text-accent">Diseño</h3>
+            <ul class="text-sm text-gray-600 dark:text-[#9CA3AF] space-y-1.5">
+              <li>Sistemas de Combate y Gameplay</li>
+              <li>Level Design &amp; Greyboxing</li>
+              <li>Playtesting e Iteración</li>
+              <li>Game Feel / Game Juice</li>
+              <li>Lógica de IA y NavMesh</li>
+            </ul>
+          </div>
+          <div class="p-5 rounded-xl bg-white dark:bg-cardDark border border-gray-200 dark:border-borderDark space-y-3">
+            <h3 class="font-mono text-xs uppercase text-accent">Motores</h3>
+            <ul class="text-sm text-gray-600 dark:text-[#9CA3AF] space-y-1.5">
+              <li>Roblox Studio (desde 2018)</li>
+              <li>Unity (Prototipado y UI)</li>
+              <li>Unreal Engine (Level Design)</li>
+              <li>Prototipado Rápido Asistido</li>
+            </ul>
+          </div>
+          <div class="p-5 rounded-xl bg-white dark:bg-cardDark border border-gray-200 dark:border-borderDark space-y-3">
+            <h3 class="font-mono text-xs uppercase text-accent">UI / UX</h3>
+            <ul class="text-sm text-gray-600 dark:text-[#9CA3AF] space-y-1.5">
+              <li>Wireframing y Flujos de Usuario</li>
+              <li>Creación de Assets e Iconografía</li>
+              <li>Accesibilidad (Color + Forma)</li>
+              <li>Montaje de UI en Motor</li>
+              <li>Figma / Photoshop</li>
+            </ul>
+          </div>
+          <div class="p-5 rounded-xl bg-white dark:bg-cardDark border border-gray-200 dark:border-borderDark space-y-3">
+            <h3 class="font-mono text-xs uppercase text-accent">Documentación</h3>
+            <ul class="text-sm text-gray-600 dark:text-[#9CA3AF] space-y-1.5">
+              <li>GDDs vivos y especificaciones</li>
+              <li>Casos borde (Edge Cases)</li>
+              <li>Mapas 2D Top-Down</li>
+              <li>Notion / Miro / Git básico</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cronología Breve -->
+      <div>
+        <h2 class="text-xl font-bold mb-5">Formación y Experiencia</h2>
+        <div class="space-y-4 border-l-2 border-gray-200 dark:border-borderDark pl-5">
+          <div class="relative">
+            <span class="absolute -left-[27px] top-1.5 w-3 h-3 rounded-full bg-accent"></span>
+            <span class="font-mono text-xs text-gray-500 dark:text-[#9CA3AF]">2025 – 2026 (Lanzamiento Verano)</span>
+            <h3 class="font-semibold text-base">Game &amp; UI Designer — Proyecto Universitario para Steam</h3>
+            <p class="text-sm text-gray-600 dark:text-[#9CA3AF] mt-1">
+              Responsable del diseño del sistema de combate, curación (tanque de mezcla) y HUD. Dirección de sesiones de playtesting e iteración basada en datos de comportamiento.
+            </p>
+          </div>
+          <div class="relative">
+            <span class="absolute -left-[27px] top-1.5 w-3 h-3 rounded-full bg-gray-400 dark:bg-gray-600"></span>
+            <span class="font-mono text-xs text-gray-500 dark:text-[#9CA3AF]">2022 – Presente</span>
+            <h3 class="font-semibold text-base">Grado en Diseño de Videojuegos (4º Curso)</h3>
+            <p class="text-sm text-gray-600 dark:text-[#9CA3AF] mt-1">
+              Formación en diseño de sistemas, niveles, narrativa interactiva, producción en equipo y prototipado en Unity y Unreal Engine.
+            </p>
+          </div>
+          <div class="relative">
+            <span class="absolute -left-[27px] top-1.5 w-3 h-3 rounded-full bg-gray-400 dark:bg-gray-600"></span>
+            <span class="font-mono text-xs text-gray-500 dark:text-[#9CA3AF]">2018 – Presente</span>
+            <h3 class="font-semibold text-base">Diseñador Independiente en Roblox Studio</h3>
+            <p class="text-sm text-gray-600 dark:text-[#9CA3AF] mt-1">
+              Creación de experiencias jugables, niveles, interfaces y prototipos frente a jugadores reales. Iteración continua sobre onboarding y retención.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER DISCRETO                                                       -->
+  <!-- ===================================================================== -->
+  <footer class="border-t border-gray-200 dark:border-borderDark py-8 mt-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500 dark:text-[#9CA3AF]">
+      <p>© <span id="currentYear"></span> Tu Nombre — Portfolio de Game, Level &amp; UI/UX Design.</p>
+      <div class="flex items-center gap-4 font-mono">
+        <a href="#inicio" class="hover:text-accent transition-colors">Inicio</a>
+        <a href="#game-design" class="hover:text-accent transition-colors">Game</a>
+        <a href="#level-design" class="hover:text-accent transition-colors">Level</a>
+        <a href="#ui-ux" class="hover:text-accent transition-colors">UI/UX</a>
+        <a href="#sobre-mi" class="hover:text-accent transition-colors">Contacto</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL DE CASO DE ESTUDIO                                              -->
+  <!-- ===================================================================== -->
+  <div id="caseStudyModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/75 backdrop-blur-sm" role="dialog" aria-modal="true">
+    <div class="relative w-full max-w-4xl max-h-[90vh] flex flex-col rounded-2xl bg-white dark:bg-cardDark border border-gray-200 dark:border-borderDark shadow-2xl overflow-hidden">
+
+      <!-- Cabecera fija del modal -->
+      <div class="flex items-center justify-between gap-4 px-5 sm:px-7 py-4 border-b border-gray-200 dark:border-borderDark bg-white dark:bg-cardDark">
+        <div class="flex items-center gap-2 min-w-0">
+          <span id="modalCategoryTag" class="font-mono text-xs px-2.5 py-0.5 rounded bg-accent/15 text-accent shrink-0"></span>
+          <span id="modalEngineTag" class="font-mono text-xs text-gray-500 dark:text-[#9CA3AF] truncate"></span>
+        </div>
+        <button id="closeModalBtn" class="p-1.5 rounded-lg text-gray-500 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-borderDark transition-colors" aria-label="Cerrar caso de estudio">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Cuerpo desplazable del modal -->
+      <div id="modalBody" class="p-5 sm:p-8 overflow-y-auto custom-scroll space-y-8">
+        <!-- Contenido inyectado dinámicamente -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TOAST DE NOTIFICACIÓN (SIN ALERT)                                     -->
+  <!-- ===================================================================== -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 translate-y-16 opacity-0 pointer-events-none transition-all duration-300 px-4 py-2.5 rounded-lg bg-gray-900 dark:bg-white text-white dark:text-bgDark text-sm font-medium shadow-lg">
+    Enlace copiado
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT: DATOS CENTRALIZADOS Y LÓGICA DE NAVEGACIÓN                -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * =========================================================================
+     * 1. BASE DE DATOS DE PROYECTOS (EDITA SOLO AQUÍ PARA ACTUALIZAR LA WEB)
+     * =========================================================================
+     * - categories: ['game-design'], ['level-design'], ['ui-ux'] (puedes combinar)
+     * - featured: true para que aparezca en la portada (#inicio)
+     * - youtubeId: (opcional) ID de vídeo de YouTube, ej: 'dQw4w9WgXcQ'
+     * - sections: bloques del caso de estudio (título + contenido HTML sencillo)
+     */
+    const PROJECTS = [
+      {
+        id: 'sistema-medicinas-steam',
+        title: 'Sistema de Combate y Tanque de Mezcla',
+        subtitle: 'Proyecto Universitario — Lanzamiento en Steam',
+        categories: ['game-design'],
+        featured: true,
+        role: 'Game Designer (Combate y Sistemas)',
+        engine: 'Unity',
+        year: '2025–2026',
+        duration: '6 meses',
+        thumbnail: 'https://placehold.co/800x450/161920/E59866?text=Sistema+de+Combate+%26+Tanque+de+Mezcla',
+        summary: 'Diagnóstico y rediseño completo del sistema de curación y buffs tras detectar en playtesting que los jugadores ignoraban las medicinas.',
+        youtubeId: '', // Añade aquí el ID de YouTube cuando tengas el vídeo (ej. 'abc123XYZ')
+        mediaNote: 'Espacio reservado para vídeo comparativo (Antes vs. Después del rediseño en playtesting).',
+        sections: [
+          {
+            heading: '1. Contexto y Rol',
+            content: 'En nuestro juego de acción frenética para Steam fui responsable de diseñar el bucle de combate y el sistema de medicinas (consumibles con efectos temporales y un tanque de mezcla activable en momentos críticos).'
+          },
+          {
+            heading: '2. El Problema en Playtesting',
+            content: 'En la primera ronda de pruebas externas observamos un fallo crítico: <strong>casi ningún jugador utilizaba las medicinas</strong>. Completaban el nivel usando únicamente las armas, ignorando una de las mecánicas centrales del juego.'
+          },
+          {
+            heading: '3. Diagnóstico (3 Causas Raíz)',
+            content: `
+              <ul class="list-disc pl-5 space-y-2">
+                <li><strong>Redundancia con la regeneración automática:</strong> Al recuperar el 100% de la vida pasivamente, el jugador nunca sentía urgencia por curarse.</li>
+                <li><strong>Efectos poco perceptibles:</strong> Condiciones muy específicas (ej. "durante 10s, los headshots curan un 20%") pasaban desapercibidas en medio del caos.</li>
+                <li><strong>Exceso de carga cognitiva en la mezcla:</strong> El orden secuencial de las 3 medicinas alteraba el resultado final. En un juego frenético, pararse a calcular fórmulas rompía el ritmo.</li>
+              </ul>
+            `
+          },
+          {
+            heading: '4. Soluciones e Iteración',
+            content: `
+              <ul class="list-disc pl-5 space-y-2">
+                <li><strong>Tope a la regeneración pasiva:</strong> Se amplió el cooldown y se limitó la regeneración automática al 40–50% de la vida máxima.</li>
+                <li><strong>Efectos directos y legibles:</strong> Simplificación a reglas inmediatas (ej. "por cada baja recuperas un 20% de vida").</li>
+                <li><strong>Mezcla acumulativa sin orden:</strong> Ahora el tanque combina las medicinas cargadas sin importar la posición; acumular repetidas potencia el efecto. Activar el tanque consume la mitad de la tolerancia pero anula los efectos secundarios ("botón de emergencia").</li>
+              </ul>
+            `
+          },
+          {
+            heading: '5. Resultado Validado',
+            content: 'En la segunda ronda de playtesting, la gran mayoría de los testers comprendieron el tanque sin explicación externa y lo activaron varias veces por partida de forma natural en los picos de dificultad.'
+          }
+        ]
+      },
+      {
+        id: 'hud-tanque-mezcla-ui',
+        title: 'HUD del Tanque de Mezcla — Feedback en Acción Frenética',
+        subtitle: 'UI/UX End-to-End · Proyecto Steam',
+        categories: ['ui-ux'],
+        featured: true,
+        role: 'UI/UX Designer (End-to-End)',
+        engine: 'Unity + Figma',
+        year: '2025–2026',
+        duration: '2 meses',
+        thumbnail: 'https://placehold.co/800x450/161920/E59866?text=HUD+Tanque+de+Mezcla+%28UI%2FUX%29',
+        summary: 'Diseño e implementación en motor de un HUD capaz de comunicar cargas, sinergias y activación en décimas de segundo sin texto.',
+        youtubeId: '',
+        mediaNote: 'Espacio para secuencia visual: Boceto en papel → Wireframe → Asset final → Montaje en Unity.',
+        sections: [
+          {
+            heading: '1. El Reto de UX',
+            content: 'En un shooter frenético el jugador no puede apartar la vista del centro de la pantalla para leer descripciones. Necesitábamos comunicar qué medicinas lleva cargadas, si hay sinergia por repetición y cuándo el tanque está listo.'
+          },
+          {
+            heading: '2. Decisiones de Feedback y Accesibilidad',
+            content: `
+              <ul class="list-disc pl-5 space-y-2">
+                <li><strong>Doble codificación (Color + Icono):</strong> Cada uno de los 3 huecos del tubo se rellena con el color de la medicina y el icono de su efecto, garantizando lectura incluso con daltonismo.</li>
+                <li><strong>Brillo rítmico de combo:</strong> Cuando hay dos o más medicinas idénticas, sus huecos pulsan al unísono indicando visualmente la potenciación.</li>
+                <li><strong>Confirmación audiovisual:</strong> Al llenarse, el tanque brilla, muestra el prompt "Presiona [X]" y dispara un sonido seco y limpio de disponibilidad.</li>
+              </ul>
+            `
+          },
+          {
+            heading: '3. Proceso End-to-End',
+            content: 'Realicé todo el flujo: bocetos de jerarquía visual, creación de assets vectoriales e iconos desde cero, y montaje completo del Canvas en Unity listo para que programación conectara las variables.'
+          }
+        ]
+      },
+      {
+        id: 'arena-greybox-level',
+        title: 'Arena de Combate en Greybox — Flujo y Coberturas',
+        subtitle: 'Estudio de Level Design · Prototipo',
+        categories: ['level-design'],
+        featured: true,
+        role: 'Level Designer',
+        engine: 'Unreal Engine / Unity',
+        year: '2026',
+        duration: '2 semanas',
+        thumbnail: 'https://placehold.co/800x450/161920/E59866?text=Arena+en+Greybox+%E2%80%94+Level+Design',
+        summary: 'Diseño espacial en bloques grises para resolver el "doorway camping" y guiar al jugador hacia el centro de la arena mediante geometría y luz.',
+        youtubeId: '',
+        mediaNote: 'Espacio para Mapa 2D Top-Down con rutas marcadas y recorrido en vídeo por el greybox.',
+        sections: [
+          {
+            heading: '1. Objetivo del Nivel',
+            content: 'Diseñar un encuentro de 3 a 5 minutos donde el jugador abandone la seguridad de la entrada y rote de forma natural por las coberturas centrales sin usar muros invisibles ni carteles.'
+          },
+          {
+            heading: '2. Líneas de Visión y Golden Path',
+            content: 'Al cruzar el umbral, la composición espacial e iluminación cenital dirigen la mirada hacia el núcleo de la arena. Se eliminaron ángulos de tiro cómodos desde la puerta para evitar el estancamiento en la entrada.'
+          },
+          {
+            heading: '3. Pacing y Trigger de Enemigos',
+            content: 'Se retrasó el despliegue de la primera oleada hasta que el jugador avanza hacia las coberturas iniciales, asegurando que el combate arranque ya dentro del espacio jugable.'
+          },
+          {
+            heading: '4. Cambios tras Playtesting',
+            content: 'Documenta aquí 2 ajustes concretos de geometría (ej. añadir una ruta de flanqueo elevada o abrir una línea de visión bloqueada) que mejoraron el movimiento del jugador.'
+          }
+        ]
+      },
+      {
+        id: 'game-feel-prototipo',
+        title: 'Prototipo de Game Feel y Combate',
+        subtitle: 'Prototipado Rápido Asistido',
+        categories: ['game-design'],
+        featured: true,
+        role: 'Gameplay Designer',
+        engine: 'Unity',
+        year: '2026',
+        duration: '1 semana',
+        thumbnail: 'https://placehold.co/800x450/161920/E59866?text=Prototipo+Game+Feel+%26+Combate',
+        summary: 'Sala de pruebas enfocada exclusivamente en sensaciones de disparo, hitstop, sacudida de cámara y feedback audiovisual sobre dummies.',
+        youtubeId: '',
+        mediaNote: 'Espacio para clip corto (GIF/YouTube) comparando el arma "en crudo" vs. con game feel aplicado.',
+        sections: [
+          {
+            heading: '1. Objetivo del Prototipo',
+            content: 'Validar rápidamente la sensación de impacto de un arma en una sala de pruebas controlada antes de invertir tiempo de producción.'
+          },
+          {
+            heading: '2. Flujo de Prototipado Rápido',
+            content: 'Bloqueo del mapa de pruebas, generación rápida de la lógica base y sockets mediante flujos asistidos, para dedicar el 100% del tiempo al ajuste fino de curvas de cámara, sonidos seleccionados a mano, partículas y tiempos de respuesta.'
+          }
+        ]
+      },
+      {
+        id: 'roblox-experiencias',
+        title: 'Experiencias Publicadas en Roblox Studio (2018–Presente)',
+        subtitle: 'Diseño General, Niveles y Retención',
+        categories: ['game-design', 'level-design'],
+        featured: false,
+        role: 'Game & Level Designer',
+        engine: 'Roblox Studio',
+        year: '2018–Presente',
+        duration: 'Proyectos continuos',
+        thumbnail: 'https://placehold.co/800x450/161920/E59866?text=Roblox+Studio+%282018%E2%80%93Presente%29',
+        summary: 'Años diseñando niveles, bucles de juego y onboarding espacial frente a una audiencia real y exigente.',
+        youtubeId: '',
+        mediaNote: 'Añade aquí capturas de tus mejores mapas en Roblox Studio y métricas reales si las tienes (visitas, tiempo medio de sesión).',
+        sections: [
+          {
+            heading: '1. Aprendizaje con Jugadores Reales',
+            content: 'Publicar en Roblox implica enfrentarse a jugadores que abandonan en los primeros 60 segundos si no entienden qué hacer. Esto moldeó mi enfoque práctico hacia el onboarding espacial y la claridad inmediata.'
+          },
+          {
+            heading: '2. Diseño de Niveles y Onboarding',
+            content: 'Describe aquí un ejemplo concreto de un mapa o lobby que rediseñaste al ver dónde se atascaban o perdían los jugadores.'
+          }
+        ]
+      },
+      {
+        id: 'roblox-ui-onboarding',
+        title: 'Rediseño de Menús y Onboarding en Roblox',
+        subtitle: 'UI/UX Design · Claridad y Jerarquía',
+        categories: ['ui-ux'],
+        featured: false,
+        role: 'UI/UX Designer',
+        engine: 'Roblox Studio',
+        year: '2024–2025',
+        duration: '3 semanas',
+        thumbnail: 'https://placehold.co/800x450/161920/E59866?text=Redise%C3%B1o+UI+%26+Onboarding+Roblox',
+        summary: 'Simplificación de menús saturados y mejora de la jerarquía visual para reducir el abandono en los primeros 2 minutos de partida.',
+        youtubeId: '',
+        mediaNote: 'Espacio ideal para una imagen comparativa: Menú antiguo vs. Menú rediseñado.',
+        sections: [
+          {
+            heading: '1. Problema Detectado',
+            content: 'Los jugadores nuevos se perdían entre botones secundarios antes de entrar a jugar. Faltaba jerarquía visual clara hacia la acción principal.'
+          },
+          {
+            heading: '2. Solución Aplicada',
+            content: 'Reducción de elementos en pantalla, contraste alto en el botón principal de inicio y agrupación lógica de inventario y tienda con iconos propios.'
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. RENDERIZADO DE TARJETAS DE PROYECTOS
+    // =========================================================================
+    const CATEGORY_LABELS = {
+      'game-design': 'Game Design',
+      'level-design': 'Level Design',
+      'ui-ux': 'UI/UX'
+    };
+
+    function createProjectCard(project) {
+      const tagsHtml = project.categories.map(cat =>
+        `<span class="font-mono text-[11px] px-2 py-0.5 rounded bg-accent/15 text-accent">${CATEGORY_LABELS[cat] || cat}</span>`
+      ).join('');
+
+      return `
+        <article onclick="openCaseStudy('${project.id}')"
+          class="group cursor-pointer flex flex-col rounded-xl overflow-hidden bg-white dark:bg-cardDark border border-gray-200 dark:border-borderDark hover:border-accent/70 transition-all hover:-translate-y-0.5 shadow-sm">
+          <div class="relative aspect-video bg-gray-900 overflow-hidden">
+            <img src="${project.thumbnail}" alt="${project.title}"
+              onerror="this.src='https://placehold.co/800x450/161920/9CA3AF?text=Proyecto'"
+              class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300" />
+            <div class="absolute top-3 right-3 px-2 py-0.5 rounded bg-bgDark/80 backdrop-blur-sm font-mono text-[11px] text-gray-200 border border-white/10">
+              ${project.engine}
+            </div>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap gap-1.5">${tagsHtml}</div>
+                <span class="font-mono text-[11px] text-gray-500 dark:text-[#9CA3AF]">${project.year}</span>
+              </div>
+              <h3 class="text-lg font-semibold leading-snug group-hover:text-accent transition-colors">${project.title}</h3>
+              <p class="text-sm text-gray-600 dark:text-[#9CA3AF] line-clamp-2">${project.summary}</p>
+            </div>
+            <div class="pt-3 border-t border-gray-100 dark:border-borderDark flex items-center justify-between text-xs font-medium text-gray-500 dark:text-[#9CA3AF]">
+              <span>${project.role}</span>
+              <span class="text-accent group-hover:translate-x-1 transition-transform">Ver caso →</span>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderAllGrids() {
+      document.getElementById('grid-featured').innerHTML =
+        PROJECTS.filter(p => p.featured).map(createProjectCard).join('');
+
+      document.getElementById('grid-game-design').innerHTML =
+        PROJECTS.filter(p => p.categories.includes('game-design')).map(createProjectCard).join('');
+
+      document.getElementById('grid-level-design').innerHTML =
+        PROJECTS.filter(p => p.categories.includes('level-design')).map(createProjectCard).join('');
+
+      document.getElementById('grid-ui-ux').innerHTML =
+        PROJECTS.filter(p => p.categories.includes('ui-ux')).map(createProjectCard).join('');
+    }
+
+    // =========================================================================
+    // 3. NAVEGACIÓN POR HASH URL (#inicio, #game-design, #level-design, etc.)
+    // =========================================================================
+    const VALID_VIEWS = ['inicio', 'game-design', 'level-design', 'ui-ux', 'sobre-mi'];
+
+    function navigateToHash() {
+      let hash = window.location.hash.replace('#', '').trim();
+      if (!VALID_VIEWS.includes(hash)) {
+        hash = 'inicio';
+      }
+
+      // Mostrar solo la sección activa
+      VALID_VIEWS.forEach(view => {
+        const el = document.getElementById(`view-${view}`);
+        if (el) {
+          el.classList.toggle('hidden', view !== hash);
+        }
+      });
+
+      // Actualizar estado activo en navegación desktop y móvil
+      document.querySelectorAll('[data-nav]').forEach(link => {
+        const isActive = link.getAttribute('data-nav') === hash;
+        link.classList.toggle('text-accent', isActive);
+        link.classList.toggle('bg-accent/10', isActive);
+        link.classList.toggle('text-gray-600', !isActive);
+        link.classList.toggle('dark:text-[#9CA3AF]', !isActive);
+      });
+
+      // Cerrar menú móvil si estaba abierto
+      document.getElementById('mobileMenu').classList.add('hidden');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    window.addEventListener('hashchange', navigateToHash);
+
+    // =========================================================================
+    // 4. MODAL DE CASO DE ESTUDIO
+    // =========================================================================
+    const modal = document.getElementById('caseStudyModal');
+    const modalBody = document.getElementById('modalBody');
+
+    function openCaseStudy(projectId) {
+      const project = PROJECTS.find(p => p.id === projectId);
+      if (!project) return;
+
+      document.getElementById('modalCategoryTag').textContent =
+        project.categories.map(c => CATEGORY_LABELS[c]).join(' · ');
+      document.getElementById('modalEngineTag').textContent = `${project.engine} · ${project.year}`;
+
+      // Bloque multimedia (YouTube si hay ID, o imagen/placeholder comparativo)
+      const mediaHtml = project.youtubeId
+        ? `<div class="aspect-video rounded-xl overflow-hidden bg-black border border-gray-200 dark:border-borderDark">
+             <iframe class="w-full h-full" src="https://www.youtube.com/embed/${project.youtubeId}" title="${project.title}" frameborder="0" allowfullscreen></iframe>
+           </div>`
+        : `<div class="rounded-xl overflow-hidden border border-gray-200 dark:border-borderDark bg-gray-100 dark:bg-bgDark">
+             <img src="${project.thumbnail}" alt="${project.title}" class="w-full aspect-video object-cover" />
+             <p class="px-4 py-2.5 text-xs font-mono text-gray-500 dark:text-[#9CA3AF] border-t border-gray-200 dark:border-borderDark">
+               [Media] ${project.mediaNote}
+             </p>
+           </div>`;
+
+      // Bloques de texto del caso de estudio
+      const sectionsHtml = project.sections.map(sec => `
+        <div class="space-y-2">
+          <h3 class="text-base sm:text-lg font-semibold text-gray-900 dark:text-white">${sec.heading}</h3>
+          <div class="text-sm sm:text-base text-gray-600 dark:text-[#9CA3AF] leading-relaxed">${sec.content}</div>
+        </div>
+      `).join('');
+
+      modalBody.innerHTML = `
+        <div class="space-y-2">
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">${project.title}</h2>
+          <p class="text-sm font-mono text-gray-500 dark:text-[#9CA3AF]">${project.subtitle}</p>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 p-4 rounded-xl bg-gray-50 dark:bg-bgDark border border-gray-200 dark:border-borderDark text-xs">
+          <div><span class="block font-mono text-gray-400 mb-0.5">ROL</span><span class="font-medium">${project.role}</span></div>
+          <div><span class="block font-mono text-gray-400 mb-0.5">MOTOR</span><span class="font-medium">${project.engine}</span></div>
+          <div><span class="block font-mono text-gray-400 mb-0.5">DURACIÓN</span><span class="font-medium">${project.duration}</span></div>
+          <div><span class="block font-mono text-gray-400 mb-0.5">AÑO</span><span class="font-medium">${project.year}</span></div>
+        </div>
+
+        ${mediaHtml}
+
+        <div class="space-y-6 pt-2">
+          ${sectionsHtml}
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCaseStudy() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('closeModalBtn').addEventListener('click', closeCaseStudy);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeCaseStudy();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeCaseStudy();
+    });
+
+    // =========================================================================
+    // 5. UTILIDADES: COPIAR ENLACE, TEMA OSCURO/CLARO, CV Y TOAST
+    // =========================================================================
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.remove('translate-y-16', 'opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-16', 'opacity-0');
+      }, 2400);
+    }
+
+    function copyText(text, successMsg) {
+      try {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = text;
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        showToast(successMsg);
+      } catch (err) {
+        showToast('No se pudo copiar automáticamente');
+      }
+    }
+
+    document.getElementById('copySectionLinkBtn').addEventListener('click', () => {
+      const currentHash = window.location.hash || '#inicio';
+      const fullUrl = `${window.location.origin}${window.location.pathname}${currentHash}`;
+      copyText(fullUrl, `Enlace directo (${currentHash}) copiado`);
+    });
+
+    function handleCVDownload() {
+      // Sustituye esto por window.open('tu-cv.pdf', '_blank') cuando subas tu PDF
+      showToast('Conecta aquí el enlace a tu archivo CV en PDF');
+    }
+
+    // Menú móvil
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    });
+
+    // Toggle Modo Oscuro / Claro
+    document.getElementById('themeToggleBtn').addEventListener('click', () => {
+      const htmlEl = document.documentElement;
+      const isDark = htmlEl.classList.toggle('dark');
+      try { localStorage.setItem('portfolio-theme', isDark ? 'dark' : 'light'); } catch (e) {}
+    });
+
+    // Inicialización al cargar
+    window.addEventListener('DOMContentLoaded', () => {
+      try {
+        const savedTheme = localStorage.getItem('portfolio-theme');
+        if (savedTheme === 'light') document.documentElement.classList.remove('dark');
+      } catch (e) {}
+
+      document.getElementById('currentYear').textContent = new Date().getFullYear();
+      renderAllGrids();
+      navigateToHash();
+    });
+  </script>
+</body>
+</html>
