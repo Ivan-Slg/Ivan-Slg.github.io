@@ -258,23 +258,38 @@
     /* =========================================================================
        6. CARDS, SOFTWARE TOOL CHIPS & VIEW TRANSITIONS
        ========================================================================= */
-    .project-card {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-color);
-      transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), border-color 140ms ease;
-    }
-    .project-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--accent);
-    }
-
+    .project-card,
     .discipline-block {
       background-color: var(--bg-surface);
       border: 1px solid var(--border-color);
-      transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), border-color 140ms ease;
+      transform-style: preserve-3d;
+      will-change: transform, box-shadow;
+      transition:
+        transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 140ms ease,
+        box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1);
     }
+
+    .project-card.is-tilting,
+    .discipline-block.is-tilting {
+      transition: border-color 140ms ease;
+    }
+
+    .project-card:hover {
+      border-color: var(--card-accent, var(--accent));
+      box-shadow: 6px 6px 0px var(--card-accent, var(--accent));
+    }
+
     .discipline-block:hover {
-      transform: translateY(-2px);
+      border-color: var(--card-accent, var(--accent));
+      box-shadow: 6px 6px 0px var(--card-accent, var(--accent));
+    }
+
+    .project-card:active,
+    .discipline-block:active {
+      transform: perspective(900px) translate3d(2px, 2px, 0) scale(0.99) !important;
+      box-shadow: 2px 2px 0px var(--card-accent, var(--accent)) !important;
+      transition: transform 80ms ease, box-shadow 80ms ease;
     }
 
     /* Software Tool Card / Chip */
@@ -461,7 +476,7 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end border-b border-grid pb-12">
         <div class="lg:col-span-8 space-y-6">
           <h1 class="font-display font-bold text-4xl sm:text-6xl lg:text-7xl uppercase tracking-tight leading-[0.98]">
-            DESIGNING PLAYER<br />EXPERIENCES THAT<br />HOLD UP UNDER FIRE.
+            MAKING GAMES<br />TICK, LOOK,<br />AND FEEL GOOD.
           </h1>
 
           <p class="text-base sm:text-lg text-muted max-w-2xl leading-relaxed">
@@ -490,7 +505,7 @@
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
           <!-- Game Design Block (Electric Blue) -->
-          <a href="#game-design" class="discipline-block p-6 flex flex-col justify-between space-y-6 group hover:border-[var(--col-gd)]">
+          <a href="#game-design" style="--card-accent: var(--col-gd);" class="discipline-block p-6 flex flex-col justify-between space-y-6 group">
             <div class="space-y-3">
               <div class="flex items-center justify-between">
                 <span class="font-mono text-xs font-bold uppercase tracking-wider px-2 py-0.5 bg-[#1B45F5] dark:bg-[#2D5BFF] text-white">GD // 01</span>
@@ -505,7 +520,7 @@
           </a>
 
           <!-- Level Design Block (Acid Green) -->
-          <a href="#level-design" class="discipline-block p-6 flex flex-col justify-between space-y-6 group hover:border-[var(--col-ld)]">
+          <a href="#level-design" style="--card-accent: var(--col-ld);" class="discipline-block p-6 flex flex-col justify-between space-y-6 group">
             <div class="space-y-3">
               <div class="flex items-center justify-between">
                 <span class="font-mono text-xs font-bold uppercase tracking-wider px-2 py-0.5 bg-[#009E3E] text-white dark:bg-[#26FF6A] dark:text-[#0A0A0B]">LD // 02</span>
@@ -520,7 +535,7 @@
           </a>
 
           <!-- UI/UX Block (Electric Pink) -->
-          <a href="#ui-ux" class="discipline-block p-6 flex flex-col justify-between space-y-6 group hover:border-[var(--col-ui)]">
+          <a href="#ui-ux" style="--card-accent: var(--col-ui);" class="discipline-block p-6 flex flex-col justify-between space-y-6 group">
             <div class="space-y-3">
               <div class="flex items-center justify-between">
                 <span class="font-mono text-xs font-bold uppercase tracking-wider px-2 py-0.5 bg-[#D400BE] text-white dark:bg-[#FF00E5] dark:text-[#0A0A0B]">UI // 03</span>
@@ -664,11 +679,11 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2">
             <div class="p-3.5 surface border border-grid space-y-1">
               <span class="block font-mono text-[10px] text-muted uppercase tracking-widest">LOCATION</span>
-              <span class="block font-mono text-xs font-bold uppercase tracking-wider text-[var(--text-primary)]">Spain (CET)</span>
-            </div>
+          <!-- Availability & Profile Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
             <div class="p-3.5 surface border border-grid space-y-1">
-              <span class="block font-mono text-[10px] text-muted uppercase tracking-widest">TARGET ROLES</span>
-              <span class="block font-mono text-xs font-bold uppercase tracking-wider text-[var(--text-primary)]">Junior Game · Level · UI/UX</span>
+              <span class="block font-mono text-[10px] text-muted uppercase tracking-widest">LOCATION</span>
+              <span class="block font-mono text-xs font-bold uppercase tracking-wider text-[var(--text-primary)]">Spain (CET)</span>
             </div>
             <div class="p-3.5 surface border border-grid space-y-1">
               <span class="block font-mono text-[10px] text-muted uppercase tracking-widest">WORK FORMAT</span>
@@ -858,7 +873,7 @@
         period: '2023 – 2027',
         title: 'Interactive Products Design',
         organization: 'U-Tad (University of Technology & Digital Art)',
-        role: 'Game, Level & UI/UX Focus',
+        role: 'Game Design',
         summary: 'Undergraduate degree centered on game systems architecture, spatial level greyboxing, rapid prototyping, and cross-disciplinary production pipelines.',
         highlights: [
           'Built playable combat, level design, and interface prototypes across Unity and Unreal Engine 5.',
@@ -869,9 +884,10 @@
       },
       {
         period: '2018 – PRESENT',
-        title: 'Independent Roblox Developer & QA Tester',
+        title: 'Independent Roblox Developer',
         organization: 'Roblox Studio (Live Experiences)',
-        role: 'Game, Level, 3D & UI Designer',
+        role: 'Game · Map · 3D · UI · Graphic Designer',
+        fullRoles: 'Game Designer · Map Designer · 3D Artist · UI Designer · Graphic Designer',
         summary: 'Started developing games in Roblox in 2018, managing full production cycles of independent projects from initial concept to live technical implementation.',
         highlights: [
           'Designed and built 3D environments and game assets for Roblox Studio using Blender.',
@@ -879,7 +895,11 @@
           'Participated as a QA Tester on external projects, delivering actionable feedback from a Game Designer perspective.',
           'Developed a deep understanding of player psychology and visual feedback through live community feedback and game analytics.'
         ],
-        tools: ['Roblox Studio', 'Blender', 'Figma', 'Adobe XD', 'Notion']
+        tools: ['Roblox Studio', 'Blender', 'Figma', 'Adobe XD', 'Notion'],
+        // Replace with your live Roblox profile or individual published game URLs
+        links: [
+          { label: 'Published Roblox Games', url: 'https://www.roblox.com/' }
+        ]
       }
     ];
 
@@ -1133,6 +1153,7 @@
       const meta = DISCIPLINE_META[project.category] || DISCIPLINE_META['game-design'];
       return `
         <article onclick="openCaseStudy('${project.id}')"
+          style="--card-accent: ${meta.colorVar};"
           class="project-card cursor-pointer flex flex-col justify-between overflow-hidden group"
           tabindex="0"
           onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCaseStudy('${project.id}');}">
@@ -1193,6 +1214,46 @@
       if (uiEl) {
         uiEl.innerHTML = PROJECTS.filter(p => p.category === 'ui-ux').map(renderProjectCard).join('');
       }
+      bindCardTilt3D();
+    }
+
+    /**
+     * Tactile Marathon-style 3D tilt + dynamic offset shadow on interactive cards
+     */
+    function bindCardTilt3D() {
+      const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const hasFinePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+      if (prefersReducedMotion || !hasFinePointer) return;
+
+      const cards = document.querySelectorAll('.discipline-block, .project-card');
+      cards.forEach(card => {
+        if (card.dataset.tiltBound === 'true') return;
+        card.dataset.tiltBound = 'true';
+
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width;
+          const y = (e.clientY - rect.top) / rect.height;
+
+          const maxTilt = 5.5;
+          const rotateY = (x - 0.5) * (maxTilt * 2);
+          const rotateX = (0.5 - y) * (maxTilt * 2);
+
+          // Crisp hard-edged shadow shifts slightly opposite to cursor tilt
+          const shadowX = Math.round(6 - (x - 0.5) * 6);
+          const shadowY = Math.round(6 - (y - 0.5) * 6);
+
+          card.classList.add('is-tilting');
+          card.style.transform = `perspective(900px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translate3d(-2px, -3px, 0)`;
+          card.style.boxShadow = `${shadowX}px ${shadowY}px 0px var(--card-accent, var(--accent))`;
+        });
+
+        card.addEventListener('mouseleave', () => {
+          card.classList.remove('is-tilting');
+          card.style.transform = '';
+          card.style.boxShadow = '';
+        });
+      });
     }
 
     function renderNewsTicker() {
@@ -1280,16 +1341,28 @@
       }).join('');
 
       const current = EXPERIENCE[activeExperienceIndex];
+      const linksMarkup = (current.links && current.links.length)
+        ? `<div class="flex flex-wrap items-center gap-2 pt-1">
+            ${current.links.map(link => `
+              <a href="${link.url}" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 px-3.5 py-2 accent-bg font-mono text-[11px] font-bold uppercase tracking-wider hover:opacity-90">
+                <span>${link.label}</span>
+                <span>↗</span>
+              </a>
+            `).join('')}
+          </div>`
+        : '';
+
       detailEl.innerHTML = `
         <div class="space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-grid pb-3">
-            <div>
+          <div class="flex flex-col gap-2 border-b border-grid pb-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="font-mono text-[10px] uppercase tracking-widest text-muted">${current.period} // ${current.organization}</span>
-              <h3 class="font-display font-bold text-xl sm:text-2xl uppercase tracking-tight mt-0.5">${current.title}</h3>
             </div>
-            <span class="px-2.5 py-1 border border-grid bg-[var(--bg-base)] font-mono text-[10px] uppercase tracking-wider text-muted">
-              ${current.role}
-            </span>
+            <h3 class="font-display font-bold text-xl sm:text-2xl uppercase tracking-tight">${current.title}</h3>
+            <div class="font-mono text-[11px] uppercase tracking-wider text-muted">
+              ${current.fullRoles || current.role}
+            </div>
           </div>
 
           <p class="text-sm sm:text-base text-muted leading-relaxed">
@@ -1299,6 +1372,8 @@
           <ul class="space-y-2 text-sm text-muted leading-relaxed list-disc pl-5">
             ${current.highlights.map(point => `<li>${point}</li>`).join('')}
           </ul>
+
+          ${linksMarkup}
         </div>
 
         <div class="pt-4 border-t border-grid flex flex-wrap items-center gap-1.5">
