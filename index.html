@@ -243,7 +243,7 @@
     .ticker-track {
       display: inline-flex;
       width: max-content;
-      animation: marathonMarquee 28s linear infinite;
+      animation: marathonMarquee 52s linear infinite;
     }
 
     .ticker-wrapper:hover .ticker-track {
@@ -347,18 +347,8 @@
 
       <!-- Right Utility Actions -->
       <div class="flex items-center gap-2 shrink-0">
-        <!-- Copy Direct Section Link Button -->
-        <button id="copySectionLinkBtn" title="Copy direct link to this section"
-          class="h-9 px-2.5 sm:px-3 border border-grid hover:border-[var(--accent)] flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-muted hover:text-[var(--text-primary)] transition-colors"
-          aria-label="Copy direct section link">
-          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="square" stroke-linejoin="miter" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
-          </svg>
-          <span id="copyBtnLabel" class="hidden lg:inline">LINK</span>
-        </button>
-
         <!-- LinkedIn Icon Link -->
-        <a id="topLinkedinLink" href="https://linkedin.com/in/ivan-slg" target="_blank" rel="noopener noreferrer" title="LinkedIn Profile"
+        <a id="topLinkedinLink" href="https://www.linkedin.com/in/iv%C3%A1n-salgado-iglesias-359281440/" target="_blank" rel="noopener noreferrer" title="LinkedIn Profile"
           class="hidden sm:inline-flex h-9 w-9 items-center justify-center border border-grid hover:border-[var(--accent)] text-muted hover:text-[var(--text-primary)] transition-colors"
           aria-label="LinkedIn">
           <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
@@ -367,7 +357,7 @@
         </a>
 
         <!-- ArtStation Icon Link (Geometric Triangle-A SVG) -->
-        <a id="topArtstationLink" href="https://www.artstation.com/ivan-slg" target="_blank" rel="noopener noreferrer" title="ArtStation Portfolio"
+        <a id="topArtstationLink" href="https://www.artstation.com/ivanslg" target="_blank" rel="noopener noreferrer" title="ArtStation Portfolio"
           class="hidden sm:inline-flex h-9 w-9 items-center justify-center border border-grid hover:border-[var(--accent)] text-muted hover:text-[var(--text-primary)] transition-colors"
           aria-label="ArtStation">
           <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
@@ -414,8 +404,8 @@
       <a href="#about" data-nav="about" class="mobile-nav-tab block px-3 py-2.5 font-mono text-xs font-medium uppercase tracking-wider">04 // About</a>
       <div class="pt-3 mt-3 border-t border-grid grid grid-cols-3 gap-2">
         <button onclick="handleCVDownload()" class="py-2.5 px-2 accent-bg font-mono text-[11px] font-bold uppercase tracking-wider text-center">CV ↓</button>
-        <a id="mobLinkedinLink" href="https://linkedin.com/in/ivan-slg" target="_blank" rel="noopener noreferrer" class="py-2.5 px-2 border border-grid font-mono text-[11px] uppercase tracking-wider text-center">LinkedIn ↗</a>
-        <a id="mobArtstationLink" href="https://www.artstation.com/ivan-slg" target="_blank" rel="noopener noreferrer" class="py-2.5 px-2 border border-grid font-mono text-[11px] uppercase tracking-wider text-center">ArtStation ↗</a>
+        <a id="mobLinkedinLink" href="https://www.linkedin.com/in/iv%C3%A1n-salgado-iglesias-359281440/" target="_blank" rel="noopener noreferrer" class="py-2.5 px-2 border border-grid font-mono text-[11px] uppercase tracking-wider text-center">LinkedIn ↗</a>
+        <a id="mobArtstationLink" href="https://www.artstation.com/ivanslg" target="_blank" rel="noopener noreferrer" class="py-2.5 px-2 border border-grid font-mono text-[11px] uppercase tracking-wider text-center">ArtStation ↗</a>
       </div>
     </div>
   </header>
@@ -442,11 +432,6 @@
       <!-- Marathon-style Bold Hero -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end border-b border-grid pb-12">
         <div class="lg:col-span-8 space-y-6">
-          <div class="inline-flex items-center gap-2.5 px-3 py-1 border border-grid surface font-mono text-[11px] uppercase tracking-widest text-muted">
-            <span class="w-2 h-2 bg-[#26FF6A]"></span>
-            <span>GAME DESIGN · LEVEL DESIGN · UI/UX</span>
-          </div>
-
           <h1 class="font-display font-bold text-4xl sm:text-6xl lg:text-7xl uppercase tracking-tight leading-[0.98]">
             DESIGNING PLAYER<br />EXPERIENCES THAT<br />HOLD UP UNDER FIRE.
           </h1>
@@ -543,7 +528,7 @@
     <!-- 2. GAME DESIGN VIEW (#game-design) — ELECTRIC BLUE ACCENT           -->
     <!-- =================================================================== -->
     <section id="view-game-design" class="section-view hidden space-y-10">
-      <div class="border-b-2 accent-border pb-8 flex flex-col md:flex-row md:items-end justify-between gap-6">
+      <div class="border-b-2 accent-border pb-8">
         <div class="max-w-3xl space-y-3">
           <div class="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-widest accent-text">
             <span>// 01</span>
@@ -554,9 +539,6 @@
             Combat loops, player-facing mechanics, and live iteration. I use rapid prototyping to validate feel and rules early, then refine through structured playtesting and clear engineering specs.
           </p>
         </div>
-        <div class="font-mono text-xs text-muted uppercase tracking-wider shrink-0">
-          DIRECT URL: <span class="accent-text font-bold">#game-design</span>
-        </div>
       </div>
 
       <div id="grid-game-design" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
@@ -566,7 +548,7 @@
     <!-- 3. LEVEL DESIGN VIEW (#level-design) — ACID GREEN ACCENT            -->
     <!-- =================================================================== -->
     <section id="view-level-design" class="section-view hidden space-y-10">
-      <div class="border-b-2 accent-border pb-8 flex flex-col md:flex-row md:items-end justify-between gap-6">
+      <div class="border-b-2 accent-border pb-8">
         <div class="max-w-3xl space-y-3">
           <div class="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-widest accent-text">
             <span>// 02</span>
@@ -577,9 +559,6 @@
             Spatial composition, combat pacing, and player flow. Solving behavioral bottlenecks with pure geometry, lighting contrast, and encounter triggers before relying on text or artificial blockers.
           </p>
         </div>
-        <div class="font-mono text-xs text-muted uppercase tracking-wider shrink-0">
-          DIRECT URL: <span class="accent-text font-bold">#level-design</span>
-        </div>
       </div>
 
       <div id="grid-level-design" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
@@ -589,7 +568,7 @@
     <!-- 4. UI/UX VIEW (#ui-ux) — ELECTRIC PINK ACCENT                       -->
     <!-- =================================================================== -->
     <section id="view-ui-ux" class="section-view hidden space-y-10">
-      <div class="border-b-2 accent-border pb-8 flex flex-col md:flex-row md:items-end justify-between gap-6">
+      <div class="border-b-2 accent-border pb-8">
         <div class="max-w-3xl space-y-3">
           <div class="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-widest accent-text">
             <span>// 03</span>
@@ -599,9 +578,6 @@
           <p class="text-base text-muted leading-relaxed">
             End-to-end interface craft: from information architecture and paper sketches to custom vector assets, accessible feedback loops, and engine-ready Canvas/UI assembly for programmers.
           </p>
-        </div>
-        <div class="font-mono text-xs text-muted uppercase tracking-wider shrink-0">
-          DIRECT URL: <span class="accent-text font-bold">#ui-ux</span>
         </div>
       </div>
 
@@ -632,7 +608,6 @@
         <div class="lg:col-span-4 p-6 surface border border-grid space-y-5 h-fit">
           <div class="flex items-center justify-between border-b border-grid pb-3">
             <span class="font-mono text-xs font-bold uppercase tracking-widest">DIRECT CONTACT</span>
-            <span class="w-2 h-2 bg-[#26FF6A]"></span>
           </div>
 
           <p class="text-sm text-muted">
@@ -641,7 +616,7 @@
 
           <div class="space-y-2.5">
             <div class="flex items-center justify-between gap-2 p-2.5 border border-grid bg-[var(--bg-base)]">
-              <span id="aboutEmailText" class="font-mono text-xs truncate">ivan.slg@example.com</span>
+              <span id="aboutEmailText" class="font-mono text-xs truncate">ivan.salgado@outlook.es</span>
               <button onclick="copyText(PROFILE.email, 'EMAIL COPIED')"
                 class="px-2.5 py-1 border border-grid hover:border-[var(--accent)] font-mono text-[11px] uppercase tracking-wider shrink-0 transition-colors">
                 COPY
@@ -653,11 +628,11 @@
             </button>
 
             <div class="grid grid-cols-2 gap-2 pt-1">
-              <a id="aboutLinkedinLink" href="https://linkedin.com/in/ivan-slg" target="_blank" rel="noopener noreferrer"
+              <a id="aboutLinkedinLink" href="https://www.linkedin.com/in/iv%C3%A1n-salgado-iglesias-359281440/" target="_blank" rel="noopener noreferrer"
                 class="py-2.5 px-3 border border-grid hover:border-[var(--accent)] font-mono text-xs uppercase tracking-wider text-center transition-colors">
                 LinkedIn ↗
               </a>
-              <a id="aboutArtstationLink" href="https://www.artstation.com/ivan-slg" target="_blank" rel="noopener noreferrer"
+              <a id="aboutArtstationLink" href="https://www.artstation.com/ivanslg" target="_blank" rel="noopener noreferrer"
                 class="py-2.5 px-3 border border-grid hover:border-[var(--accent)] font-mono text-xs uppercase tracking-wider text-center transition-colors">
                 ArtStation ↗
               </a>
@@ -740,10 +715,10 @@
      */
     const PROFILE = {
       name: 'IVAN SLG',
-      email: 'ivan.slg@example.com',
-      linkedin: 'https://linkedin.com/in/ivan-slg',
-      artstation: 'https://www.artstation.com/ivan-slg',
-      cvUrl: '' // e.g., 'Ivan_Slg_CV.pdf' once uploaded to your repo
+      email: 'ivan.salgado@outlook.es',
+      linkedin: 'https://www.linkedin.com/in/iv%C3%A1n-salgado-iglesias-359281440/',
+      artstation: 'https://www.artstation.com/ivanslg',
+      cvUrl: 'cv.pdf' // Upload cv.pdf to your repo root to enable direct download
     };
 
     /**
@@ -755,56 +730,67 @@
       'AVAILABLE FOR JUNIOR ROLES',
       'STEAM RELEASE — SUMMER 2026',
       'GAME DESIGN · LEVEL DESIGN · UI/UX',
-      'OPEN TO REMOTE & RELOCATION',
+      'OPEN TO REMOTE, HYBRID & RELOCATION',
       'PLAYTESTING-DRIVEN ITERATION'
     ];
 
     /**
      * =========================================================================
-     * 3. SOFTWARE TOOL LOGOS (STRICTLY REAL SOFTWARE / PROGRAMS ONLY)
+     * 3. OFFICIAL COLORED SOFTWARE TOOL LOGOS (REAL PROGRAMS ONLY)
      * =========================================================================
      */
     const TOOL_ICONS = {
       'Unity': {
         category: 'Game Engine',
-        svg: `<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M12 1.5L2.5 7v10L12 22.5l9.5-5.5V7L12 1.5zm0 2.3l6.8 3.9-2.8 1.6-4-2.3-4 2.3-2.8-1.6L12 3.8zm-7.5 5.6l2.8 1.6v4.6l-2.8 1.6V9.4zm15 7.8l-2.8-1.6V11l2.8-1.6v7.8zM12 20.2l-6.8-3.9 2.8-1.6 4 2.3 4-2.3 2.8 1.6-6.8 3.9z"/>
+        svg: `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect width="24" height="24" rx="2" fill="#222C37"/>
+                <path d="M12 4.2L5.5 7.95v7.5L12 19.2l6.5-3.75v-7.5L12 4.2zm0 1.85l4.65 2.68-1.9 1.1-2.75-1.58-2.75 1.58-1.9-1.1L12 6.05zm-5.15 3.85l1.9 1.1v3.15l-1.9 1.1V9.9zm10.3 5.35l-1.9-1.1V11l1.9-1.1v5.35zM12 17.35l-4.65-2.68 1.9-1.1L12 15.15l2.75-1.58 1.9 1.1L12 17.35z" fill="#FFFFFF"/>
               </svg>`
       },
       'Unreal Engine': {
         category: 'Game Engine',
-        svg: `<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 1.8c4.53 0 8.2 3.67 8.2 8.2s-3.67 8.2-8.2 8.2-8.2-3.67-8.2-8.2 3.67-8.2 8.2-8.2zm-2.4 4.1c-.9.4-1.8 1.2-2.2 2.2.5-.3 1-.3 1.2.1v4.7c0 1.2.7 2 1.9 2 .9 0 1.7-.5 2.3-1.2l.9 1.1c.9-.4 1.8-1.1 2.4-2-.4.2-.8.2-1-.1V8.4c-.7.3-1.5.8-2.1 1.5v4.5c-.4.4-.9.7-1.4.7-.5 0-.8-.3-.8-.9V7.9h-1.2z"/>
+        svg: `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="11" fill="#0E1128" stroke="#3B4261" stroke-width="1"/>
+                <path d="M9.6 7.9c-.9.4-1.8 1.2-2.2 2.2.5-.3 1-.3 1.2.1v4.7c0 1.2.7 2 1.9 2 .9 0 1.7-.5 2.3-1.2l.9 1.1c.9-.4 1.8-1.1 2.4-2-.4.2-.8.2-1-.1V8.4c-.7.3-1.5.8-2.1 1.5v4.5c-.4.4-.9.7-1.4.7-.5 0-.8-.3-.8-.9V7.9H9.6z" fill="#FFFFFF"/>
               </svg>`
       },
       'Roblox Studio': {
         category: 'Game Engine',
-        svg: `<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M5.4 2L2 18.6 18.6 22 22 5.4 5.4 2zm8.8 12.1l-4.3-.9.9-4.3 4.3.9-.9 4.3z"/>
+        svg: `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5.6 2.2L2.2 18.4 18.4 21.8 21.8 5.6 5.6 2.2z" fill="#00A2FF"/>
+                <path d="M18.4 21.8L21.8 5.6 13.7 3.9 10.3 20.1 18.4 21.8z" fill="#0074BD"/>
+                <path d="M14.1 14.1l-4.2-.9.9-4.2 4.2.9-.9 4.2z" fill="#FFFFFF"/>
               </svg>`
       },
       'Figma': {
         category: 'UI/UX Design',
-        svg: `<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M8.5 2A3.5 3.5 0 0 0 5 5.5 3.5 3.5 0 0 0 8.5 9H12V2H8.5zm0 7A3.5 3.5 0 0 0 5 12.5 3.5 3.5 0 0 0 8.5 16H12V9H8.5zm0 7A3.5 3.5 0 0 0 5 19.5 3.5 3.5 0 0 0 8.5 23a3.5 3.5 0 0 0 3.5-3.5V16H8.5zM12 2v7h3.5a3.5 3.5 0 1 0 0-7H12zm3.5 7a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z"/>
+        svg: `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M8.5 2A3.5 3.5 0 0 0 5 5.5 3.5 3.5 0 0 0 8.5 9H12V2H8.5z" fill="#F24E1E"/>
+                <path d="M12 2v7h3.5a3.5 3.5 0 1 0 0-7H12z" fill="#FF7262"/>
+                <path d="M8.5 9A3.5 3.5 0 0 0 5 12.5 3.5 3.5 0 0 0 8.5 16H12V9H8.5z" fill="#A259FF"/>
+                <path d="M15.5 9a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z" fill="#1ABCFE"/>
+                <path d="M8.5 16A3.5 3.5 0 0 0 5 19.5 3.5 3.5 0 0 0 8.5 23a3.5 3.5 0 0 0 3.5-3.5V16H8.5z" fill="#0ACF83"/>
               </svg>`
       },
       'Notion': {
         category: 'Documentation',
-        svg: `<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M4.5 3.5L17.5 2l3 2.5v15L7.5 21l-3-2.5v-15zm3.3 3.8v10.2h2.1v-6.4l4.5 6.4h2.1V7.3h-2.1v6.2L9.9 7.3H7.8z"/>
+        svg: `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4.5 3.8L17.2 2.4l2.8 2.2v14.8L7.5 21 4.5 18.6V3.8z" fill="#FFFFFF" stroke="#000000" stroke-width="1.6" stroke-linejoin="round"/>
+                <path d="M8.2 7.8v9.4h1.9v-5.8l4.1 5.8h1.9V7.8h-1.9v5.6l-4-5.6H8.2z" fill="#000000"/>
               </svg>`
       },
       'Miro': {
         category: 'Systems & Flow',
-        svg: `<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M3 4h3.2l2.3 5.5L11.2 4h3.1l2.1 5.5L19.1 4H21v16h-3V10.6L15.4 20h-2.5l-2.3-9.4L8.2 20H5.6L3 10.6V20H3V4z"/>
+        svg: `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect width="24" height="24" rx="2" fill="#FFD02F"/>
+                <path d="M4.5 5.5h2.7l2 4.8 2.2-4.8h2.6l1.8 4.8 2.2-4.8H19.5v13h-2.5v-7.8l-2.2 7.8h-2.1l-2-7.8-2 7.8H6.5l-2-7.8v7.8H4.5v-13z" fill="#050038"/>
               </svg>`
       },
       'Photoshop': {
         category: '2D Assets & UI',
-        svg: `<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M2 2h20v20H2V2zm2 2v16h16V4H4zm3.2 4h3.4c2 0 3.2 1.1 3.2 2.8 0 1.8-1.2 2.9-3.2 2.9H9.1V17H7.2V8zm1.9 4.2h1.3c.9 0 1.5-.5 1.5-1.4 0-.8-.6-1.3-1.5-1.3H9.1v2.7zm5.3 2.6c.5.4 1.2.7 2 .7.7 0 1.1-.3 1.1-.7 0-.5-.4-.7-1.3-1-1.3-.4-2.1-1-2.1-2.1 0-1.3 1.1-2.2 2.7-2.2.9 0 1.7.2 2.2.6l-.6 1.3c-.4-.3-1-.5-1.6-.5-.6 0-1 .2-1 .6 0 .4.4.6 1.3.9 1.4.4 2.1 1 2.1 2.2 0 1.3-1 2.3-2.9 2.3-1 0-2-.3-2.6-.8l.7-1.3z"/>
+        svg: `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect width="24" height="24" rx="2" fill="#001E36"/>
+                <path d="M5.6 7.4h3.6c2.1 0 3.4 1.1 3.4 3 0 1.9-1.3 3.1-3.4 3.1H7.6v3.6H5.6V7.4zm2 4.5h1.4c1 0 1.6-.5 1.6-1.5 0-.9-.6-1.4-1.6-1.4H7.6v2.9zm5.6 2.8c.5.4 1.3.7 2.1.7.8 0 1.2-.3 1.2-.8 0-.5-.4-.8-1.4-1.1-1.4-.4-2.2-1.1-2.2-2.2 0-1.4 1.2-2.3 2.9-2.3 1 0 1.8.2 2.4.6l-.6 1.4c-.4-.3-1.1-.5-1.7-.5-.6 0-1.1.2-1.1.6 0 .4.4.6 1.4 1 1.5.4 2.2 1.1 2.2 2.3 0 1.4-1.1 2.4-3.1 2.4-1.1 0-2.1-.3-2.8-.8l.7-1.3z" fill="#31A8FF"/>
               </svg>`
       }
     };
@@ -1204,19 +1190,6 @@
         showToast('COPY FAILED');
       }
     }
-
-    let copyBtnTimer;
-    document.getElementById('copySectionLinkBtn').addEventListener('click', () => {
-      const currentHash = window.location.hash || '#home';
-      const url = `${window.location.origin}${window.location.pathname}${currentHash}`;
-      copyText(url, `COPIED // ${currentHash.toUpperCase()}`);
-      const label = document.getElementById('copyBtnLabel');
-      if (label) {
-        label.textContent = 'COPIED';
-        clearTimeout(copyBtnTimer);
-        copyBtnTimer = setTimeout(() => { label.textContent = 'LINK'; }, 1800);
-      }
-    });
 
     function handleCVDownload() {
       if (PROFILE.cvUrl) {
