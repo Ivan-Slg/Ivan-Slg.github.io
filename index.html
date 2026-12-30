@@ -388,10 +388,53 @@
       100% { transform: translateX(130%); }
     }
     .award-card:hover .award-badge {
-      animation: awardBadgePop 380ms cubic-bezier(0.22, 1, 0.36, 1);
+      animation: awardBadgePop 720ms cubic-bezier(0.22, 1, 0.36, 1);
     }
     .award-card:hover .award-badge::after {
-      animation: awardBadgeSheen 520ms cubic-bezier(0.22, 1, 0.36, 1);
+      animation: awardBadgeSheen 960ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Tactile Marathon Buttons (Clear Hover + Click Press Feedback) */
+    .btn-primary {
+      transition:
+        transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 140ms cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 180ms ease,
+        color 180ms ease;
+    }
+    @media (hover: hover) {
+      .btn-primary:hover {
+        transform: translate(-2px, -2px);
+        box-shadow:
+          2px 2px 0px var(--bg-surface),
+          4px 4px 0px var(--accent);
+      }
+    }
+    .btn-primary:active {
+      transform: translate(1px, 1px) scale(0.985);
+      box-shadow: none;
+    }
+
+    .btn-outline {
+      transition:
+        transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 140ms cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 160ms ease,
+        background-color 160ms ease,
+        color 160ms ease;
+    }
+    @media (hover: hover) {
+      .btn-outline:hover:not(:disabled) {
+        border-color: var(--accent);
+        background-color: var(--bg-elevated);
+        color: var(--text-primary);
+        transform: translate(-1.5px, -1.5px);
+        box-shadow: 2.5px 2.5px 0px var(--accent);
+      }
+    }
+    .btn-outline:active:not(:disabled) {
+      transform: translate(1px, 1px) scale(0.97);
+      box-shadow: none;
     }
 
     /* Experience Timeline Active Tab */
@@ -526,7 +569,7 @@
       <div class="flex items-center gap-2 shrink-0">
         <!-- LinkedIn -->
         <a id="topLinkedinLink" href="https://www.linkedin.com/in/iv%C3%A1n-salgado-iglesias-359281440/" target="_blank" rel="noopener noreferrer"
-          class="hidden sm:flex h-9 w-9 items-center justify-center border border-grid hover:border-[var(--accent)] transition-colors"
+          class="hidden sm:flex h-9 w-9 items-center justify-center border border-grid btn-outline"
           aria-label="LinkedIn" title="LinkedIn">
           <img data-social-icon="linkedin" src="Icons/DarkMode/Linkedin.png" alt="LinkedIn" class="w-4 h-4 object-contain"
             onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
@@ -537,7 +580,7 @@
 
         <!-- ArtStation -->
         <a id="topArtstationLink" href="https://www.artstation.com/ivanslg" target="_blank" rel="noopener noreferrer"
-          class="hidden sm:flex h-9 w-9 items-center justify-center border border-grid hover:border-[var(--accent)] transition-colors"
+          class="hidden sm:flex h-9 w-9 items-center justify-center border border-grid btn-outline"
           aria-label="ArtStation" title="ArtStation">
           <img data-social-icon="artstation" src="Icons/DarkMode/Artstation.png" alt="ArtStation" class="w-4 h-4 object-contain"
             onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
@@ -548,23 +591,22 @@
 
         <!-- Download CV -->
         <button type="button" onclick="handleCVDownload()"
-          class="hidden sm:inline-flex h-9 px-3.5 items-center gap-1.5 accent-bg font-mono text-xs font-bold uppercase tracking-wider hover:opacity-90 transition-opacity">
+          class="hidden sm:inline-flex h-9 px-3.5 items-center gap-1.5 accent-bg btn-primary font-mono text-xs font-bold uppercase tracking-wider">
           <span>↓</span>
           <span>CV</span>
         </button>
 
-        <!-- Theme Toggle -->
+        <!-- Theme Toggle (Solid Sun & Moon Icons) -->
         <button id="themeToggleBtn" type="button"
-          class="h-9 w-9 flex items-center justify-center border border-grid hover:border-[var(--accent)] text-[var(--text-primary)] transition-colors"
+          class="h-9 w-9 flex items-center justify-center border border-grid btn-outline text-[var(--text-primary)]"
           aria-label="Toggle dark or light mode" title="Toggle theme">
-          <!-- Sun Icon (shown in Dark Mode) -->
-          <svg id="sunIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <circle cx="12" cy="12" r="4"></circle>
-            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          <!-- Solid Sun Icon (shown in Dark Mode) -->
+          <svg id="sunIcon" class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0-5a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0V3a1 1 0 0 1 1-1zm0 16a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0v-2a1 1 0 0 1 1-1zM4.22 4.22a1 1 0 0 1 1.42 0l1.41 1.42a1 1 0 1 1-1.41 1.41L4.22 5.64a1 1 0 0 1 0-1.42zm12.73 12.73a1 1 0 0 1 1.41 0l1.42 1.41a1 1 0 0 1-1.42 1.42l-1.41-1.42a1 1 0 0 1 0-1.41zM2 12a1 1 0 0 1 1-1h2a1 1 0 1 1 0 2H3a1 1 0 0 1-1-1zm16 0a1 1 0 0 1 1-1h2a1 1 0 1 1 0 2h-2a1 1 0 0 1-1-1zM5.64 16.95a1 1 0 0 1 1.41 1.41l-1.41 1.42a1 1 0 0 1-1.42-1.42l1.42-1.41zM18.36 4.22a1 1 0 0 1 1.42 1.42l-1.42 1.41a1 1 0 1 1-1.41-1.41l1.41-1.42z"/>
           </svg>
-          <!-- Moon Icon (shown in Light Mode) -->
-          <svg id="moonIcon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          <!-- Solid Moon Icon (shown in Light Mode) -->
+          <svg id="moonIcon" class="w-4 h-4 fill-current hidden" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/>
           </svg>
         </button>
 
@@ -738,17 +780,17 @@
           <div class="flex flex-wrap items-end justify-between gap-4 border-b border-grid pb-5">
             <div>
               <h1 class="font-display font-bold text-3xl sm:text-5xl uppercase tracking-tight">About Me</h1>
-              <p class="font-mono text-xs uppercase tracking-widest text-muted mt-2">IVAN SALGADO // SPAIN (CET)</p>
+              <p class="font-mono text-xs uppercase tracking-widest text-muted mt-2">IVAN SALGADO</p>
             </div>
 
             <!-- FULL / OUTLINE Bio Toggle -->
             <div class="inline-flex border border-grid surface" role="group" aria-label="Bio length toggle">
               <button id="bioFullBtn" type="button" onclick="setBioMode('full')"
-                class="px-3.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-wider accent-bg transition-colors">
+                class="px-3.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-wider accent-bg transition-all active:scale-95">
                 FULL
               </button>
               <button id="bioOutlineBtn" type="button" onclick="setBioMode('outline')"
-                class="px-3.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-muted hover:text-[var(--text-primary)] transition-colors">
+                class="px-3.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-muted hover:text-[var(--text-primary)] transition-all active:scale-95">
                 OUTLINE
               </button>
             </div>
@@ -764,22 +806,22 @@
             </p>
           </div>
 
-          <!-- OUTLINE BIO (Hidden by default) -->
-          <div id="bioOutlineContent" class="hidden space-y-2.5 text-sm sm:text-[15px] text-secondary">
-            <div class="flex items-start gap-3 p-3 border border-grid surface">
-              <span class="font-mono text-xs font-bold accent-text shrink-0">01</span>
-              <p><strong class="text-[var(--text-primary)]">Education:</strong> Interactive Products Design at U-Tad (2023–2027), based in Spain (CET).</p>
+          <!-- OUTLINE BIO (Single Unified Block, Hidden by default) -->
+          <div id="bioOutlineContent" class="hidden border border-grid surface divide-y divide-[var(--border-color)] text-sm sm:text-[15px] text-secondary">
+            <div class="flex items-start gap-3.5 px-4 py-3.5">
+              <span class="font-mono text-xs font-bold accent-text shrink-0 pt-0.5">01</span>
+              <p><strong class="text-[var(--text-primary)]">Education:</strong> Interactive Products Design at U-Tad (2023–2027), based in Spain.</p>
             </div>
-            <div class="flex items-start gap-3 p-3 border border-grid surface">
-              <span class="font-mono text-xs font-bold accent-text shrink-0">02</span>
+            <div class="flex items-start gap-3.5 px-4 py-3.5">
+              <span class="font-mono text-xs font-bold accent-text shrink-0 pt-0.5">02</span>
               <p><strong class="text-[var(--text-primary)]">Current Project:</strong> Co-developing <em>Overdose</em> (6-person team, Steam Summer 2027) — Game Systems &amp; end-to-end HUD.</p>
             </div>
-            <div class="flex items-start gap-3 p-3 border border-grid surface">
-              <span class="font-mono text-xs font-bold accent-text shrink-0">03</span>
+            <div class="flex items-start gap-3.5 px-4 py-3.5">
+              <span class="font-mono text-xs font-bold accent-text shrink-0 pt-0.5">03</span>
               <p><strong class="text-[var(--text-primary)]">Live Experience (2018–Present):</strong> Independent Roblox developer handling full cycles, 3D spaces (Blender), UI, QA testing, and analytics.</p>
             </div>
-            <div class="flex items-start gap-3 p-3 border border-grid surface">
-              <span class="font-mono text-xs font-bold accent-text shrink-0">04</span>
+            <div class="flex items-start gap-3.5 px-4 py-3.5">
+              <span class="font-mono text-xs font-bold accent-text shrink-0 pt-0.5">04</span>
               <p><strong class="text-[var(--text-primary)]">Recognition:</strong> 2× 1st Place UI/UX winner (Roblox Enseña 2022 &amp; 2024) and Top 10 / 3,000+ in Roblox Developer Dream Jam.</p>
             </div>
           </div>
@@ -811,27 +853,27 @@
           <div class="flex items-center justify-between gap-2 p-2.5 pl-3.5 border border-grid bg-[var(--bg-base)]">
             <span id="contactEmailText" class="font-mono text-xs sm:text-sm text-[var(--text-primary)] truncate">ivan.salgado@outlook.es</span>
             <button type="button" onclick="copyEmail()"
-              class="px-3 py-1.5 border border-grid hover:border-[var(--accent)] font-mono text-[11px] font-bold uppercase tracking-wider text-muted hover:text-[var(--text-primary)] transition-colors shrink-0">
+              class="px-3 py-1.5 border border-grid btn-outline font-mono text-[11px] font-bold uppercase tracking-wider text-muted shrink-0">
               COPY
             </button>
           </div>
 
           <!-- Download CV Button -->
           <button type="button" onclick="handleCVDownload()"
-            class="w-full py-3.5 px-4 accent-bg font-mono text-xs font-bold uppercase tracking-widest hover:opacity-90 transition-opacity">
+            class="w-full py-3.5 px-4 accent-bg btn-primary font-mono text-xs font-bold uppercase tracking-widest">
             DOWNLOAD CV (PDF) ↓
           </button>
 
           <!-- LinkedIn & ArtStation Buttons with Icons -->
           <div class="grid grid-cols-2 gap-3">
             <a id="aboutLinkedinLink" href="https://www.linkedin.com/in/iv%C3%A1n-salgado-iglesias-359281440/" target="_blank" rel="noopener noreferrer"
-              class="py-3 px-3 border border-grid hover:border-[var(--accent)] flex items-center justify-center gap-2 font-mono text-xs font-bold uppercase tracking-wider transition-colors">
+              class="py-3 px-3 border border-grid btn-outline flex items-center justify-center gap-2 font-mono text-xs font-bold uppercase tracking-wider">
               <img data-social-icon="linkedin" src="Icons/DarkMode/Linkedin.png" alt="" class="w-4 h-4 object-contain"
                 onerror="this.style.display='none';" />
               <span>LINKEDIN ↗</span>
             </a>
             <a id="aboutArtstationLink" href="https://www.artstation.com/ivanslg" target="_blank" rel="noopener noreferrer"
-              class="py-3 px-3 border border-grid hover:border-[var(--accent)] flex items-center justify-center gap-2 font-mono text-xs font-bold uppercase tracking-wider transition-colors">
+              class="py-3 px-3 border border-grid btn-outline flex items-center justify-center gap-2 font-mono text-xs font-bold uppercase tracking-wider">
               <img data-social-icon="artstation" src="Icons/DarkMode/Artstation.png" alt="" class="w-4 h-4 object-contain"
                 onerror="this.style.display='none';" />
               <span>ARTSTATION ↗</span>
@@ -900,10 +942,11 @@
       <!-- Top 3px accent strip inside drawer -->
       <div id="drawerAccentBar" class="w-full h-[3px] accent-bg shrink-0"></div>
 
-      <!-- Sticky Drawer Header (Close Button Only) -->
-      <div class="flex items-center justify-end px-5 sm:px-8 py-3.5 border-b border-grid surface shrink-0">
+      <!-- Sticky Drawer Header (Left: Section Case Study Switcher | Right: Close Button) -->
+      <div class="flex items-center justify-between gap-4 px-5 sm:px-8 py-3.5 border-b border-grid surface shrink-0">
+        <div id="modalProjectNav" class="flex items-center gap-2"></div>
         <button id="closeModalBtn" type="button"
-          class="h-8 px-3 border border-grid hover:border-[var(--accent)] font-mono text-xs uppercase tracking-wider text-muted hover:text-[var(--text-primary)] whitespace-nowrap transition-colors"
+          class="h-8 px-3 border border-grid btn-outline font-mono text-xs uppercase tracking-wider text-muted whitespace-nowrap"
           aria-label="Close case study">
           ESC / CLOSE ✕
         </button>
@@ -1644,12 +1687,11 @@
         return `
           <button type="button" onclick="renderExperience(${idx})"
             class="exp-tab ${isActive ? 'exp-tab-active' : ''} text-left p-4 sm:p-5 w-full">
-            <div class="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-widest text-muted mb-1.5">
-              <span>${exp.period}</span>
-              <span>${String(idx + 1).padStart(2, '0')}</span>
+            <div class="flex items-start justify-between gap-3">
+              <h3 class="font-display font-bold text-base uppercase tracking-tight text-[var(--text-primary)]">${exp.title}</h3>
+              <span class="font-mono text-[10px] uppercase tracking-widest text-muted shrink-0 pt-0.5">${exp.period}</span>
             </div>
-            <h3 class="font-display font-bold text-base uppercase tracking-tight text-[var(--text-primary)]">${exp.title}</h3>
-            <p class="font-mono text-[11px] text-muted mt-1">${exp.subtitle}</p>
+            <p class="font-mono text-[11px] text-muted mt-1.5">${exp.subtitle}</p>
           </button>
         `;
       }).join('');
@@ -1666,7 +1708,7 @@
             <div class="flex flex-wrap gap-2.5">
               ${active.games.map(g => `
                 <a href="${g.url}" target="_blank" rel="noopener noreferrer"
-                  class="inline-flex items-center gap-2 px-3.5 py-2 accent-bg font-mono text-[11px] font-bold uppercase tracking-wider hover:opacity-90 transition-opacity">
+                  class="inline-flex items-center gap-2 px-3.5 py-2 accent-bg btn-primary font-mono text-[11px] font-bold uppercase tracking-wider">
                   <span>${g.label}</span>
                   <span>↗</span>
                 </a>
@@ -1765,6 +1807,16 @@
     let activeModalSlides = [];
     let activeModalSlideIdx = 0;
 
+    function getProjectsForCurrentContext(project) {
+      const currentSection = document.body.getAttribute('data-section') || 'home';
+      if (currentSection === 'home') {
+        const featured = PROJECTS.filter(p => p.featured);
+        if (featured.some(p => p.id === project.id)) return featured;
+      }
+      const sameCategory = PROJECTS.filter(p => p.category === project.category);
+      return sameCategory.length ? sameCategory : [project];
+    }
+
     function updateModalCarousel(newIdx) {
       if (!activeModalSlides.length) return;
       activeModalSlideIdx = (newIdx + activeModalSlides.length) % activeModalSlides.length;
@@ -1795,9 +1847,35 @@
       const modal = document.getElementById('caseModal');
       const modalBody = document.getElementById('modalBody');
       const drawerAccentBar = document.getElementById('drawerAccentBar');
+      const modalProjectNav = document.getElementById('modalProjectNav');
 
       if (drawerAccentBar) {
         drawerAccentBar.style.backgroundColor = meta.colorVar;
+      }
+
+      // Build Section Case Study Switcher (Left of Sticky Drawer Header)
+      const contextList = getProjectsForCurrentContext(project);
+      const currentCtxIdx = contextList.findIndex(p => p.id === project.id);
+      const canSwitch = contextList.length > 1;
+      const prevProject = canSwitch ? contextList[(currentCtxIdx - 1 + contextList.length) % contextList.length] : null;
+      const nextProject = canSwitch ? contextList[(currentCtxIdx + 1) % contextList.length] : null;
+
+      if (modalProjectNav) {
+        modalProjectNav.innerHTML = canSwitch
+          ? `
+            <button type="button" onclick="openCaseStudy('${prevProject.id}')"
+              class="h-8 w-8 border border-grid btn-outline flex items-center justify-center font-mono text-xs text-[var(--text-primary)]"
+              aria-label="Previous case study" title="Previous: ${prevProject.title}">←</button>
+            <span class="font-mono text-[11px] uppercase tracking-widest text-muted px-1">
+              ${String(currentCtxIdx + 1).padStart(2, '0')} / ${String(contextList.length).padStart(2, '0')}
+            </span>
+            <button type="button" onclick="openCaseStudy('${nextProject.id}')"
+              class="h-8 w-8 border border-grid btn-outline flex items-center justify-center font-mono text-xs text-[var(--text-primary)]"
+              aria-label="Next case study" title="Next: ${nextProject.title}">→</button>
+          `
+          : `
+            <span class="font-mono text-[11px] uppercase tracking-widest text-muted">01 / 01</span>
+          `;
       }
 
       // Normalize gallery slides
@@ -1807,19 +1885,22 @@
       activeModalSlideIdx = 0;
 
       const hasMultipleSlides = activeModalSlides.length > 1;
-      const carouselControls = hasMultipleSlides
+      const sideArrowsHtml = hasMultipleSlides
+        ? `
+          <button type="button" onclick="updateModalCarousel(activeModalSlideIdx - 1)"
+            class="hidden sm:flex absolute left-3 top-1/2 -translate-y-1/2 z-10 h-10 w-10 items-center justify-center bg-black/75 text-white border border-white/25 hover:border-[var(--modal-accent)] hover:bg-black/95 active:scale-95 font-mono text-sm transition-all"
+            aria-label="Previous image">←</button>
+          <button type="button" onclick="updateModalCarousel(activeModalSlideIdx + 1)"
+            class="hidden sm:flex absolute right-3 top-1/2 -translate-y-1/2 z-10 h-10 w-10 items-center justify-center bg-black/75 text-white border border-white/25 hover:border-[var(--modal-accent)] hover:bg-black/95 active:scale-95 font-mono text-sm transition-all"
+            aria-label="Next image">→</button>
+        `
+        : '';
+
+      const carouselFooterHtml = hasMultipleSlides
         ? `
           <div class="flex items-center justify-between gap-3 px-4 py-2.5 border-t border-grid bg-[var(--bg-base)]">
             <p id="modalCarouselCaption" class="font-mono text-[11px] text-secondary truncate">${activeModalSlides[0].caption || ''}</p>
-            <div class="flex items-center gap-2 shrink-0">
-              <span id="modalCarouselCounter" class="font-mono text-[11px] text-muted mr-1">01 / ${String(activeModalSlides.length).padStart(2, '0')}</span>
-              <button type="button" onclick="updateModalCarousel(activeModalSlideIdx - 1)"
-                class="h-7 w-7 border border-grid hover:border-[var(--modal-accent)] flex items-center justify-center font-mono text-xs transition-colors"
-                aria-label="Previous image">←</button>
-              <button type="button" onclick="updateModalCarousel(activeModalSlideIdx + 1)"
-                class="h-7 w-7 border border-grid hover:border-[var(--modal-accent)] flex items-center justify-center font-mono text-xs transition-colors"
-                aria-label="Next image">→</button>
-            </div>
+            <span id="modalCarouselCounter" class="font-mono text-[11px] text-muted shrink-0">01 / ${String(activeModalSlides.length).padStart(2, '0')}</span>
           </div>
           <div class="flex gap-1.5 px-4 pb-3 bg-[var(--bg-base)]">
             ${activeModalSlides.map((_, idx) => `
@@ -1834,19 +1915,15 @@
       if (modalBody) {
         modalBody.style.setProperty('--modal-accent', meta.colorVar);
         modalBody.innerHTML = `
-          <!-- Header Meta -->
-          <div class="space-y-3">
-            <div class="flex flex-wrap items-center gap-2.5">
-              <span class="px-2 py-0.5 font-mono text-[11px] font-bold uppercase tracking-wider ${meta.badgeClass}">${meta.label}</span>
-              <span class="font-mono text-xs uppercase tracking-widest text-muted">${project.year} // ${project.team}</span>
-            </div>
+          <!-- Clean Header Row (Project Title Left, Date Right) -->
+          <div class="flex flex-wrap items-baseline justify-between gap-4">
             <h2 class="font-display font-bold text-2xl sm:text-4xl uppercase tracking-tight text-[var(--text-primary)]">${project.title}</h2>
-            <p class="font-mono text-xs uppercase tracking-wider text-muted">${project.role}</p>
+            <span class="font-mono text-xs sm:text-sm uppercase tracking-widest text-muted shrink-0">${project.year}</span>
           </div>
 
-          <!-- Media Carousel -->
+          <!-- Media Carousel (Desktop Side Arrows, Mobile Swipe Only) -->
           <div id="modalCarouselWrap" class="border border-grid overflow-hidden bg-[var(--bg-elevated)]">
-            <div class="aspect-video w-full overflow-hidden">
+            <div class="relative aspect-video w-full overflow-hidden">
               <div id="modalCarouselTrack" class="carousel-track">
                 ${activeModalSlides.map(slide => `
                   <div class="w-full h-full shrink-0 overflow-hidden">
@@ -1856,8 +1933,9 @@
                   </div>
                 `).join('')}
               </div>
+              ${sideArrowsHtml}
             </div>
-            ${carouselControls}
+            ${carouselFooterHtml}
           </div>
 
           <!-- Breakdown Sections -->
