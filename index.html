@@ -5,17 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ivan Salgado — Game, Level &amp; UI/UX Designer</title>
 
-  <!-- OpenGraph & Twitter Preview Metadata (Replace og:image URL with your own 1200x630 banner once ready) -->
+  <!-- OpenGraph & Twitter Preview Metadata (Save as a 1200x630 PNG in your repo for LinkedIn/Discord once ready) -->
   <meta property="og:title" content="Ivan Salgado — Game, Level & UI/UX Designer" />
   <meta property="og:description" content="Game Design, Level Design & UI/UX Portfolio. Combat systems, greybox arenas, and end-to-end HUDs." />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="https://placehold.co/1200x630/0A0A0C/FFFFFF.png?text=IVAN+SALGADO+%2F%2F+GAME+%C2%B7+LEVEL+%C2%B7+UI%2FUX" />
+  <meta property="og:image" content="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='630' viewBox='0 0 1200 630'%3E%3Crect width='1200' height='630' fill='%230A0A0C'/%3E%3Crect width='400' height='8' x='0' y='0' fill='%232B59FF'/%3E%3Crect width='400' height='8' x='400' y='0' fill='%231BFF5E'/%3E%3Crect width='400' height='8' x='800' y='0' fill='%23FF00E5'/%3E%3Ctext x='600' y='285' text-anchor='middle' font-family='Arial Black,Impact,sans-serif' font-weight='900' font-size='64' letter-spacing='2' fill='%23F4F4F6'%3EIVAN SALGADO%3C/text%3E%3Ctext x='600' y='360' text-anchor='middle' font-family='monospace' font-weight='700' font-size='34' letter-spacing='4'%3E%3Ctspan fill='%232B59FF'%3EGAME%3C/tspan%3E%3Ctspan fill='%23848494'%3E %C2%B7 %3C/tspan%3E%3Ctspan fill='%231BFF5E'%3ELEVEL%3C/tspan%3E%3Ctspan fill='%23848494'%3E %C2%B7 %3C/tspan%3E%3Ctspan fill='%23FF00E5'%3EUI/UX%3C/tspan%3E%3C/text%3E%3C/svg%3E" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Ivan Salgado — Game, Level & UI/UX Designer" />
   <meta name="twitter:description" content="Game Design, Level Design & UI/UX Portfolio. Combat systems, greybox arenas, and end-to-end HUDs." />
-  <meta name="twitter:image" content="https://placehold.co/1200x630/0A0A0C/FFFFFF.png?text=IVAN+SALGADO+%2F%2F+GAME+%C2%B7+LEVEL+%C2%B7+UI%2FUX" />
+  <meta name="twitter:image" content="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='630' viewBox='0 0 1200 630'%3E%3Crect width='1200' height='630' fill='%230A0A0C'/%3E%3Crect width='400' height='8' x='0' y='0' fill='%232B59FF'/%3E%3Crect width='400' height='8' x='400' y='0' fill='%231BFF5E'/%3E%3Crect width='400' height='8' x='800' y='0' fill='%23FF00E5'/%3E%3Ctext x='600' y='285' text-anchor='middle' font-family='Arial Black,Impact,sans-serif' font-weight='900' font-size='64' letter-spacing='2' fill='%23F4F4F6'%3EIVAN SALGADO%3C/text%3E%3Ctext x='600' y='360' text-anchor='middle' font-family='monospace' font-weight='700' font-size='34' letter-spacing='4'%3E%3Ctspan fill='%232B59FF'%3EGAME%3C/tspan%3E%3Ctspan fill='%23848494'%3E %C2%B7 %3C/tspan%3E%3Ctspan fill='%231BFF5E'%3ELEVEL%3C/tspan%3E%3Ctspan fill='%23848494'%3E %C2%B7 %3C/tspan%3E%3Ctspan fill='%23FF00E5'%3EUI/UX%3C/tspan%3E%3C/text%3E%3C/svg%3E" />
 
   <!-- Inline SVG Favicon (Marathon-style IS Monogram, no extra file required) -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230A0A0C'/%3E%3Crect width='64' height='5' fill='%23FFFFFF'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Arial Black,sans-serif' font-weight='900' font-size='30' letter-spacing='-1' fill='%23FFFFFF'%3EIS%3C/text%3E%3C/svg%3E" />
@@ -2110,7 +2110,6 @@
           <button type="button" onclick="showToast('LINK COMING SOON')"
             style="border-color: ${accentColor}; --accent: ${accentColor};"
             class="inline-flex items-center gap-2 px-4 py-2.5 border-2 bg-[var(--bg-elevated)] btn-outline font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--text-primary)]">
-            <span class="w-1.5 h-1.5 shrink-0" style="background-color: ${accentColor};"></span>
             <span>${link.label}</span>
             <span style="color: ${accentColor};">↗</span>
           </button>
@@ -2119,7 +2118,7 @@
 
       return `
         <div class="pt-5 border-t border-grid space-y-3">
-          <p class="font-mono text-[11px] uppercase tracking-widest text-muted">// LINKS &amp; ARTIFACTS</p>
+          <p class="font-mono text-[11px] uppercase tracking-widest text-muted">// LINKS</p>
           <div class="flex flex-wrap gap-3">
             ${buttonsHtml}
           </div>
@@ -2131,93 +2130,99 @@
       const project = PROJECTS.find(p => p.id === projectId);
       if (!project) return;
 
-      if (!activeProjectId) {
-        sectionBeforeModal = opts.returnSection || document.body.getAttribute('data-section') || 'home';
-      }
-
-      activeProjectId = projectId;
-      const meta = DISCIPLINE_META[project.category] || DISCIPLINE_META['game-design'];
       const modal = document.getElementById('caseModal');
       const modalBody = document.getElementById('modalBody');
       const drawerAccentBar = document.getElementById('drawerAccentBar');
       const modalProjectNav = document.getElementById('modalProjectNav');
       const copyCaseLinkBtn = document.getElementById('copyCaseLinkBtn');
+      const meta = DISCIPLINE_META[project.category] || DISCIPLINE_META['game-design'];
 
-      // Update shareable direct URL (#project/<id>) without jumping scroll
-      if (!opts.skipHashUpdate) {
-        const targetHash = `#project/${project.id}`;
-        if (window.location.hash !== targetHash) {
-          try {
-            history.replaceState(null, '', targetHash);
-          } catch (e) {}
-        }
+      // Remember which section to return to on close
+      if (opts.returnSection) {
+        sectionBeforeModal = opts.returnSection;
+      } else if (!activeProjectId) {
+        sectionBeforeModal = document.body.getAttribute('data-section') || 'home';
       }
 
+      activeProjectId = project.id;
+
+      // Update shareable URL hash (#project/ID) without triggering hashchange loop
+      if (!opts.skipHashUpdate) {
+        try {
+          history.replaceState(null, '', `#project/${project.id}`);
+        } catch (e) {}
+      }
+
+      // Sync drawer top accent bar & Share button with project discipline color
       if (drawerAccentBar) {
         drawerAccentBar.style.backgroundColor = meta.colorVar;
       }
-
       if (copyCaseLinkBtn) {
         copyCaseLinkBtn.style.backgroundColor = meta.colorVar;
         copyCaseLinkBtn.style.color = meta.contrastColor;
         copyCaseLinkBtn.style.setProperty('--accent', meta.colorVar);
       }
 
-      // Build Section Case Study Switcher (Left of Sticky Drawer Header)
-      const contextList = getProjectsForCurrentContext(project);
-      const currentCtxIdx = contextList.findIndex(p => p.id === project.id);
-      const canSwitch = contextList.length > 1;
-      const prevProject = canSwitch ? contextList[(currentCtxIdx - 1 + contextList.length) % contextList.length] : null;
-      const nextProject = canSwitch ? contextList[(currentCtxIdx + 1) % contextList.length] : null;
-
+      // Render section case-study switcher (← 01 / 02 →) in top-left of drawer header
       if (modalProjectNav) {
-        modalProjectNav.innerHTML = canSwitch
-          ? `
+        const contextProjects = getProjectsForCurrentContext(project);
+        const currentIdx = contextProjects.findIndex(p => p.id === project.id);
+        if (contextProjects.length > 1 && currentIdx !== -1) {
+          const prevProject = contextProjects[(currentIdx - 1 + contextProjects.length) % contextProjects.length];
+          const nextProject = contextProjects[(currentIdx + 1) % contextProjects.length];
+          modalProjectNav.innerHTML = `
             <button type="button" onclick="openCaseStudy('${prevProject.id}')"
-              class="h-8 w-8 border border-grid btn-outline flex items-center justify-center font-mono text-xs text-[var(--text-primary)]"
+              class="h-8 w-8 flex items-center justify-center border border-grid btn-outline font-mono text-xs text-[var(--text-primary)]"
               aria-label="Previous case study" title="Previous: ${prevProject.title}">←</button>
             <span class="font-mono text-[11px] uppercase tracking-widest text-muted px-1">
-              ${String(currentCtxIdx + 1).padStart(2, '0')} / ${String(contextList.length).padStart(2, '0')}
+              ${String(currentIdx + 1).padStart(2, '0')} / ${String(contextProjects.length).padStart(2, '0')}
             </span>
             <button type="button" onclick="openCaseStudy('${nextProject.id}')"
-              class="h-8 w-8 border border-grid btn-outline flex items-center justify-center font-mono text-xs text-[var(--text-primary)]"
+              class="h-8 w-8 flex items-center justify-center border border-grid btn-outline font-mono text-xs text-[var(--text-primary)]"
               aria-label="Next case study" title="Next: ${nextProject.title}">→</button>
-          `
-          : `
-            <span class="font-mono text-[11px] uppercase tracking-widest text-muted">01 / 01</span>
           `;
+        } else {
+          modalProjectNav.innerHTML = '';
+        }
       }
 
-      // Normalize gallery slides (Supports Images, GIFs, MP4/WebM & YouTube)
+      // Prepare normalized media slides (images, GIFs, MP4/WebM, YouTube)
       activeModalSlides = Array.isArray(project.gallery) && project.gallery.length
         ? project.gallery.map(normalizeSlide).filter(s => s.src)
         : [normalizeSlide(project.cover)];
       activeModalSlideIdx = 0;
 
       const hasMultipleSlides = activeModalSlides.length > 1;
+      const firstSlide = activeModalSlides[0] || { caption: '' };
+
       const sideArrowsHtml = hasMultipleSlides
         ? `
           <button type="button" onclick="updateModalCarousel(activeModalSlideIdx - 1)"
-            class="hidden sm:flex absolute left-3 top-1/2 -translate-y-1/2 z-10 h-10 w-10 items-center justify-center bg-black/75 text-white border border-white/25 hover:border-[var(--modal-accent)] hover:bg-black/95 active:scale-95 font-mono text-sm transition-all"
+            class="hidden sm:flex absolute left-3 top-1/2 -translate-y-1/2 z-10 h-10 w-10 items-center justify-center bg-black/80 text-white border border-white/25 hover:border-white hover:bg-black active:scale-95 font-mono text-sm transition-all"
             aria-label="Previous slide">←</button>
           <button type="button" onclick="updateModalCarousel(activeModalSlideIdx + 1)"
-            class="hidden sm:flex absolute right-3 top-1/2 -translate-y-1/2 z-10 h-10 w-10 items-center justify-center bg-black/75 text-white border border-white/25 hover:border-[var(--modal-accent)] hover:bg-black/95 active:scale-95 font-mono text-sm transition-all"
+            class="hidden sm:flex absolute right-3 top-1/2 -translate-y-1/2 z-10 h-10 w-10 items-center justify-center bg-black/80 text-white border border-white/25 hover:border-white hover:bg-black active:scale-95 font-mono text-sm transition-all"
             aria-label="Next slide">→</button>
         `
         : '';
 
-      const carouselFooterHtml = hasMultipleSlides
+      const carouselFooterHtml = (hasMultipleSlides || firstSlide.caption)
         ? `
-          <div class="flex items-center justify-between gap-3 px-4 py-2.5 border-t border-grid bg-[var(--bg-base)]">
-            <p id="modalCarouselCaption" class="font-mono text-[11px] text-secondary truncate">${activeModalSlides[0].caption || ''}</p>
-            <span id="modalCarouselCounter" class="font-mono text-[11px] text-muted shrink-0">01 / ${String(activeModalSlides.length).padStart(2, '0')}</span>
-          </div>
-          <div class="flex gap-1.5 px-4 pb-3 bg-[var(--bg-base)]">
-            ${activeModalSlides.map((_, idx) => `
-              <button type="button" data-modal-dot="${idx}" onclick="updateModalCarousel(${idx})"
-                style="background-color: ${idx === 0 ? meta.colorVar : 'var(--border-strong)'};"
-                class="h-[3px] flex-1 transition-colors" aria-label="Go to slide ${idx + 1}"></button>
-            `).join('')}
+          <div class="px-4 py-3 border-t border-grid surface space-y-2.5">
+            <div class="flex items-center justify-between gap-4">
+              <p id="modalCarouselCaption" class="font-mono text-[11px] text-secondary leading-snug">${firstSlide.caption || ''}</p>
+              ${hasMultipleSlides ? `<span id="modalCarouselCounter" class="font-mono text-[11px] uppercase tracking-widest text-muted shrink-0">01 / ${String(activeModalSlides.length).padStart(2, '0')}</span>` : ''}
+            </div>
+            ${hasMultipleSlides ? `
+              <div class="flex gap-1.5">
+                ${activeModalSlides.map((_, idx) => `
+                  <button type="button" data-modal-dot="${idx}" onclick="updateModalCarousel(${idx})"
+                    style="background-color: ${idx === 0 ? 'var(--modal-accent)' : 'var(--border-strong)'};"
+                    class="h-[3px] flex-1 cursor-pointer transition-colors"
+                    aria-label="Go to slide ${idx + 1}"></button>
+                `).join('')}
+              </div>
+            ` : ''}
           </div>
         `
         : '';
@@ -2225,14 +2230,19 @@
       if (modalBody) {
         const projectRolesHtml = (project.roles || []).map(getRoleTagHtml).join('');
         const teamBadgeText = project.teamBadge || 'SOLO';
+        const isSoloProject = teamBadgeText.toUpperCase().includes('SOLO');
+        const teamBadgeIcon = isSoloProject
+          ? `<svg class="w-3.5 h-3.5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-4.42 0-8 2.24-8 5v2h16v-2c0-2.76-3.58-5-8-5z"/></svg>`
+          : `<svg class="w-3.5 h-3.5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm7 1a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM9 14c-3.87 0-7 1.94-7 4.33V20h14v-1.67C16 15.94 12.87 14 9 14zm7.5 1c-.62 0-1.21.08-1.76.22 1.4 1 2.26 2.34 2.26 3.78V20h5v-1.5c0-2.06-2.46-3.5-5.5-3.5z"/></svg>`;
 
         modalBody.style.setProperty('--modal-accent', meta.colorVar);
         modalBody.innerHTML = `
-          <!-- Header Block: Top Row (Solo/Team Badge Left + Date Right), Title, Role Tags -->
+          <!-- Header Block: Top Row (High-Contrast Solo/Team Badge Left + Date Right), Title, Role Tags -->
           <div class="space-y-3.5">
             <div class="flex items-center justify-between gap-3">
-              <span class="px-2.5 py-1 border border-grid bg-[var(--bg-elevated)] font-mono text-[10px] font-bold uppercase tracking-widest text-secondary">
-                ${teamBadgeText}
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[var(--text-primary)] text-[var(--bg-base)] font-mono text-[10px] font-bold uppercase tracking-widest">
+                ${teamBadgeIcon}
+                <span>${teamBadgeText}</span>
               </span>
               <span class="font-mono text-xs sm:text-sm uppercase tracking-widest text-muted shrink-0">${project.year}</span>
             </div>
