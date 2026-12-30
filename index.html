@@ -262,34 +262,91 @@
     .discipline-block {
       background-color: var(--bg-surface);
       border: 1px solid var(--border-color);
-      transform-style: preserve-3d;
       will-change: transform, box-shadow;
       transition:
-        transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
         border-color 140ms ease,
-        box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1);
+        box-shadow 160ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .project-card.is-tilting,
-    .discipline-block.is-tilting {
-      transition: border-color 140ms ease;
-    }
-
-    .project-card:hover {
-      border-color: var(--card-accent, var(--accent));
-      box-shadow: 6px 6px 0px var(--card-accent, var(--accent));
-    }
-
+    .project-card:hover,
     .discipline-block:hover {
       border-color: var(--card-accent, var(--accent));
+      transform: translate(-4px, -4px);
       box-shadow: 6px 6px 0px var(--card-accent, var(--accent));
     }
 
     .project-card:active,
     .discipline-block:active {
-      transform: perspective(900px) translate3d(2px, 2px, 0) scale(0.99) !important;
-      box-shadow: 2px 2px 0px var(--card-accent, var(--accent)) !important;
-      transition: transform 80ms ease, box-shadow 80ms ease;
+      transform: translate(1px, 1px);
+      box-shadow: 2px 2px 0px var(--card-accent, var(--accent));
+      transition: transform 70ms ease, box-shadow 70ms ease;
+    }
+
+    /* =========================================================================
+       6B. HOME HERO FIRST-LOAD WORD ANIMATIONS (TICK / LOOK / FEEL GOOD)
+       ========================================================================= */
+    .hero-word {
+      display: inline-block;
+    }
+
+    /* 1. TICK — Mechanical ratchet jump + brief Electric Blue flash */
+    .hero-animate .word-tick {
+      animation: animTick 520ms cubic-bezier(0.22, 1, 0.36, 1) 250ms 1 both;
+    }
+    @keyframes animTick {
+      0%   { transform: translateY(0) rotate(0deg); color: var(--text-primary); }
+      28%  { transform: translateY(-11px) rotate(-2.5deg); color: var(--col-gd); }
+      52%  { transform: translateY(2px) rotate(1deg); color: var(--col-gd); }
+      72%  { transform: translateY(-4px) rotate(-0.8deg); color: var(--text-primary); }
+      100% { transform: translateY(0) rotate(0deg); color: var(--text-primary); }
+    }
+
+    /* 2. LOOK — High-contrast visor/HUD chromatic reflection sweep */
+    .hero-animate .word-look {
+      background-image: linear-gradient(
+        112deg,
+        var(--text-primary) 0%,
+        var(--text-primary) 34%,
+        var(--col-ui) 46%,
+        #FFFFFF 51%,
+        var(--col-gd) 57%,
+        var(--text-primary) 68%,
+        var(--text-primary) 100%
+      );
+      background-size: 320% 100%;
+      background-position: 100% 0;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: animLookSweep 850ms cubic-bezier(0.4, 0, 0.2, 1) 820ms 1 forwards;
+    }
+    @keyframes animLookSweep {
+      0%   { background-position: 100% 0; }
+      100% { background-position: 0% 0; }
+    }
+
+    /* 3. FEEL GOOD — Tactile squash-and-stretch game-juice bounce + Acid Green echo */
+    .hero-animate .word-feel {
+      transform-origin: center bottom;
+      animation: animFeelJuice 720ms cubic-bezier(0.22, 1, 0.36, 1) 1420ms 1 both;
+    }
+    @keyframes animFeelJuice {
+      0%   { transform: scale(1, 1) translateY(0); text-shadow: 0 0 0 transparent; }
+      22%  { transform: scale(1.08, 0.86) translateY(3px); text-shadow: 0 0 0 transparent; }
+      48%  { transform: scale(0.95, 1.1) translateY(-7px); color: var(--col-ld); text-shadow: 5px 5px 0 var(--col-ld); }
+      72%  { transform: scale(1.03, 0.96) translateY(1px); color: var(--text-primary); text-shadow: 2px 2px 0 var(--col-ld); }
+      100% { transform: scale(1, 1) translateY(0); color: var(--text-primary); text-shadow: 0 0 0 transparent; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-animate .word-tick,
+      .hero-animate .word-look,
+      .hero-animate .word-feel {
+        animation: none !important;
+        -webkit-text-fill-color: currentColor !important;
+        background: none !important;
+      }
     }
 
     /* Software Tool Card / Chip */
@@ -475,8 +532,10 @@
       <!-- Marathon-style Bold Hero -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end border-b border-grid pb-12">
         <div class="lg:col-span-8 space-y-6">
-          <h1 class="font-display font-bold text-4xl sm:text-6xl lg:text-7xl uppercase tracking-tight leading-[0.98]">
-            MAKING GAMES<br />TICK, LOOK,<br />AND FEEL GOOD.
+          <h1 id="homeHeroTitle" class="font-display font-bold text-4xl sm:text-6xl lg:text-7xl uppercase tracking-tight leading-[0.98]">
+            MAKING GAMES<br />
+            <span class="hero-word word-tick">TICK</span>, <span class="hero-word word-look">LOOK</span>,<br />
+            AND <span class="hero-word word-feel">FEEL GOOD</span>.
           </h1>
 
           <p class="text-base sm:text-lg text-muted max-w-2xl leading-relaxed">
@@ -891,10 +950,10 @@
           'Participated as a QA Tester on external projects, delivering actionable feedback from a Game Designer perspective.',
           'Developed a deep understanding of player psychology and visual feedback through live community feedback and game analytics.'
         ],
-        tools: ['Roblox Studio', 'Blender', 'Figma', 'Adobe XD', 'Notion'],
-        // Replace with your live Roblox profile or individual published game URLs
-        links: [
-          { label: 'Published Roblox Games', url: 'https://www.roblox.com/' }
+        // Add or edit each individual published Roblox game URL here
+        games: [
+          { label: 'TripleCast', url: 'https://www.roblox.com/games/' },
+          { label: 'The Perfect Gift', url: 'https://www.roblox.com/games/' }
         ]
       }
     ];
@@ -907,6 +966,7 @@
     const AWARDS = [
       {
         badge: '1ST PLACE',
+        tier: 'gold',
         date: 'OCT 2024',
         title: 'Roblox Enseña 2024 — UI/UX Design',
         issuer: 'Roblox Corporation · Developer Education',
@@ -914,6 +974,7 @@
       },
       {
         badge: 'HONORABLE MENTION',
+        tier: 'mention',
         date: 'DEC 2023',
         title: 'Roblox Holiday Developer Challenge 2023',
         issuer: 'Roblox Corporation · Multiplayer Game Jam',
@@ -921,6 +982,7 @@
       },
       {
         badge: '1ST PLACE',
+        tier: 'gold',
         date: 'DEC 2022',
         title: 'Roblox Enseña 2022 — UI/UX Design',
         issuer: 'Roblox Corporation · Developer Education',
@@ -928,6 +990,7 @@
       },
       {
         badge: 'TOP 10 / 3,000+',
+        tier: 'top',
         date: 'APR 2022',
         title: 'Roblox Developer Dream Jam — Semifinalist',
         issuer: 'Roblox Corporation · Global Community Vote',
@@ -1210,46 +1273,6 @@
       if (uiEl) {
         uiEl.innerHTML = PROJECTS.filter(p => p.category === 'ui-ux').map(renderProjectCard).join('');
       }
-      bindCardTilt3D();
-    }
-
-    /**
-     * Tactile Marathon-style 3D tilt + dynamic offset shadow on interactive cards
-     */
-    function bindCardTilt3D() {
-      const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const hasFinePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
-      if (prefersReducedMotion || !hasFinePointer) return;
-
-      const cards = document.querySelectorAll('.discipline-block, .project-card');
-      cards.forEach(card => {
-        if (card.dataset.tiltBound === 'true') return;
-        card.dataset.tiltBound = 'true';
-
-        card.addEventListener('mousemove', (e) => {
-          const rect = card.getBoundingClientRect();
-          const x = (e.clientX - rect.left) / rect.width;
-          const y = (e.clientY - rect.top) / rect.height;
-
-          const maxTilt = 5.5;
-          const rotateY = (x - 0.5) * (maxTilt * 2);
-          const rotateX = (0.5 - y) * (maxTilt * 2);
-
-          // Crisp hard-edged shadow shifts slightly opposite to cursor tilt
-          const shadowX = Math.round(6 - (x - 0.5) * 6);
-          const shadowY = Math.round(6 - (y - 0.5) * 6);
-
-          card.classList.add('is-tilting');
-          card.style.transform = `perspective(900px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translate3d(-2px, -3px, 0)`;
-          card.style.boxShadow = `${shadowX}px ${shadowY}px 0px var(--card-accent, var(--accent))`;
-        });
-
-        card.addEventListener('mouseleave', () => {
-          card.classList.remove('is-tilting');
-          card.style.transform = '';
-          card.style.boxShadow = '';
-        });
-      });
     }
 
     function renderNewsTicker() {
@@ -1337,15 +1360,18 @@
       }).join('');
 
       const current = EXPERIENCE[activeExperienceIndex];
-      const linksMarkup = (current.links && current.links.length)
-        ? `<div class="flex flex-wrap items-center gap-2 pt-1">
-            ${current.links.map(link => `
-              <a href="${link.url}" target="_blank" rel="noopener noreferrer"
-                class="inline-flex items-center gap-2 px-3.5 py-2 accent-bg font-mono text-[11px] font-bold uppercase tracking-wider hover:opacity-90">
-                <span>${link.label}</span>
-                <span>↗</span>
-              </a>
-            `).join('')}
+      const gamesMarkup = (current.games && current.games.length)
+        ? `<div class="pt-4 border-t border-grid space-y-2.5">
+            <span class="block font-mono text-[10px] uppercase tracking-widest text-muted">// PUBLISHED GAMES</span>
+            <div class="flex flex-wrap items-center gap-2">
+              ${current.games.map(game => `
+                <a href="${game.url}" target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 px-3.5 py-2 border border-grid bg-[var(--bg-base)] hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-[var(--accent-contrast)] font-mono text-[11px] font-bold uppercase tracking-wider transition-colors">
+                  <span>${game.label}</span>
+                  <span>↗</span>
+                </a>
+              `).join('')}
+            </div>
           </div>`
         : '';
 
@@ -1368,39 +1394,44 @@
           <ul class="space-y-2 text-sm text-muted leading-relaxed list-disc pl-5">
             ${current.highlights.map(point => `<li>${point}</li>`).join('')}
           </ul>
-
-          ${linksMarkup}
         </div>
 
-        <div class="pt-4 border-t border-grid flex flex-wrap items-center gap-1.5">
-          ${renderToolChips(current.tools)}
-        </div>
+        ${gamesMarkup}
       `;
     }
+
+    const AWARD_TIER_STYLES = {
+      gold: 'bg-[#FFB800] text-[#0A0A0B] border border-[#FFB800] font-bold',
+      top: 'accent-bg border accent-border font-bold',
+      mention: 'bg-transparent text-muted border border-[var(--border-strong)] font-medium'
+    };
 
     function renderAwards() {
       const grid = document.getElementById('awardsGrid');
       if (!grid || !AWARDS.length) return;
 
-      grid.innerHTML = AWARDS.map(award => `
-        <article class="p-5 surface border border-grid flex flex-col justify-between space-y-3 hover:border-[var(--accent)] transition-colors">
-          <div class="space-y-2">
-            <div class="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-widest">
-              <span class="px-2 py-0.5 accent-bg font-bold">${award.badge}</span>
-              <span class="text-muted">${award.date}</span>
+      grid.innerHTML = AWARDS.map(award => {
+        const badgeStyle = AWARD_TIER_STYLES[award.tier] || AWARD_TIER_STYLES.mention;
+        return `
+          <article class="p-5 surface border border-grid flex flex-col justify-between space-y-3 hover:border-[var(--accent)] transition-colors">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-widest">
+                <span class="px-2 py-0.5 ${badgeStyle}">${award.badge}</span>
+                <span class="text-muted">${award.date}</span>
+              </div>
+              <h3 class="font-display font-bold text-lg uppercase tracking-tight leading-snug">
+                ${award.title}
+              </h3>
+              <p class="font-mono text-[11px] uppercase tracking-wider text-muted">
+                ${award.issuer}
+              </p>
             </div>
-            <h3 class="font-display font-bold text-lg uppercase tracking-tight leading-snug">
-              ${award.title}
-            </h3>
-            <p class="font-mono text-[11px] uppercase tracking-wider text-muted">
-              ${award.issuer}
+            <p class="text-sm text-muted leading-relaxed">
+              ${award.summary}
             </p>
-          </div>
-          <p class="text-sm text-muted leading-relaxed">
-            ${award.summary}
-          </p>
-        </article>
-      `).join('');
+          </article>
+        `;
+      }).join('');
     }
 
     /**
@@ -1510,6 +1541,15 @@
      * =========================================================================
      */
     const VALID_SECTIONS = ['home', 'game-design', 'level-design', 'ui-ux', 'about'];
+    let hasPlayedHomeHeroAnim = false;
+
+    function triggerHomeHeroAnimationOnce() {
+      if (hasPlayedHomeHeroAnim) return;
+      const heroTitle = document.getElementById('homeHeroTitle');
+      if (!heroTitle) return;
+      hasPlayedHomeHeroAnim = true;
+      heroTitle.classList.add('hero-animate');
+    }
 
     function updateNavSlider() {
       const slider = document.getElementById('navSlider');
@@ -1540,10 +1580,13 @@
         if (el) el.classList.toggle('hidden', sec !== section);
       });
 
-      // Home-only News Ticker visibility
+      // Home-only News Ticker visibility & one-time hero word animation
       const ticker = document.getElementById('newsTicker');
       if (ticker) {
         ticker.classList.toggle('hidden', section !== 'home');
+      }
+      if (section === 'home') {
+        triggerHomeHeroAnimationOnce();
       }
 
       // Highlight active desktop & mobile nav tabs
