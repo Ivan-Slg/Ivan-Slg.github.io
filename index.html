@@ -727,10 +727,7 @@
      * =========================================================================
      */
     const NEWS_ITEMS = [
-      'AVAILABLE FOR JUNIOR ROLES',
-      'UPCOMING STEAM RELEASE — SUMMER 2026',
-      'GAME DESIGN · LEVEL DESIGN · UI/UX',
-      'OPEN TO REMOTE, HYBRID & RELOCATION'
+      'WORK IN PROGRESS'
     ];
 
     /**
@@ -968,8 +965,11 @@
         </span>
       `).join('');
 
-      // Duplicate twice for seamless -50% infinite CSS marquee
-      track.innerHTML = `<div class="inline-flex items-center">${buildGroup()}${buildGroup()}</div><div class="inline-flex items-center" aria-hidden="true">${buildGroup()}${buildGroup()}</div>`;
+      // Ensure each half fills ultra-wide screens cleanly for a seamless -50% loop
+      const repeats = Math.max(2, Math.ceil(12 / NEWS_ITEMS.length));
+      const halfTrack = buildGroup().repeat(repeats);
+
+      track.innerHTML = `<div class="inline-flex items-center">${halfTrack}</div><div class="inline-flex items-center" aria-hidden="true">${halfTrack}</div>`;
     }
 
     // =========================================================================
