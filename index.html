@@ -50,6 +50,10 @@
       --col-ui: #F000D6;
       --col-ui-text: #C400AF;
 
+      /* Feel Good Animation (Light Mode) */
+      --feel-text: #00A83B;
+      --feel-echo: #86FFAD;
+
       /* Default Accent (Neutral Black in Light Mode) */
       --accent: #0A0A0B;
       --accent-text: #0A0A0B;
@@ -75,13 +79,16 @@
       --col-ui: #FF00E5;
       --col-ui-text: #FF3BEB;
 
+      /* Feel Good Animation (Dark Mode) */
+      --feel-text: var(--col-ld-text);
+      --feel-echo: var(--col-ld);
+
       /* Default Accent (Neutral White in Dark Mode) */
       --accent: #FFFFFF;
       --accent-text: #FFFFFF;
       --accent-contrast: #0A0A0C;
     }
 
-    /* Section-Driven Dynamic Accent Overrides */
     body[data-section="game-design"] {
       --accent: var(--col-gd);
       --accent-text: var(--col-gd-text);
@@ -270,45 +277,41 @@
       animation: heroTickAnim 460ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    /* LOOK: Chromatic visor sheen / reflective color sweep */
+    /* LOOK: Smooth chromatic visor sheen / reflective color sweep */
     @keyframes heroLookAnim {
       0% {
-        background-position: 0% 50%;
-        filter: drop-shadow(0 0 0px transparent);
-      }
-      45% {
         background-position: 100% 50%;
-        filter: drop-shadow(0 0 10px rgba(255, 0, 229, 0.35));
       }
       100% {
-        background-position: 200% 50%;
-        filter: drop-shadow(0 0 0px transparent);
+        background-position: 0% 50%;
       }
     }
     .hero-word.anim-look {
       background-image: linear-gradient(
-        110deg,
+        105deg,
         var(--text-primary) 0%,
-        var(--text-primary) 28%,
-        var(--col-ui) 46%,
-        var(--col-gd) 56%,
-        var(--col-ld) 66%,
-        var(--text-primary) 82%,
+        var(--text-primary) 34%,
+        var(--col-ui) 44%,
+        var(--col-gd) 50%,
+        var(--col-ld) 56%,
+        var(--text-primary) 66%,
         var(--text-primary) 100%
       );
-      background-size: 260% 100%;
+      background-size: 300% 100%;
+      background-position: 100% 50%;
       -webkit-background-clip: text;
       background-clip: text;
+      -webkit-text-fill-color: transparent;
       color: transparent;
-      animation: heroLookAnim 780ms cubic-bezier(0.25, 1, 0.5, 1) forwards;
+      animation: heroLookAnim 820ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
     }
 
     /* FEEL GOOD: Elastic squash & stretch bounce + acid green echo */
     @keyframes heroFeelAnim {
       0% { transform: scale(1, 1); text-shadow: none; }
-      20% { transform: scale(1.08, 0.88); color: var(--col-ld-text); text-shadow: 3px 3px 0px var(--col-ld); }
-      45% { transform: scale(0.95, 1.07); color: var(--col-ld-text); text-shadow: 5px 5px 0px var(--col-ld); }
-      68% { transform: scale(1.03, 0.97); color: inherit; text-shadow: 2px 2px 0px var(--col-ld); }
+      20% { transform: scale(1.08, 0.88); color: var(--feel-text); text-shadow: 3px 3px 0px var(--feel-echo); }
+      45% { transform: scale(0.95, 1.07); color: var(--feel-text); text-shadow: 5px 5px 0px var(--feel-echo); }
+      68% { transform: scale(1.03, 0.97); color: inherit; text-shadow: 2px 2px 0px var(--feel-echo); }
       100% { transform: scale(1, 1); color: inherit; text-shadow: none; }
     }
     .hero-word.anim-feel {
@@ -317,7 +320,7 @@
     }
 
     /* =========================================================================
-       6. INTERACTIVE CARDS (FLAT POP-OUT WITH SOLID OFFSET SHADOW, NO 3D TILT)
+       6. INTERACTIVE CARDS (SEAMLESS EXTRUDED SHADOW & RIBBON CAROUSEL)
        ========================================================================= */
     .discipline-card,
     .project-card {
@@ -333,15 +336,62 @@
       .discipline-card:hover,
       .project-card:hover {
         border-color: var(--card-accent, var(--accent));
-        transform: translate(-4px, -4px);
-        box-shadow: 5px 5px 0px var(--card-accent, var(--accent));
+        transform: translate(-5px, -5px);
+        box-shadow:
+          1px 1px 0px var(--card-accent, var(--accent)),
+          2px 2px 0px var(--card-accent, var(--accent)),
+          3px 3px 0px var(--card-accent, var(--accent)),
+          4px 4px 0px var(--card-accent, var(--accent)),
+          5px 5px 0px var(--card-accent, var(--accent));
       }
 
       .discipline-card:active,
       .project-card:active {
-        transform: translate(-1px, -1px);
-        box-shadow: 2px 2px 0px var(--card-accent, var(--accent));
+        transform: translate(-2px, -2px);
+        box-shadow:
+          1px 1px 0px var(--card-accent, var(--accent)),
+          2px 2px 0px var(--card-accent, var(--accent));
       }
+    }
+
+    /* Ribbon Carousel Track */
+    .carousel-track {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      transition: transform 480ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    /* Honors & Awards Brief Badge Hover Animation */
+    .award-badge {
+      position: relative;
+      overflow: hidden;
+      display: inline-block;
+      will-change: transform;
+    }
+    .award-badge::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.55) 50%, transparent 80%);
+      transform: translateX(-130%);
+      pointer-events: none;
+    }
+    @keyframes awardBadgePop {
+      0% { transform: translateY(0) scale(1); }
+      40% { transform: translateY(-2px) scale(1.06); }
+      100% { transform: translateY(0) scale(1); }
+    }
+    @keyframes awardBadgeSheen {
+      0% { transform: translateX(-130%); }
+      100% { transform: translateX(130%); }
+    }
+    .award-card:hover .award-badge {
+      animation: awardBadgePop 380ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .award-card:hover .award-badge::after {
+      animation: awardBadgeSheen 520ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     /* Experience Timeline Active Tab */
@@ -590,10 +640,7 @@
           <a href="#game-design" style="--card-accent: var(--col-gd);"
             class="discipline-card p-6 flex flex-col justify-between gap-6 group">
             <div class="space-y-3">
-              <div class="flex items-start justify-between gap-3">
-                <h2 class="font-display font-bold text-xl uppercase tracking-tight">Game Design</h2>
-                <span class="px-2 py-0.5 font-mono text-[11px] font-bold uppercase tracking-wider bg-[var(--col-gd)] text-white shrink-0">GD // 01</span>
-              </div>
+              <h2 class="font-display font-bold text-xl uppercase tracking-tight">Game Design</h2>
               <p class="text-sm text-secondary leading-relaxed">
                 Combat loops, systems architecture, rapid prototyping, and playtest-driven iteration.
               </p>
@@ -605,10 +652,7 @@
           <a href="#level-design" style="--card-accent: var(--col-ld);"
             class="discipline-card p-6 flex flex-col justify-between gap-6 group">
             <div class="space-y-3">
-              <div class="flex items-start justify-between gap-3">
-                <h2 class="font-display font-bold text-xl uppercase tracking-tight">Level Design</h2>
-                <span class="px-2 py-0.5 font-mono text-[11px] font-bold uppercase tracking-wider bg-[var(--col-ld)] text-[#0A0A0C] shrink-0">LD // 02</span>
-              </div>
+              <h2 class="font-display font-bold text-xl uppercase tracking-tight">Level Design</h2>
               <p class="text-sm text-secondary leading-relaxed">
                 Greybox arenas, golden paths, line-of-sight control, cover pacing, and non-verbal guidance.
               </p>
@@ -620,10 +664,7 @@
           <a href="#ui-ux" style="--card-accent: var(--col-ui);"
             class="discipline-card p-6 flex flex-col justify-between gap-6 group">
             <div class="space-y-3">
-              <div class="flex items-start justify-between gap-3">
-                <h2 class="font-display font-bold text-xl uppercase tracking-tight">UI/UX Design</h2>
-                <span class="px-2 py-0.5 font-mono text-[11px] font-bold uppercase tracking-wider bg-[var(--col-ui)] text-white shrink-0">UI // 03</span>
-              </div>
+              <h2 class="font-display font-bold text-xl uppercase tracking-tight">UI/UX Design</h2>
               <p class="text-sm text-secondary leading-relaxed">
                 End-to-end HUDs and menus: wireframes, custom assets, accessible feedback, and engine setup.
               </p>
@@ -719,7 +760,7 @@
               I am an <strong class="text-[var(--text-primary)] font-semibold">Interactive Products Design</strong> student at <strong class="text-[var(--text-primary)] font-semibold">U-Tad (2023–2027)</strong>, based in Spain and specializing in Game Design, Level Design, and UI/UX. Since 2018, I have been developing and shipping independent games in <strong class="text-[var(--text-primary)] font-semibold">Roblox Studio</strong>—managing full production cycles from initial design and 3D environment prototyping to UI implementation, designer-led QA testing, and live community analytics.
             </p>
             <p>
-              I am currently co-developing <strong class="text-[var(--text-primary)] font-semibold">Overdose</strong> in a 6-person team (releasing on Steam in Summer 2026), where I designed the combat/medicine-mixing loop and built the HUD end-to-end. Along the way, my work has been recognized by <strong class="text-[var(--text-primary)] font-semibold">Roblox Corporation</strong> with two 1st Place UI/UX awards (Roblox Enseña 2022 &amp; 2024) and a Top 10 Semifinalist placement out of 3,000+ international entries.
+              I am currently co-developing <strong class="text-[var(--text-primary)] font-semibold">Overdose</strong> in a 6-person team (releasing on Steam in Summer 2027), where I designed the combat/medicine-mixing loop and built the HUD end-to-end. Along the way, my work has been recognized by <strong class="text-[var(--text-primary)] font-semibold">Roblox Corporation</strong> with two 1st Place UI/UX awards (Roblox Enseña 2022 &amp; 2024) and a Top 10 Semifinalist placement out of 3,000+ international entries.
             </p>
           </div>
 
@@ -731,7 +772,7 @@
             </div>
             <div class="flex items-start gap-3 p-3 border border-grid surface">
               <span class="font-mono text-xs font-bold accent-text shrink-0">02</span>
-              <p><strong class="text-[var(--text-primary)]">Current Project:</strong> Co-developing <em>Overdose</em> (6-person team, Steam Summer 2026) — Game Systems &amp; end-to-end HUD.</p>
+              <p><strong class="text-[var(--text-primary)]">Current Project:</strong> Co-developing <em>Overdose</em> (6-person team, Steam Summer 2027) — Game Systems &amp; end-to-end HUD.</p>
             </div>
             <div class="flex items-start gap-3 p-3 border border-grid surface">
               <span class="font-mono text-xs font-bold accent-text shrink-0">03</span>
@@ -755,7 +796,7 @@
             </div>
             <div class="p-4 border border-grid surface cursor-default select-none">
               <p class="font-mono text-[10px] uppercase tracking-widest text-muted mb-1">DEGREE</p>
-              <p class="font-mono text-xs font-bold uppercase text-[var(--text-primary)]">U-TAD (2023–2027)</p>
+              <p class="font-mono text-xs font-bold uppercase text-[var(--text-primary)]">INTERACTIVE PRODUCTS DESIGN</p>
             </div>
           </div>
         </div>
@@ -1002,13 +1043,13 @@
     const EXPERIENCE = [
       {
         id: 'overdose',
-        period: '2025 - 2026',
+        period: '2025 - 2027',
         org: 'STEAM RELEASE // 6-PERSON TEAM',
         title: 'OVERDOSE — STEAM RELEASE',
         subtitle: 'Game Designer & UI/UX Designer',
-        roles: 'GAME DESIGNER · UI/UX DESIGNER',
+        roles: ['GAME DESIGNER', 'UI/UX DESIGNER'],
         summary:
-          'Co-developing Overdose, an upcoming Steam action title launching in Summer 2026 with a multidisciplinary 6-person team.',
+          'Co-developing Overdose, an upcoming Steam action title launching in Summer 2027 with a multidisciplinary 6-person team.',
         highlights: [
           'Designed and iterated on the core combat and order-free chemical medicine-mixing system to reward aggressive play.',
           'Created the complete combat HUD from wireframes and vector iconography through in-engine Unity implementation.',
@@ -1021,7 +1062,7 @@
         org: 'U-TAD // UNIVERSITY DEGREE',
         title: 'INTERACTIVE PRODUCTS DESIGN',
         subtitle: 'Game Design',
-        roles: 'GAME DESIGN · LEVEL DESIGN · UI/UX',
+        roles: ['GAME DESIGNER', 'LEVEL DESIGNER', 'UI/UX DESIGNER'],
         summary:
           'Undergraduate degree focused on end-to-end game production, rapid prototyping, spatial level design, and user-centered interface design.',
         highlights: [
@@ -1035,7 +1076,7 @@
         org: 'ROBLOX STUDIO // LIVE EXPERIENCES',
         title: 'INDEPENDENT ROBLOX DEVELOPER',
         subtitle: 'Game · Map · 3D · UI · Graphic Designer',
-        roles: 'GAME DESIGNER · MAP DESIGNER · 3D ARTIST · UI DESIGNER · GRAPHIC DESIGNER',
+        roles: ['GAME DESIGNER', 'MAP DESIGNER', '3D ARTIST', 'UI DESIGNER', 'GRAPHIC DESIGNER'],
         summary:
           'Started developing games in Roblox in 2018, managing full production cycles of independent projects from initial Game Design to technical implementation.',
         highlights: [
@@ -1095,7 +1136,7 @@
         id: 'gd-overdose-medicine',
         category: 'game-design',
         featured: true,
-        year: '2025 – 2026',
+        year: '2025 – 2027',
         title: 'COMBAT & MEDICINE MIXING SYSTEM',
         role: 'GAME DESIGNER · SYSTEMS & PLAYTESTING',
         team: 'OVERDOSE (6-PERSON TEAM · STEAM)',
@@ -1128,7 +1169,7 @@
         id: 'ui-overdose-hud',
         category: 'ui-ux',
         featured: true,
-        year: '2025 – 2026',
+        year: '2025 – 2027',
         title: 'COMBAT HUD & MIXING TANK UI',
         role: 'UI/UX DESIGNER · END-TO-END IMPLEMENTATION',
         team: 'OVERDOSE (6-PERSON TEAM · STEAM)',
@@ -1358,10 +1399,18 @@
 
     function renderProjectCard(project) {
       const meta = DISCIPLINE_META[project.category] || DISCIPLINE_META['game-design'];
-      const gallerySlides = Array.isArray(project.gallery)
+      const gallerySlides = Array.isArray(project.gallery) && project.gallery.length
         ? project.gallery.map(item => (typeof item === 'string' ? item : item && item.src)).filter(Boolean)
-        : [];
+        : [project.cover];
       const galleryCount = gallerySlides.length;
+
+      const slidesTrackHtml = gallerySlides.map(src => `
+        <div class="w-full h-full shrink-0 overflow-hidden">
+          <img src="${src}" alt="${project.title}" loading="lazy"
+            class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02] pointer-events-none"
+            onerror="this.src='https://placehold.co/960x540/121216/9898A6?text=${encodeURIComponent(meta.label)}'" />
+        </div>
+      `).join('');
 
       const galleryBadge = galleryCount > 1
         ? `<span data-card-badge class="absolute top-3 right-3 px-2 py-0.5 bg-black/80 text-white font-mono text-[10px] font-bold uppercase tracking-wider border border-white/15">
@@ -1387,11 +1436,11 @@
           tabindex="0"
           onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCaseStudy('${project.id}');}">
           <div>
-            <!-- Cover Media (Supports Touch Swipe on Mobile) -->
+            <!-- Cover Media Ribbon (Supports Desktop Hover Auto-Slide & Mobile Touch Swipe) -->
             <div data-card-media class="relative aspect-video w-full overflow-hidden border-b border-grid bg-[var(--bg-elevated)] touch-pan-y select-none">
-              <img data-card-img src="${project.cover}" alt="${project.title}" loading="lazy"
-                class="w-full h-full object-cover transition-all duration-300 group-hover:scale-[1.02] pointer-events-none"
-                onerror="this.src='https://placehold.co/960x540/121216/9898A6?text=${encodeURIComponent(meta.label)}'" />
+              <div data-card-track class="carousel-track">
+                ${slidesTrackHtml}
+              </div>
               <div class="absolute top-3 left-3 flex items-center gap-2 pointer-events-none">
                 <span class="px-2 py-0.5 font-mono text-[11px] font-bold uppercase tracking-wider ${meta.badgeClass}">
                   ${meta.label}
@@ -1403,10 +1452,6 @@
 
             <!-- Card Body -->
             <div class="p-5 sm:p-6 space-y-2.5">
-              <div class="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-widest text-muted">
-                <span class="truncate">${project.role}</span>
-                <span class="shrink-0 group-hover:text-[var(--text-primary)] transition-colors">READ →</span>
-              </div>
               <h3 class="font-display font-bold text-lg sm:text-xl uppercase tracking-tight text-[var(--text-primary)]">
                 ${project.title}
               </h3>
@@ -1436,10 +1481,10 @@
         if (slides.length <= 1) return;
 
         const mediaEl = card.querySelector('[data-card-media]');
-        const imgEl = card.querySelector('[data-card-img]');
+        const trackEl = card.querySelector('[data-card-track]');
         const badgeEl = card.querySelector('[data-card-badge]');
         const bars = card.querySelectorAll('[data-bar-idx]');
-        if (!imgEl) return;
+        if (!trackEl) return;
 
         let initialTimer = null;
         let cycleInterval = null;
@@ -1447,11 +1492,7 @@
 
         const showSlide = (idx) => {
           slideIdx = (idx + slides.length) % slides.length;
-          imgEl.style.opacity = '0.35';
-          setTimeout(() => {
-            imgEl.src = slides[slideIdx];
-            imgEl.style.opacity = '1';
-          }, 110);
+          trackEl.style.transform = `translateX(-${slideIdx * 100}%)`;
 
           if (badgeEl) {
             badgeEl.textContent = `${String(slideIdx + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
@@ -1468,16 +1509,7 @@
           clearInterval(cycleInterval);
           initialTimer = null;
           cycleInterval = null;
-          slideIdx = 0;
-          imgEl.style.opacity = '1';
-          imgEl.src = project.cover;
-          if (badgeEl) {
-            badgeEl.textContent = `01 / ${String(slides.length).padStart(2, '0')}`;
-          }
-          bars.forEach((bar, i) => {
-            bar.classList.toggle('bg-[var(--card-accent)]', i === 0);
-            bar.classList.toggle('bg-white/35', i !== 0);
-          });
+          showSlide(0);
         };
 
         // Desktop hover auto-cycle
@@ -1577,9 +1609,26 @@
 
       fullBtn.classList.toggle('accent-bg', isFull);
       fullBtn.classList.toggle('text-muted', !isFull);
+      fullBtn.classList.toggle('hover:text-[var(--text-primary)]', !isFull);
 
       outlineBtn.classList.toggle('accent-bg', !isFull);
       outlineBtn.classList.toggle('text-muted', isFull);
+      outlineBtn.classList.toggle('hover:text-[var(--text-primary)]', isFull);
+    }
+
+    function renderRoleTag(roleLabel) {
+      const normalized = roleLabel.trim().toUpperCase();
+      let tagStyle = 'border border-grid bg-[var(--bg-base)] text-secondary';
+
+      if (normalized === 'GAME DESIGNER') {
+        tagStyle = 'bg-[var(--col-gd)] text-white';
+      } else if (normalized === 'LEVEL DESIGNER') {
+        tagStyle = 'bg-[var(--col-ld)] text-[#0A0A0C]';
+      } else if (normalized === 'UI/UX DESIGNER') {
+        tagStyle = 'bg-[var(--col-ui)] text-white';
+      }
+
+      return `<span class="px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider ${tagStyle}">${normalized}</span>`;
     }
 
     let activeExperienceIdx = 0;
@@ -1606,6 +1655,10 @@
       }).join('');
 
       const active = EXPERIENCE[activeExperienceIdx] || EXPERIENCE[0];
+      const rolesArray = Array.isArray(active.roles)
+        ? active.roles
+        : String(active.roles || '').split('·').map(s => s.trim()).filter(Boolean);
+
       const gamesHtml = Array.isArray(active.games) && active.games.length
         ? `
           <div class="pt-5 mt-5 border-t border-grid space-y-2.5">
@@ -1625,10 +1678,14 @@
 
       detailEl.innerHTML = `
         <div class="space-y-4">
-          <div class="space-y-1.5">
-            <p class="font-mono text-[11px] uppercase tracking-widest text-muted">${active.period} // ${active.org}</p>
-            <h3 class="font-display font-bold text-xl sm:text-2xl uppercase tracking-tight text-[var(--text-primary)]">${active.title}</h3>
-            <p class="font-mono text-[11px] uppercase tracking-wider text-muted">${active.roles}</p>
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <h3 class="font-display font-bold text-xl sm:text-2xl uppercase tracking-tight text-[var(--text-primary)]">${active.title}</h3>
+              <span class="px-2.5 py-1 bg-[var(--text-primary)] text-[var(--bg-base)] font-mono text-[11px] font-bold uppercase tracking-wider shrink-0">${active.period}</span>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              ${rolesArray.map(renderRoleTag).join('')}
+            </div>
           </div>
 
           <p class="text-sm sm:text-[15px] text-secondary leading-relaxed">${active.summary}</p>
@@ -1659,9 +1716,9 @@
         }
 
         return `
-          <div class="border border-grid surface p-5 sm:p-6 space-y-3 cursor-default select-none">
+          <div class="award-card border border-grid surface p-5 sm:p-6 space-y-3 cursor-default select-none">
             <div class="flex items-center justify-between gap-2">
-              <span class="px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider ${badgeClasses}">
+              <span class="award-badge px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider ${badgeClasses}">
                 ${award.badge}
               </span>
               <span class="font-mono text-[10px] uppercase tracking-widest text-muted">${award.date}</span>
@@ -1712,12 +1769,12 @@
       if (!activeModalSlides.length) return;
       activeModalSlideIdx = (newIdx + activeModalSlides.length) % activeModalSlides.length;
 
-      const img = document.getElementById('modalCarouselImg');
+      const track = document.getElementById('modalCarouselTrack');
       const caption = document.getElementById('modalCarouselCaption');
       const counter = document.getElementById('modalCarouselCounter');
       const current = activeModalSlides[activeModalSlideIdx];
 
-      if (img) img.src = current.src;
+      if (track) track.style.transform = `translateX(-${activeModalSlideIdx * 100}%)`;
       if (caption) caption.textContent = current.caption || '';
       if (counter) {
         counter.textContent = `${String(activeModalSlideIdx + 1).padStart(2, '0')} / ${String(activeModalSlides.length).padStart(2, '0')}`;
@@ -1790,9 +1847,15 @@
           <!-- Media Carousel -->
           <div id="modalCarouselWrap" class="border border-grid overflow-hidden bg-[var(--bg-elevated)]">
             <div class="aspect-video w-full overflow-hidden">
-              <img id="modalCarouselImg" src="${activeModalSlides[0].src}" alt="${project.title}"
-                class="w-full h-full object-cover"
-                onerror="this.src='https://placehold.co/960x540/121216/9898A6?text=${encodeURIComponent(meta.label)}'" />
+              <div id="modalCarouselTrack" class="carousel-track">
+                ${activeModalSlides.map(slide => `
+                  <div class="w-full h-full shrink-0 overflow-hidden">
+                    <img src="${slide.src}" alt="${project.title}"
+                      class="w-full h-full object-cover"
+                      onerror="this.src='https://placehold.co/960x540/121216/9898A6?text=${encodeURIComponent(meta.label)}'" />
+                  </div>
+                `).join('')}
+              </div>
             </div>
             ${carouselControls}
           </div>
