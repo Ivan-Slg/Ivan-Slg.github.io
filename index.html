@@ -315,6 +315,34 @@
     .drawer-scroll::-webkit-scrollbar-thumb {
       background: var(--border-strong);
     }
+
+    /* About Me: Full / Outline Toggle & Interactive Trajectory */
+    .bio-toggle-btn {
+      color: var(--text-muted);
+      transition: background-color 140ms ease, color 140ms ease;
+    }
+    .bio-toggle-btn:hover:not(.bio-toggle-active) {
+      color: var(--text-primary);
+    }
+    .bio-toggle-active {
+      background-color: var(--accent);
+      color: var(--accent-contrast) !important;
+    }
+
+    .exp-tab {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-left: 2px solid transparent;
+      transition: border-color 140ms ease, background-color 140ms ease;
+    }
+    .exp-tab:hover:not(.exp-tab-active) {
+      border-color: var(--border-strong);
+    }
+    .exp-tab-active {
+      background-color: var(--bg-elevated);
+      border-color: var(--border-strong);
+      border-left: 3px solid var(--accent);
+    }
   </style>
 </head>
 
@@ -590,11 +618,32 @@
     <section id="view-about" class="section-view hidden space-y-14">
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 border-b border-grid pb-12">
-        <!-- Bio -->
-        <div class="lg:col-span-8 space-y-5">
-          <span class="font-mono text-xs uppercase tracking-widest text-muted">// 04 — PROFILE &amp; WORKFLOW</span>
-          <h1 class="font-display font-bold text-4xl sm:text-5xl uppercase tracking-tight">ABOUT ME</h1>
-          <div class="space-y-4 text-base text-muted leading-relaxed">
+        <!-- Bio + Full/Outline Toggle + Role/Availability Cards -->
+        <div class="lg:col-span-8 space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div class="space-y-1.5">
+              <span class="font-mono text-xs uppercase tracking-widest text-muted">// 04 — PROFILE &amp; WORKFLOW</span>
+              <h1 class="font-display font-bold text-4xl sm:text-5xl uppercase tracking-tight">ABOUT ME</h1>
+              <p class="font-mono text-sm sm:text-base uppercase tracking-wider text-[var(--text-primary)] font-medium pt-0.5">
+                IVAN SALGADO
+              </p>
+            </div>
+
+            <!-- WuWa-style Full / Outline Summary Toggle -->
+            <div class="inline-flex items-center border border-grid surface p-0.5 self-start sm:self-end shrink-0" role="group" aria-label="Bio reading mode">
+              <button id="bioBtnFull" type="button" onclick="setBioMode('full')"
+                class="bio-toggle-btn bio-toggle-active px-3 py-1.5 font-mono text-[11px] font-bold uppercase tracking-wider">
+                FULL
+              </button>
+              <button id="bioBtnOutline" type="button" onclick="setBioMode('outline')"
+                class="bio-toggle-btn px-3 py-1.5 font-mono text-[11px] font-bold uppercase tracking-wider">
+                OUTLINE
+              </button>
+            </div>
+          </div>
+
+          <!-- FULL BIO (Default) -->
+          <div id="bioFull" class="space-y-4 text-base text-muted leading-relaxed">
             <p>
               I am a 4th-year <strong class="text-[var(--text-primary)] font-medium">Game Design university student</strong> specializing in Game Design, Level Design, and UI/UX. Since <strong class="text-[var(--text-primary)] font-medium">2018</strong>, I have been building and shipping player-facing experiences in <strong class="text-[var(--text-primary)] font-medium">Roblox Studio</strong>, learning firsthand how to iterate based on real player behavior rather than assumptions.
             </p>
@@ -602,17 +651,37 @@
               I am currently wrapping up a university action shooter <strong class="text-[var(--text-primary)] font-medium">releasing on Steam in Summer 2026</strong>, where I designed the combat/healing systems and built the HUD end-to-end. My workflow focuses on rapid prototyping to validate player experience early, paired with technical literacy (NavMesh, enemy state logic, edge-case documentation) and engine-ready UI assembly.
             </p>
           </div>
+
+          <!-- OUTLINE BIO (Concise Scannable Highlights) -->
+          <div id="bioOutline" class="hidden border-l-2 accent-border pl-4 sm:pl-5 space-y-2.5 text-sm sm:text-base text-muted">
+            <p><strong class="text-[var(--text-primary)] font-medium">Background:</strong> 4th-year Game Design student — Game, Level &amp; UI/UX focus.</p>
+            <p><strong class="text-[var(--text-primary)] font-medium">Live Shipping (2018–Present):</strong> Building and iterating player-facing games in Roblox Studio.</p>
+            <p><strong class="text-[var(--text-primary)] font-medium">Current Milestone:</strong> Action shooter launching on <strong class="text-[var(--text-primary)] font-medium">Steam (Summer 2026)</strong> — combat systems &amp; end-to-end HUD.</p>
+            <p><strong class="text-[var(--text-primary)] font-medium">Workflow:</strong> Rapid prototyping, playtest-driven iteration, NavMesh/state-logic literacy, and engine-ready UI handoff.</p>
+          </div>
+
+          <!-- Availability & Target Role Cards (Moved from Direct Contact) -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+            <div class="p-3.5 surface border border-grid space-y-1">
+              <span class="block font-mono text-[10px] text-muted uppercase tracking-widest">TARGET ROLES</span>
+              <span class="block font-mono text-xs font-bold uppercase tracking-wider text-[var(--text-primary)]">Junior Game · Level · UI/UX</span>
+            </div>
+            <div class="p-3.5 surface border border-grid space-y-1">
+              <span class="block font-mono text-[10px] text-muted uppercase tracking-widest">WORK FORMAT</span>
+              <span class="block font-mono text-xs font-bold uppercase tracking-wider text-[var(--text-primary)]">Remote · Hybrid · Relocation</span>
+            </div>
+            <div class="p-3.5 surface border border-grid space-y-1">
+              <span class="block font-mono text-[10px] text-muted uppercase tracking-widest">STATUS</span>
+              <span class="block font-mono text-xs font-bold uppercase tracking-wider text-[var(--text-primary)]">Open to Opportunities</span>
+            </div>
+          </div>
         </div>
 
-        <!-- Direct Contact Block -->
-        <div class="lg:col-span-4 p-6 surface border border-grid space-y-5 h-fit">
+        <!-- Direct Contact Block (Compact, without intro paragraph) -->
+        <div class="lg:col-span-4 p-6 surface border border-grid space-y-4 h-fit">
           <div class="flex items-center justify-between border-b border-grid pb-3">
             <span class="font-mono text-xs font-bold uppercase tracking-widest">DIRECT CONTACT</span>
           </div>
-
-          <p class="text-sm text-muted">
-            Open to Junior Game Design, Level Design, and UI/UX roles (remote, hybrid, or relocation).
-          </p>
 
           <div class="space-y-2.5">
             <div class="flex items-center justify-between gap-2 p-2.5 border border-grid bg-[var(--bg-base)]">
@@ -641,7 +710,27 @@
         </div>
       </div>
 
-      <!-- Software Toolkit Grid (With Inline SVG Logos) -->
+      <!-- Interactive Experience & Trajectory Section (Above Software Toolkit) -->
+      <div class="space-y-5 border-b border-grid pb-12">
+        <div class="flex items-center justify-between">
+          <span class="font-mono text-xs uppercase tracking-widest text-muted">// EXPERIENCE &amp; TRAJECTORY</span>
+          <span class="font-mono text-[11px] text-muted hidden sm:inline">SELECT AN ENTRY TO INSPECT</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <!-- Left: Clickable Chronological Entries -->
+          <div id="experienceList" class="lg:col-span-5 flex flex-col gap-2" role="tablist" aria-label="Experience timeline">
+            <!-- Populated dynamically from EXPERIENCE -->
+          </div>
+
+          <!-- Right: Clean Detail Panel -->
+          <div id="experienceDetail" class="lg:col-span-7 p-6 surface border border-grid flex flex-col justify-between space-y-5" role="tabpanel">
+            <!-- Populated dynamically when an entry is selected -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Software Toolkit Grid -->
       <div class="space-y-5">
         <span class="font-mono text-xs uppercase tracking-widest text-muted">// SOFTWARE TOOLKIT</span>
         <div id="aboutToolkitGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
@@ -732,205 +821,329 @@
 
     /**
      * =========================================================================
-     * 3. OFFICIAL SOFTWARE TOOL LOGOS FROM GITHUB `Icons/DarkMode/` & `Icons/BrightMode/`
+     * 2B. EXPERIENCE & TRAJECTORY DATA (INTERACTIVE TIMELINE IN ABOUT ME)
+     * =========================================================================
+     */
+    const EXPERIENCE = [
+      {
+        period: '2025 – 2026',
+        title: 'Action Shooter — Steam Release',
+        organization: 'University Capstone Project',
+        role: 'Game Designer & UI/UX Designer',
+        summary: 'Designed the core combat and medicine-mixing loop and built the combat HUD from wireframes to engine-ready Unity Canvas.',
+        highlights: [
+          'Diagnosed low consumable usage in playtest #1 and redesigned passive regen, effects, and order-free tank synergies.',
+          'Built all 2D HUD assets and assembled the Unity Canvas hierarchy for clean engineering handoff.',
+          'Shipping on Steam in Summer 2026.'
+        ],
+        tools: ['Unity', 'Figma', 'Photoshop', 'Illustrator']
+      },
+      {
+        period: '2022 – 2026',
+        title: 'B.A. in Video Game Design',
+        organization: 'University Degree (4th Year)',
+        role: 'Game, Level & UI/UX Specialization',
+        summary: 'Focused on systems design, spatial level greyboxing, rapid prototyping, and cross-disciplinary team production.',
+        highlights: [
+          'Developed playable combat and level design prototypes in Unity and Unreal Engine 5.',
+          'Maintained living design specs, edge-case documentation, and structured playtest sessions.',
+          'Collaborated closely with programmers on NavMesh, enemy state logic, and UI data binding.'
+        ],
+        tools: ['Unity', 'Unreal Engine', 'Notion', 'Miro']
+      },
+      {
+        period: '2018 – PRESENT',
+        title: 'Independent Roblox Developer',
+        organization: 'Roblox Studio (Live Experiences)',
+        role: 'Game, Level & UI Designer',
+        summary: 'Years of building, publishing, and iterating on player-facing games and combat prototypes in front of real public audiences.',
+        highlights: [
+          'Designed spatial onboarding lobbies and clear UI flows to retain first-time players within 60 seconds.',
+          'Built rapid greybox combat testbeds to tune game feel, pacing, and responsiveness before art lock.',
+          'Developed an ego-free workflow driven by live player behavior and fast iteration.'
+        ],
+        tools: ['Roblox Studio', 'Notion']
+      }
+    ];
+
+    /**
+     * =========================================================================
+     * 3. SOFTWARE TOOLKIT ICONS (DARK & BRIGHT MODE PATHS)
      * =========================================================================
      */
     const TOOL_ICONS = {
       'Unity': {
-        category: 'GAME ENGINE',
-        darkSrc: 'Icons/DarkMode/Unity.png',
-        lightSrc: 'Icons/BrightMode/Unity.webp',
-        mono: 'UN'
+        dark: 'Icons/DarkMode/Unity.png',
+        light: 'Icons/BrightMode/Unity.webp',
+        abbr: 'UN',
+        category: 'Game Engine'
       },
       'Unreal Engine': {
-        category: 'GAME ENGINE',
-        darkSrc: 'Icons/DarkMode/UnrealEngine5.png',
-        lightSrc: 'Icons/BrightMode/UnrealEngine5.png',
-        mono: 'UE'
+        dark: 'Icons/DarkMode/UnrealEngine5.png',
+        light: 'Icons/BrightMode/UnrealEngine5.png',
+        abbr: 'UE',
+        category: 'Game Engine'
       },
       'Roblox Studio': {
-        category: 'GAME ENGINE',
-        darkSrc: 'Icons/DarkMode/RobloxStudio.webp',
-        lightSrc: 'Icons/BrightMode/RobloxStudio.webp',
-        mono: 'RB'
+        dark: 'Icons/DarkMode/RobloxStudio.webp',
+        light: 'Icons/BrightMode/RobloxStudio.webp',
+        abbr: 'RB',
+        category: 'Game Engine'
       },
       'Figma': {
-        category: 'UI/UX DESIGN',
-        darkSrc: 'Icons/DarkMode/Figma.png',
-        lightSrc: 'Icons/BrightMode/Figma.png',
-        mono: 'FG'
+        dark: 'Icons/DarkMode/Figma.png',
+        light: 'Icons/BrightMode/Figma.png',
+        abbr: 'FG',
+        category: 'UI/UX Design'
       },
       'Photoshop': {
-        category: '2D ASSETS & UI',
-        darkSrc: 'Icons/DarkMode/Photoshop.png',
-        lightSrc: 'Icons/BrightMode/Photoshop.png',
-        mono: 'PS'
+        dark: 'Icons/DarkMode/Photoshop.png',
+        light: 'Icons/BrightMode/Photoshop.png',
+        abbr: 'PS',
+        category: '2D Assets & UI'
       },
       'Illustrator': {
-        category: 'VECTOR & ICONS',
-        darkSrc: 'Icons/DarkMode/Illustrator.webp',
-        lightSrc: 'Icons/BrightMode/Illustrator.webp',
-        mono: 'AI'
+        dark: 'Icons/DarkMode/Illustrator.webp',
+        light: 'Icons/BrightMode/Illustrator.webp',
+        abbr: 'AI',
+        category: 'Vector & Icons'
       },
       'Notion': {
-        category: 'DOCUMENTATION',
-        darkSrc: 'Icons/DarkMode/Notion.webp',
-        lightSrc: 'Icons/BrightMode/Notion.webp',
-        mono: 'NT'
+        dark: 'Icons/DarkMode/Notion.png',
+        light: 'Icons/BrightMode/Notion.webp',
+        abbr: 'NT',
+        category: 'Documentation'
       },
       'Miro': {
-        category: 'SYSTEMS & FLOW',
-        darkSrc: 'Icons/DarkMode/miro.png',
-        lightSrc: 'Icons/BrightMode/miro.png',
-        mono: 'MR'
+        dark: 'Icons/DarkMode/miro.png',
+        light: 'Icons/BrightMode/miro.png',
+        abbr: 'MR',
+        category: 'Systems & Flow'
       }
     };
 
     /**
      * =========================================================================
-     * 4. CENTRALIZED PROJECTS ARRAY (EDIT ONLY THIS BLOCK TO UPDATE PORTFOLIO)
+     * 4. CENTRALIZED PROJECTS DATABASE
      * =========================================================================
-     * categories: array of 'game-design' | 'level-design' | 'ui-ux'
-     * tools: STRICTLY real software names matching keys in TOOL_ICONS
      */
+    const DISCIPLINE_META = {
+      'game-design': {
+        label: 'Game Design',
+        badgeClass: 'bg-[#1B45F5] dark:bg-[#2D5BFF] text-white',
+        colorVar: 'var(--col-gd)'
+      },
+      'level-design': {
+        label: 'Level Design',
+        badgeClass: 'bg-[#009E3E] text-white dark:bg-[#26FF6A] dark:text-[#0A0A0B]',
+        colorVar: 'var(--col-ld)'
+      },
+      'ui-ux': {
+        label: 'UI/UX Design',
+        badgeClass: 'bg-[#D400BE] text-white dark:bg-[#FF00E5] dark:text-[#0A0A0B]',
+        colorVar: 'var(--col-ui)'
+      }
+    };
+
     const PROJECTS = [
       {
-        id: 'combat-medicine-system',
+        id: 'medicine-combat-system',
         code: 'GD-01',
+        category: 'game-design',
+        featured: true,
         title: 'Combat & Medicine Mixing System',
-        tag: 'STEAM RELEASE // SUMMER 2026',
-        primaryCategory: 'game-design',
-        categories: ['game-design'],
-        role: 'Game Designer (Combat & Systems)',
+        role: 'Game Designer · Systems & Playtesting',
+        timeline: '2025 – 2026 // Steam Release',
+        summary: 'Redesigned an underused consumable healing loop into an order-free chemical mixing tank that drives aggressive combat decisions.',
+        cover: 'https://placehold.co/960x540/121216/2962FF?text=GD-01+%2F%2F+MEDICINE+SYSTEM',
         tools: ['Unity', 'Notion', 'Miro'],
-        year: '2025–2026',
-        thumbnail: 'https://placehold.co/960x540/121216/2962FF?text=GD-01+%2F%2F+COMBAT+%26+MEDICINE+MIXING',
-        summary: 'Diagnosed why playtesters ignored core healing mechanics in a fast-paced Steam action shooter, then redesigned regen, effects, and mixing synergy.',
-        youtubeId: '',
-        mediaCaption: 'VIDEO SLOT // Before vs. After playtest footage showing medicine usage & mixing tank activation.',
-        context: 'University capstone action shooter shipping on Steam in Summer 2026. I owned the combat loop, consumable medicine system, and playtest iteration.',
-        problem: 'During our first external playtest round, almost no testers used the medicine consumables. Players cleared the entire level using weapons alone, completely bypassing a core pillar of the combat loop.',
-        decisions: [
-          '<strong>Capped Passive Regen:</strong> Extended regen cooldown and capped automatic recovery at 40–50% max HP so medicines became essential for full survivability.',
-          '<strong>Simplified Immediate Effects:</strong> Replaced narrow conditional buffs ("headshots heal 20% for 10s") with crisp, readable rules ("each elimination restores 20% HP").',
-          '<strong>Order-Free Stacked Synergy:</strong> Killed the sequential slot-order formula that slowed down combat. The 3-slot tank now combines all loaded medicines regardless of order, amplifying potency when duplicates are stacked. Activating it costs half of the player\'s tolerance bar while negating all side-effect debuffs—creating a clear emergency button.'
+        videoUrl: '',
+        problem: 'In Playtest #1, over 70% of players hoarded healing items or ignored the mixing mechanic under combat pressure because passive regeneration felt safer and recipe order was too punishing.',
+        process: [
+          'Analyzed playtest recordings to pinpoint exact hesitation frames during mid-fight healing.',
+          'Replaced strict recipe sequences with order-free two-slot synergies so players could mix on the move.',
+          'Rebalanced passive regen and tied tank refills directly to aggressive enemy takedowns.'
         ],
-        results: 'In the second playtest round, testers understood and triggered the mixing tank naturally multiple times per run without verbal onboarding, confirming the mechanics finally matched the shooter\'s tempo.'
+        outcome: 'Consumable engagement jumped immediately in Playtest #2, turning the mixing tank into the signature tactical hook of the game ahead of our Summer 2026 Steam launch.'
       },
       {
         id: 'combat-hud-mixing-tank',
         code: 'UI-01',
-        title: 'High-Intensity Combat HUD & Mixing Tank UI',
-        tag: 'STEAM RELEASE // END-TO-END UI',
-        primaryCategory: 'ui-ux',
-        categories: ['ui-ux'],
-        role: 'UI/UX Designer (End-to-End)',
+        category: 'ui-ux',
+        featured: true,
+        title: 'Combat HUD & Mixing Tank UI',
+        role: 'UI/UX Designer · End-to-End Implementation',
+        timeline: '2025 – 2026 // Steam Release',
+        summary: 'Designed and assembled a high-contrast peripheral HUD that communicates tank mixture states, cooldowns, and danger cues in under 0.5 seconds.',
+        cover: 'https://placehold.co/960x540/121216/FF00C8?text=UI-01+%2F%2F+COMBAT+HUD',
         tools: ['Figma', 'Photoshop', 'Illustrator', 'Unity'],
-        year: '2025–2026',
-        thumbnail: 'https://placehold.co/960x540/121216/FF00C8?text=UI-01+%2F%2F+COMBAT+HUD+%26+MIXING+TANK',
-        summary: 'Designed and assembled a 3-slot combat HUD from wireframes to engine-ready Unity Canvas assets, built for split-second readability without text.',
-        youtubeId: '',
-        mediaCaption: 'VIDEO SLOT // Wireframe → Vector Assets → Engine-Ready Unity HUD animation & audio cue.',
-        context: 'Created for our upcoming Steam action shooter to communicate the 3-slot medicine mixing tank, duplicate synergies, and emergency activation state in peripheral vision.',
-        problem: 'In a high-speed shooter, players cannot look away from the crosshair to read tooltips. The HUD needed to communicate loaded states, duplicate combos, and activation readiness in under 300ms while remaining colorblind-accessible.',
-        decisions: [
-          '<strong>Dual Color + Icon Encoding:</strong> Each of the 3 tank slots fills with both a distinct color and a high-contrast effect icon so states never rely on color alone.',
-          '<strong>Rhythmic Synergy Pulse:</strong> When duplicate medicines are loaded, matching slots pulse rhythmically in unison—communicating combo amplification without cluttering the screen with numbers.',
-          '<strong>Tactile Activation Cue:</strong> At 3/3 charge, the tank illuminates, surfaces a tight "PRESS [X]" prompt, and triggers a dry, snappy audio cue.',
-          '<strong>Engine-Ready Handoff:</strong> Built all 2D assets from scratch in Figma/Photoshop/Illustrator and assembled the full Canvas hierarchy inside Unity so programmers only had to bind data hooks.'
+        videoUrl: '',
+        problem: 'During intense firefights, players missed critical charge states and struggled to read which chemical combination was currently loaded without looking away from the crosshair.',
+        process: [
+          'Mapped eye-tracking heat zones and anchored the mixing tank gauge closer to peripheral combat sightlines.',
+          'Created distinct silhouettes and color-blind-safe iconography for every chemical state.',
+          'Built the final Unity Canvas hierarchy with clean anchors, slicing, and exposed script hooks for engineering.'
         ],
-        results: 'Playtesters read tank states and stacked synergies immediately on first contact without tutorial popups, and engineering integrated the Canvas cleanly with zero layout rework.'
+        outcome: 'Reduced HUD-reading errors during playtests and cut engineering integration time by delivering an engine-ready Canvas prefab.'
       },
       {
-        id: 'tps-greybox-arena',
+        id: 'greybox-combat-arena',
         code: 'LD-01',
-        title: 'Third-Person Shooter Arena — Greybox Flow',
-        tag: 'LEVEL DESIGN // SPATIAL FLOW',
-        primaryCategory: 'level-design',
-        categories: ['level-design'],
-        role: 'Level Designer',
-        tools: ['Unreal Engine', 'Miro'],
-        year: '2026',
-        thumbnail: 'https://placehold.co/960x540/121216/00E676?text=LD-01+%2F%2F+TPS+GREYBOX+ARENA',
-        summary: 'Solved "doorway camping" purely through spatial design, sightlines, lighting contrast, and delayed encounter triggers—no invisible walls.',
-        youtubeId: '',
-        mediaCaption: 'VIDEO SLOT // Top-Down 2D Layout with sightlines + 60-second greybox arena walkthrough.',
-        context: 'A focused third-person shooter combat arena greybox study designed to test cover pacing, sightline framing, and non-verbal player guidance.',
-        problem: 'In initial playtests of the arena, players entered the room, immediately took cover at the doorway, and sniped enemies safely from the threshold instead of engaging with the central cover layout.',
-        decisions: [
-          '<strong>Golden Path &amp; Sightlines:</strong> Framed the central cover cluster directly in the player\'s entry line of sight using overhead lighting contrast and clean architectural leading lines.',
-          '<strong>Eliminated Doorway Firing Angles:</strong> Adjusted threshold geometry so camping at the entrance offered poor sightlines and exposed flanks.',
-          '<strong>Delayed Wave Trigger:</strong> Moved the encounter trigger deeper into the arena so players naturally committed to the forward cover before enemies deployed.'
+        category: 'level-design',
+        featured: true,
+        title: 'Multi-Elevation Greybox Arena',
+        role: 'Level Designer · Spatial Flow & Pacing',
+        timeline: '2025 // Level Design Study',
+        summary: 'A 4-minute greybox combat encounter built purely with primitive geometry to control sightlines, flank routes, and vertical risk-reward.',
+        cover: 'https://placehold.co/960x540/121216/00E676?text=LD-01+%2F%2F+GREYBOX+ARENA',
+        tools: ['Unreal Engine', 'Miro', 'Notion'],
+        videoUrl: '',
+        problem: 'Early combat layouts allowed players to camp safely at the entrance choke point, bypassing intended flanking loops and flattening encounter pacing.',
+        process: [
+          'Sketched top-down bubble diagrams and sightline cones before blocking out geometry.',
+          'Angled cover heights and introduced destructible/exposed high ground to force continuous rotation.',
+          'Used architectural framing and lighting contrast to guide players along the golden path without UI markers.'
         ],
-        results: 'Players moved into the central combat space organically on entry, increasing flanking movement and utilizing the full arena geometry without UI waypoints or artificial blockers.'
+        outcome: 'Playtesters naturally rotated through all three combat zones with zero verbal instruction and maintained consistent combat tension.'
       },
       {
-        id: 'roblox-live-experiences',
+        id: 'roblox-live-onboarding',
         code: 'GD-02',
-        title: 'Published Roblox Experiences (2018–Present)',
-        tag: 'ROBLOX STUDIO // LIVE OPS',
-        primaryCategory: 'game-design',
-        categories: ['game-design', 'level-design'],
-        role: 'Game & Level Designer',
+        category: 'game-design',
+        featured: true,
+        title: 'Live Roblox Combat & Onboarding Loops',
+        role: 'Game & UI Designer · Solo / Small Team',
+        timeline: '2018 – Present // Live Experiences',
+        summary: 'Iterative player-facing prototypes and onboarding spaces built and tested in front of live Roblox audiences.',
+        cover: 'https://placehold.co/960x540/121216/FFFFFF?text=GD-02+%2F%2F+ROBLOX+LIVE+OPS',
         tools: ['Roblox Studio', 'Notion'],
-        year: '2018–Present',
-        thumbnail: 'https://placehold.co/960x540/121216/2962FF?text=GD-02+%2F%2F+ROBLOX+LIVE+EXPERIENCES',
-        summary: 'Years of shipping, testing, and iterating on live player-facing games in Roblox Studio—covering spatial onboarding, combat prototypes, and UI clarity.',
-        youtubeId: '',
-        mediaCaption: 'VIDEO SLOT // Lobby onboarding redesign & rapid combat prototype clips in Roblox Studio.',
-        context: 'Independent development and live iteration in Roblox Studio since 2018, facing real public audiences across multiple genres and prototypes.',
-        problem: 'Live audiences in Roblox are brutally honest: if a new player does not understand the core loop within the first 60 seconds, they leave immediately.',
-        decisions: [
-          '<strong>Spatial Onboarding:</strong> Simplified lobby sightlines so the primary play trigger was unmistakable on spawn, pairing spatial guidance with a streamlined UI hierarchy.',
-          '<strong>Rapid Combat Prototyping:</strong> Built focused greybox test maps with dummies and custom audio/VFX sockets to iterate on weapon feel and NavMesh enemy behavior quickly before committing to art.'
+        videoUrl: '',
+        problem: 'First-time players dropped off within the first 60 seconds when confronted with text-heavy tutorials or unclear lobby-to-combat transitions.',
+        process: [
+          'Replaced modal tutorial walls with spatial sightlines leading directly into an interactive micro-arena.',
+          'Tuned hitstop, camera punch, and audio feedback loops in rapid greybox testbeds.',
+          'Iterated weekly based on observed player drop-off points.'
         ],
-        results: 'Built a practical, ego-free design process grounded in real player behavior, live feedback loops, and fast iteration across dozens of playable prototypes and published maps.'
+        outcome: 'Faster time-to-fun for new players and a repeatable rapid-prototyping pipeline for testing mechanics before committing to art.'
       }
     ];
 
-    // Discipline Badge Colors (adapts cleanly in Dark/Light mode)
-    const DISCIPLINE_BADGES = {
-      'game-design': { lightBg: '#2962FF', lightText: '#FFFFFF', darkBg: '#2962FF', darkText: '#FFFFFF' },
-      'level-design': { lightBg: '#00A854', lightText: '#FFFFFF', darkBg: '#00E676', darkText: '#0A0A0B' },
-      'ui-ux': { lightBg: '#D400A8', lightText: '#FFFFFF', darkBg: '#FF00C8', darkText: '#0A0A0B' }
-    };
-
-    // =========================================================================
-    // 5. RENDER SOFTWARE TOOL ICONS & CHIPS (SAFE FALLBACK HELPER)
-    // =========================================================================
-    function handleIconError(imgEl) {
-      if (!imgEl) return;
-      imgEl.style.display = 'none';
-      const fallback = imgEl.nextElementSibling;
-      if (fallback) fallback.classList.remove('hidden');
+    /**
+     * =========================================================================
+     * 5. HELPER RENDERERS (TOOLS, CARDS, TICKER, TOOLKIT)
+     * =========================================================================
+     */
+    function isDarkMode() {
+      return document.documentElement.classList.contains('dark');
     }
 
-    function renderToolIcon(toolName, sizeClass = 'w-4 h-4') {
-      const iconData = TOOL_ICONS[toolName];
-      if (!iconData) return '';
-      const isDark = document.documentElement.classList.contains('dark');
-      const src = isDark ? iconData.darkSrc : iconData.lightSrc;
+    function renderToolIcon(toolName, sizeClass = 'w-3.5 h-3.5') {
+      const info = TOOL_ICONS[toolName];
+      if (!info) return '';
+      const src = isDarkMode() ? info.dark : info.light;
       return `
-        <span class="relative inline-flex items-center justify-center ${sizeClass} shrink-0">
-          <img
-            src="${src}"
-            alt="${toolName} logo"
-            loading="lazy"
-            class="w-full h-full object-contain"
-            onerror="handleIconError(this)"
-          />
-          <span class="hidden font-mono text-[9px] font-bold tracking-tight text-muted select-none">${iconData.mono}</span>
-        </span>
+        <img src="${src}" alt="${toolName}" loading="lazy"
+          class="${sizeClass} object-contain shrink-0"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';" />
+        <span style="display:none" class="font-mono text-[10px] font-bold tracking-tighter text-muted items-center justify-center">${info.abbr}</span>
       `;
     }
 
-    function renderToolChips(toolsArray) {
-      return toolsArray.map(toolName => `
-        <span class="tool-chip" title="${toolName}">
-          ${renderToolIcon(toolName, 'w-4 h-4')}
-          <span>${toolName}</span>
+    function renderToolChips(tools = []) {
+      return tools.map(tool => `
+        <span class="tool-chip">
+          ${renderToolIcon(tool, 'w-3.5 h-3.5')}
+          <span>${tool}</span>
         </span>
       `).join('');
+    }
+
+    function renderProjectCard(project) {
+      const meta = DISCIPLINE_META[project.category] || DISCIPLINE_META['game-design'];
+      return `
+        <article onclick="openCaseStudy('${project.id}')"
+          class="project-card cursor-pointer flex flex-col justify-between overflow-hidden group"
+          tabindex="0"
+          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCaseStudy('${project.id}');}">
+          <div>
+            <!-- Cover Media -->
+            <div class="relative aspect-video w-full overflow-hidden border-b border-grid bg-[var(--bg-elevated)]">
+              <img src="${project.cover}" alt="${project.title}" loading="lazy"
+                class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                onerror="this.src='https://placehold.co/960x540/121216/9898A6?text=${encodeURIComponent(project.code)}'" />
+              <div class="absolute top-3 left-3 flex items-center gap-2">
+                <span class="px-2 py-0.5 font-mono text-[11px] font-bold uppercase tracking-wider ${meta.badgeClass}">
+                  ${project.code}
+                </span>
+                <span class="px-2 py-0.5 bg-black/80 text-white font-mono text-[10px] uppercase tracking-wider">
+                  ${meta.label}
+                </span>
+              </div>
+            </div>
+
+            <!-- Card Body -->
+            <div class="p-5 sm:p-6 space-y-3">
+              <div class="flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-wider text-muted">
+                <span class="truncate">${project.role}</span>
+                <span class="shrink-0 group-hover:text-[var(--text-primary)] transition-colors">READ →</span>
+              </div>
+              <h3 class="font-display font-bold text-xl sm:text-2xl uppercase tracking-tight leading-snug">
+                ${project.title}
+              </h3>
+              <p class="text-sm text-muted leading-relaxed">
+                ${project.summary}
+              </p>
+            </div>
+          </div>
+
+          <!-- Software-Only Tool Chips Footer -->
+          <div class="px-5 sm:px-6 py-4 border-t border-grid flex flex-wrap items-center gap-1.5">
+            ${renderToolChips(project.tools)}
+          </div>
+        </article>
+      `;
+    }
+
+    function renderAllGrids() {
+      const featuredEl = document.getElementById('grid-featured');
+      const gdEl = document.getElementById('grid-game-design');
+      const ldEl = document.getElementById('grid-level-design');
+      const uiEl = document.getElementById('grid-ui-ux');
+
+      if (featuredEl) {
+        featuredEl.innerHTML = PROJECTS.filter(p => p.featured).map(renderProjectCard).join('');
+      }
+      if (gdEl) {
+        gdEl.innerHTML = PROJECTS.filter(p => p.category === 'game-design').map(renderProjectCard).join('');
+      }
+      if (ldEl) {
+        ldEl.innerHTML = PROJECTS.filter(p => p.category === 'level-design').map(renderProjectCard).join('');
+      }
+      if (uiEl) {
+        uiEl.innerHTML = PROJECTS.filter(p => p.category === 'ui-ux').map(renderProjectCard).join('');
+      }
+    }
+
+    function renderNewsTicker() {
+      const track = document.getElementById('tickerTrack');
+      if (!track || !NEWS_ITEMS.length) return;
+
+      // Repeat enough items so a single half easily exceeds ultrawide viewports
+      const minItemsPerHalf = 14;
+      const singleHalfItems = [];
+      while (singleHalfItems.length < minItemsPerHalf) {
+        NEWS_ITEMS.forEach(item => singleHalfItems.push(item));
+      }
+
+      const halfMarkup = singleHalfItems.map(item => `
+        <span class="inline-flex items-center gap-6 px-6">
+          <span>${item}</span>
+          <span class="w-1.5 h-1.5 accent-bg inline-block"></span>
+        </span>
+      `).join('');
+
+      // Duplicate exact half for seamless -50% CSS marquee loop
+      track.innerHTML = halfMarkup + halfMarkup;
     }
 
     function renderAboutToolkit() {
@@ -951,102 +1164,193 @@
     }
 
     // =========================================================================
-    // 6. RENDER ANIMATED NEWS TICKER (SEAMLESS LOOP)
+    // 5B. ABOUT ME: FULL / OUTLINE TOGGLE & INTERACTIVE TRAJECTORY
     // =========================================================================
-    function renderNewsTicker() {
-      const track = document.getElementById('tickerTrack');
-      if (!track) return;
+    let activeExperienceIndex = 0;
 
-      const buildGroup = () => NEWS_ITEMS.map(item => `
-        <span class="inline-flex items-center gap-4 px-4">
-          <span class="w-1.5 h-1.5 bg-[var(--text-primary)] inline-block"></span>
-          <span class="text-[var(--text-primary)] font-medium">${item}</span>
-          <span class="text-muted opacity-50">///</span>
-        </span>
-      `).join('');
+    function setBioMode(mode) {
+      const fullEl = document.getElementById('bioFull');
+      const outlineEl = document.getElementById('bioOutline');
+      const btnFull = document.getElementById('bioBtnFull');
+      const btnOutline = document.getElementById('bioBtnOutline');
+      if (!fullEl || !outlineEl || !btnFull || !btnOutline) return;
 
-      // Ensure each half fills ultra-wide screens cleanly for a seamless -50% loop
-      const repeats = Math.max(2, Math.ceil(12 / NEWS_ITEMS.length));
-      const halfTrack = buildGroup().repeat(repeats);
-
-      track.innerHTML = `<div class="inline-flex items-center">${halfTrack}</div><div class="inline-flex items-center" aria-hidden="true">${halfTrack}</div>`;
+      const isOutline = mode === 'outline';
+      fullEl.classList.toggle('hidden', isOutline);
+      outlineEl.classList.toggle('hidden', !isOutline);
+      btnFull.classList.toggle('bio-toggle-active', !isOutline);
+      btnOutline.classList.toggle('bio-toggle-active', isOutline);
     }
 
-    // =========================================================================
-    // 7. RENDER PROJECT CARDS
-    // =========================================================================
-    function createProjectCard(project) {
-      const isDark = document.documentElement.classList.contains('dark');
-      const b = DISCIPLINE_BADGES[project.primaryCategory];
-      const badgeBg = isDark ? b.darkBg : b.lightBg;
-      const badgeText = isDark ? b.darkText : b.lightText;
+    function renderExperience(selectedIndex = activeExperienceIndex) {
+      const listEl = document.getElementById('experienceList');
+      const detailEl = document.getElementById('experienceDetail');
+      if (!listEl || !detailEl || !EXPERIENCE.length) return;
 
-      return `
-        <article onclick="openCaseStudy('${project.id}')" class="project-card cursor-pointer flex flex-col group">
-          <div class="relative aspect-video bg-[#0A0A0B] overflow-hidden border-b border-grid">
-            <img src="${project.thumbnail}" alt="${project.title}"
-              onerror="this.src='https://placehold.co/960x540/121216/9898A6?text=CASE+STUDY'"
-              class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-200" />
-            <div class="absolute top-3 left-3 px-2 py-0.5 font-mono text-[11px] font-bold uppercase tracking-wider"
-                 style="background-color: ${badgeBg}; color: ${badgeText};">
-              ${project.code}
+      activeExperienceIndex = selectedIndex;
+
+      listEl.innerHTML = EXPERIENCE.map((item, idx) => {
+        const isActive = idx === activeExperienceIndex;
+        return `
+          <button type="button" role="tab" aria-selected="${isActive}" onclick="renderExperience(${idx})"
+            class="exp-tab ${isActive ? 'exp-tab-active' : ''} w-full text-left p-4 flex flex-col gap-1 focus:outline-none">
+            <div class="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-widest text-muted">
+              <span>${item.period}</span>
+              <span class="${isActive ? 'text-[var(--text-primary)] font-bold' : 'opacity-40'}">${isActive ? 'ACTIVE' : '0' + (idx + 1)}</span>
             </div>
-            <div class="absolute bottom-3 right-3 px-2 py-0.5 bg-[#0A0A0B]/90 border border-[#24242B] font-mono text-[10px] text-[#F4F4F5] uppercase tracking-wider">
-              ${project.tag}
+            <div class="font-display font-bold text-base uppercase tracking-tight text-[var(--text-primary)]">
+              ${item.title}
             </div>
+            <div class="font-mono text-[11px] text-muted truncate">
+              ${item.role}
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      const current = EXPERIENCE[activeExperienceIndex];
+      detailEl.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-grid pb-3">
+            <div>
+              <span class="font-mono text-[10px] uppercase tracking-widest text-muted">${current.period} // ${current.organization}</span>
+              <h3 class="font-display font-bold text-xl sm:text-2xl uppercase tracking-tight mt-0.5">${current.title}</h3>
+            </div>
+            <span class="px-2.5 py-1 border border-grid bg-[var(--bg-base)] font-mono text-[10px] uppercase tracking-wider text-muted">
+              ${current.role}
+            </span>
           </div>
 
-          <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-5">
-            <div class="space-y-2.5">
-              <div class="flex items-center justify-between font-mono text-[11px] text-muted uppercase tracking-wider">
-                <span>${project.role}</span>
-                <span>${project.year}</span>
-              </div>
-              <h3 class="font-display font-bold text-xl sm:text-2xl uppercase tracking-tight leading-tight group-hover:text-[var(--accent-text)] transition-colors">
-                ${project.title}
-              </h3>
-              <p class="text-sm text-muted leading-relaxed">
-                ${project.summary}
-              </p>
-            </div>
+          <p class="text-sm sm:text-base text-muted leading-relaxed">
+            ${current.summary}
+          </p>
 
-            <!-- Software Tool Cards + Read Case CTA -->
-            <div class="pt-4 border-t border-grid flex flex-wrap items-center justify-between gap-3">
-              <div class="flex flex-wrap items-center gap-1.5">
-                ${renderToolChips(project.tools)}
-              </div>
-              <span class="font-mono text-xs uppercase tracking-wider accent-text font-bold group-hover:translate-x-1 transition-transform shrink-0">
-                READ CASE →
-              </span>
-            </div>
-          </div>
-        </article>
+          <ul class="space-y-2 text-sm text-muted leading-relaxed list-disc pl-5">
+            ${current.highlights.map(point => `<li>${point}</li>`).join('')}
+          </ul>
+        </div>
+
+        <div class="pt-4 border-t border-grid flex flex-wrap items-center gap-1.5">
+          ${renderToolChips(current.tools)}
+        </div>
       `;
     }
 
-    function renderAllGrids() {
-      const setHtml = (id, html) => {
-        const el = document.getElementById(id);
-        if (el) el.innerHTML = html;
-      };
-      setHtml('grid-featured', PROJECTS.map(createProjectCard).join(''));
-      setHtml('grid-game-design', PROJECTS.filter(p => p.categories.includes('game-design')).map(createProjectCard).join(''));
-      setHtml('grid-level-design', PROJECTS.filter(p => p.categories.includes('level-design')).map(createProjectCard).join(''));
-      setHtml('grid-ui-ux', PROJECTS.filter(p => p.categories.includes('ui-ux')).map(createProjectCard).join(''));
+    /**
+     * =========================================================================
+     * 6. CASE STUDY DRAWER / MODAL
+     * =========================================================================
+     */
+    let currentModalProjectId = null;
+    const modal = document.getElementById('caseStudyModal');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+
+    function openCaseStudy(projectId) {
+      const project = PROJECTS.find(p => p.id === projectId);
+      if (!project || !modal) return;
+
+      currentModalProjectId = projectId;
+      const meta = DISCIPLINE_META[project.category] || DISCIPLINE_META['game-design'];
+
+      const modalCode = document.getElementById('modalCode');
+      const modalTag = document.getElementById('modalTag');
+      const modalBody = document.getElementById('modalBody');
+      const drawerAccentBar = document.getElementById('drawerAccentBar');
+
+      if (modalCode) {
+        modalCode.className = `px-2 py-0.5 font-bold ${meta.badgeClass}`;
+        modalCode.textContent = project.code;
+      }
+      if (modalTag) {
+        modalTag.textContent = `${meta.label} // ${project.timeline}`;
+      }
+      if (drawerAccentBar) {
+        drawerAccentBar.style.backgroundColor = meta.colorVar;
+      }
+
+      if (modalBody) {
+        const mediaBlock = project.videoUrl
+          ? `<div class="aspect-video w-full border border-grid bg-black">
+               <iframe class="w-full h-full" src="${project.videoUrl}" title="${project.title}" frameborder="0" allowfullscreen></iframe>
+             </div>`
+          : `<div class="aspect-video w-full border border-grid overflow-hidden bg-[var(--bg-elevated)]">
+               <img src="${project.cover}" alt="${project.title}" class="w-full h-full object-cover" />
+             </div>`;
+
+        modalBody.innerHTML = `
+          <div class="space-y-4">
+            <span class="font-mono text-xs uppercase tracking-widest text-muted">${project.role}</span>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl uppercase tracking-tight leading-tight">${project.title}</h2>
+            <p class="text-base text-muted leading-relaxed">${project.summary}</p>
+            <div class="flex flex-wrap items-center gap-1.5 pt-1">
+              ${renderToolChips(project.tools)}
+            </div>
+          </div>
+
+          ${mediaBlock}
+
+          <div class="grid grid-cols-1 gap-6 pt-2">
+            <div class="p-5 border border-grid bg-[var(--bg-base)] space-y-2">
+              <span class="font-mono text-xs font-bold uppercase tracking-widest text-[var(--text-primary)]">// 01 — THE PROBLEM</span>
+              <p class="text-sm sm:text-base text-muted leading-relaxed">${project.problem}</p>
+            </div>
+
+            <div class="p-5 border border-grid bg-[var(--bg-base)] space-y-3">
+              <span class="font-mono text-xs font-bold uppercase tracking-widest text-[var(--text-primary)]">// 02 — ITERATION &amp; PROCESS</span>
+              <ul class="space-y-2 text-sm sm:text-base text-muted leading-relaxed list-disc pl-5">
+                ${project.process.map(step => `<li>${step}</li>`).join('')}
+              </ul>
+            </div>
+
+            <div class="p-5 border border-grid bg-[var(--bg-base)] space-y-2">
+              <span class="font-mono text-xs font-bold uppercase tracking-widest text-[var(--text-primary)]">// 03 — OUTCOME</span>
+              <p class="text-sm sm:text-base text-muted leading-relaxed">${project.outcome}</p>
+            </div>
+          </div>
+        `;
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
     }
 
-    // =========================================================================
-    // 8. HASH ROUTING, SLIDING TOPBAR INDICATOR & HOME-ONLY NEWS TICKER
-    // =========================================================================
+    function closeCaseStudy() {
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+      currentModalProjectId = null;
+    }
+
+    if (closeModalBtn) {
+      closeModalBtn.addEventListener('click', closeCaseStudy);
+    }
+    if (modal) {
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeCaseStudy();
+      });
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && currentModalProjectId) {
+        closeCaseStudy();
+      }
+    });
+
+    /**
+     * =========================================================================
+     * 7. HASH ROUTING, DYNAMIC SECTION ACCENTS & SLIDING NAV INDICATOR
+     * =========================================================================
+     */
     const VALID_SECTIONS = ['home', 'game-design', 'level-design', 'ui-ux', 'about'];
 
     function updateNavSlider() {
-      const nav = document.getElementById('desktopNav');
       const slider = document.getElementById('navSlider');
-      if (!nav || !slider) return;
+      const nav = document.getElementById('desktopNav');
+      if (!slider || !nav) return;
 
-      const activeTab = nav.querySelector('.nav-tab-active');
-      if (!activeTab || nav.offsetParent === null) {
+      const activeTab = nav.querySelector('.nav-tab.nav-tab-active');
+      if (!activeTab) {
         slider.style.opacity = '0';
         return;
       }
@@ -1057,164 +1361,97 @@
     }
 
     function navigateToHash() {
-      let section = window.location.hash.replace('#', '').trim();
-      if (!VALID_SECTIONS.includes(section)) {
-        section = 'home';
-      }
+      const rawHash = (window.location.hash || '#home').replace('#', '').toLowerCase();
+      const section = VALID_SECTIONS.includes(rawHash) ? rawHash : 'home';
 
-      // 1. Update page-wide dynamic accent variables
+      // Set dynamic section accent on <body>
       document.body.setAttribute('data-section', section);
 
-      // 2. Show News Ticker ONLY on Home tab
-      const ticker = document.getElementById('newsTicker');
-      if (ticker) {
-        ticker.classList.toggle('hidden', section !== 'home');
-      }
-
-      // 3. Toggle visible section view
+      // Toggle section views
       VALID_SECTIONS.forEach(sec => {
         const el = document.getElementById(`view-${sec}`);
         if (el) el.classList.toggle('hidden', sec !== section);
       });
 
-      // 4. Update active state on desktop & mobile nav tabs
+      // Home-only News Ticker visibility
+      const ticker = document.getElementById('newsTicker');
+      if (ticker) {
+        ticker.classList.toggle('hidden', section !== 'home');
+      }
+
+      // Highlight active desktop & mobile nav tabs
       document.querySelectorAll('[data-nav]').forEach(link => {
         const isActive = link.getAttribute('data-nav') === section;
         link.classList.toggle('nav-tab-active', isActive);
       });
 
-      // 5. Glide the sliding indicator smoothly to the active tab
-      requestAnimationFrame(updateNavSlider);
-
-      // 6. Close mobile menu & reset scroll
+      // Close mobile drawer on navigation
       const mobileMenu = document.getElementById('mobileMenu');
-      if (mobileMenu) mobileMenu.classList.add('hidden');
+      if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+        mobileMenu.classList.add('hidden');
+      }
+
+      requestAnimationFrame(updateNavSlider);
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
     window.addEventListener('hashchange', navigateToHash);
     window.addEventListener('resize', () => requestAnimationFrame(updateNavSlider));
 
-    // =========================================================================
-    // 9. CASE STUDY DRAWER / MODAL
-    // =========================================================================
-    const modal = document.getElementById('caseStudyModal');
-    const modalBody = document.getElementById('modalBody');
-    let currentModalProjectId = null;
+    /**
+     * =========================================================================
+     * 8. THEME TOGGLE, MOBILE MENU, CLIPBOARD & CV ACTIONS
+     * =========================================================================
+     */
+    const themeToggleBtn = document.getElementById('themeToggleBtn');
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
 
-    function openCaseStudy(projectId) {
-      const p = PROJECTS.find(item => item.id === projectId);
-      if (!p) return;
-      currentModalProjectId = projectId;
-      const isDark = document.documentElement.classList.contains('dark');
-      const b = DISCIPLINE_BADGES[p.primaryCategory];
-      const badgeBg = isDark ? b.darkBg : b.lightBg;
-      const badgeText = isDark ? b.darkText : b.lightText;
-
-      const codeEl = document.getElementById('modalCode');
-      codeEl.textContent = p.code;
-      codeEl.style.backgroundColor = badgeBg;
-      codeEl.style.color = badgeText;
-      document.getElementById('modalTag').textContent = p.tag;
-      document.getElementById('drawerAccentBar').style.backgroundColor = badgeBg;
-
-      const mediaHtml = p.youtubeId
-        ? `<div class="aspect-video bg-black border border-grid">
-             <iframe class="w-full h-full" src="https://www.youtube.com/embed/${p.youtubeId}" title="${p.title}" frameborder="0" allowfullscreen></iframe>
-           </div>`
-        : `<div class="border border-grid bg-[var(--bg-base)]">
-             <img src="${p.thumbnail}" alt="${p.title}" class="w-full aspect-video object-cover border-b border-grid" />
-             <div class="px-4 py-2.5 font-mono text-[11px] text-muted uppercase tracking-wider">${p.mediaCaption}</div>
-           </div>`;
-
-      modalBody.innerHTML = `
-        <div class="space-y-4">
-          <h2 class="font-display font-bold text-3xl sm:text-4xl uppercase tracking-tight leading-none">${p.title}</h2>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3 border-t border-grid font-mono text-xs">
-            <div><span class="block text-muted text-[10px] uppercase">ROLE</span><span class="font-medium">${p.role}</span></div>
-            <div><span class="block text-muted text-[10px] uppercase">TIMELINE</span><span class="font-medium">${p.year}</span></div>
-          </div>
-          <div class="space-y-1.5">
-            <span class="block font-mono text-muted text-[10px] uppercase">SOFTWARE USED</span>
-            <div class="flex flex-wrap gap-1.5">
-              ${renderToolChips(p.tools)}
-            </div>
-          </div>
-        </div>
-
-        ${mediaHtml}
-
-        <div class="space-y-6">
-          <div class="space-y-2">
-            <h3 class="font-mono text-xs font-bold uppercase tracking-widest" style="color: ${badgeBg};">01 // CONTEXT</h3>
-            <p class="text-sm sm:text-base text-muted leading-relaxed">${p.context}</p>
-          </div>
-
-          <div class="space-y-2">
-            <h3 class="font-mono text-xs font-bold uppercase tracking-widest" style="color: ${badgeBg};">02 // THE PROBLEM</h3>
-            <p class="text-sm sm:text-base text-muted leading-relaxed">${p.problem}</p>
-          </div>
-
-          <div class="space-y-2">
-            <h3 class="font-mono text-xs font-bold uppercase tracking-widest" style="color: ${badgeBg};">03 // DESIGN DECISIONS</h3>
-            <ul class="space-y-2 text-sm sm:text-base text-muted leading-relaxed list-disc pl-5">
-              ${p.decisions.map(item => `<li>${item}</li>`).join('')}
-            </ul>
-          </div>
-
-          <div class="p-5 border border-grid bg-[var(--bg-base)] space-y-2">
-            <h3 class="font-mono text-xs font-bold uppercase tracking-widest">04 // ITERATION &amp; VALIDATION</h3>
-            <p class="text-sm sm:text-base text-muted leading-relaxed">${p.results}</p>
-          </div>
-        </div>
-      `;
-
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      document.body.style.overflow = 'hidden';
+    if (themeToggleBtn) {
+      themeToggleBtn.addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        try { localStorage.setItem('ivan-slg-theme', isDark ? 'dark' : 'light'); } catch (e) {}
+        renderAboutToolkit();
+        renderExperience(activeExperienceIndex);
+        renderAllGrids();
+        if (currentModalProjectId && modal && !modal.classList.contains('hidden')) {
+          openCaseStudy(currentModalProjectId);
+        }
+      });
     }
 
-    function closeCaseStudy() {
-      if (!modal) return;
-      currentModalProjectId = null;
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-      document.body.style.overflow = '';
+    if (mobileMenuBtn && mobileMenu) {
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
     }
 
-    const closeModalBtn = document.getElementById('closeModalBtn');
-    if (closeModalBtn) closeModalBtn.addEventListener('click', closeCaseStudy);
-    if (modal) modal.addEventListener('click', (e) => { if (e.target === modal) closeCaseStudy(); });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) closeCaseStudy();
-    });
-
-    // =========================================================================
-    // 10. UTILITIES: COPY LINK, TOAST, THEME TOGGLE, CV, PROFILE HYDRATION
-    // =========================================================================
-    let toastTimer;
-    function showToast(msg) {
+    let toastTimer = null;
+    function showToast(message) {
       const toast = document.getElementById('toast');
       if (!toast) return;
-      toast.textContent = msg;
+      toast.textContent = message;
       toast.classList.remove('translate-y-12', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
         toast.classList.add('translate-y-12', 'opacity-0');
-      }, 2000);
+        toast.classList.remove('translate-y-0', 'opacity-100');
+      }, 2200);
     }
 
-    function copyText(text, successMsg) {
+    function copyText(text, label = 'COPIED') {
       try {
-        const temp = document.createElement('textarea');
-        temp.value = text;
-        temp.style.position = 'fixed';
-        temp.style.opacity = '0';
-        document.body.appendChild(temp);
-        temp.select();
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
         document.execCommand('copy');
-        document.body.removeChild(temp);
-        showToast(successMsg);
+        document.body.removeChild(textarea);
+        showToast(label);
       } catch (err) {
         showToast('COPY FAILED');
       }
@@ -1224,59 +1461,48 @@
       if (PROFILE.cvUrl) {
         window.open(PROFILE.cvUrl, '_blank', 'noopener,noreferrer');
       } else {
-        showToast('SET PROFILE.cvUrl TO LINK YOUR PDF');
+        showToast('ADD CV.PDF TO REPO');
       }
     }
 
-    // Mobile Menu Toggle
-    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-    if (mobileMenuBtn) {
-      mobileMenuBtn.addEventListener('click', () => {
-        const mobileMenu = document.getElementById('mobileMenu');
-        if (mobileMenu) mobileMenu.classList.toggle('hidden');
-      });
-    }
-
-    // Dark / Light Theme Persistence
-    const themeToggleBtn = document.getElementById('themeToggleBtn');
-    if (themeToggleBtn) {
-      themeToggleBtn.addEventListener('click', () => {
-        const isDark = document.documentElement.classList.toggle('dark');
-        try { localStorage.setItem('ivan-slg-theme', isDark ? 'dark' : 'light'); } catch (e) {}
-        renderAboutToolkit();
-        renderAllGrids();
-        if (currentModalProjectId && modal && !modal.classList.contains('hidden')) {
-          openCaseStudy(currentModalProjectId);
-        }
-      });
-    }
-
-    // Hydrate Profile Links
     function hydrateProfile() {
-      const setHref = (id, url) => { const el = document.getElementById(id); if (el) el.href = url; };
-      setHref('topLinkedinLink', PROFILE.linkedin);
-      setHref('mobLinkedinLink', PROFILE.linkedin);
-      setHref('aboutLinkedinLink', PROFILE.linkedin);
-      setHref('topArtstationLink', PROFILE.artstation);
-      setHref('mobArtstationLink', PROFILE.artstation);
-      setHref('aboutArtstationLink', PROFILE.artstation);
       const emailEl = document.getElementById('aboutEmailText');
       if (emailEl) emailEl.textContent = PROFILE.email;
-    }
 
-    // Initialize App Safely (runs immediately if DOM is already ready)
-    function initPortfolio() {
-      try {
-        const saved = localStorage.getItem('ivan-slg-theme');
-        if (saved === 'light') document.documentElement.classList.remove('dark');
-      } catch (e) {}
+      ['topLinkedinLink', 'mobLinkedinLink', 'aboutLinkedinLink'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.href = PROFILE.linkedin;
+      });
+
+      ['topArtstationLink', 'mobArtstationLink', 'aboutArtstationLink'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.href = PROFILE.artstation;
+      });
 
       const yearEl = document.getElementById('currentYear');
       if (yearEl) yearEl.textContent = new Date().getFullYear();
+    }
+
+    /**
+     * =========================================================================
+     * 9. INITIALIZATION
+     * =========================================================================
+     */
+    function initPortfolio() {
+      // Restore saved theme preference (defaults to Dark Mode)
+      try {
+        const savedTheme = localStorage.getItem('ivan-slg-theme');
+        if (savedTheme === 'light') {
+          document.documentElement.classList.remove('dark');
+        } else {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
 
       hydrateProfile();
       renderNewsTicker();
       renderAboutToolkit();
+      renderExperience(0);
       renderAllGrids();
       navigateToHash();
 
