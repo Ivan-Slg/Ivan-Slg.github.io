@@ -32,27 +32,92 @@
 
   <style>
     /* =========================================================================
-       1. BASE THEME TOKENS (DARK DEFAULT & LIGHT MODE)
+       6B. HOME HERO WORD ANIMATIONS (FIRST-LOAD + HOVER TRIGGER)
        ========================================================================= */
-    :root {
-      /* Light Mode Surfaces */
-      --bg-base: #F7F7F5;
-      --bg-surface: #FFFFFF;
-      --bg-elevated: #EFEFED;
-      --text-primary: #0A0A0B;
-      --text-muted: #52525B;
-      --border-color: #DCDCE0;
-      --border-strong: #B4B4BC;
+    .hero-word {
+      display: inline-block;
+      cursor: default;
+      user-select: none;
+    }
 
-      /* Default Section Accent (Home & About in Light Mode: Pure Black) */
-      --accent: #0A0A0A;
-      --accent-text: #0A0A0A;
-      --accent-contrast: #FFFFFF;
+    /* 1. TICK — Mechanical ratchet jump + brief Electric Blue flash */
+    .word-tick.is-animating {
+      animation: animTick 520ms cubic-bezier(0.22, 1, 0.36, 1) 0ms 1 both;
+    }
+    @keyframes animTick {
+      0%   { transform: translateY(0) rotate(0deg); color: var(--text-primary); }
+      28%  { transform: translateY(-11px) rotate(-2.5deg); color: var(--col-gd); }
+      52%  { transform: translateY(2px) rotate(1deg); color: var(--col-gd); }
+      72%  { transform: translateY(-4px) rotate(-0.8deg); color: var(--text-primary); }
+      100% { transform: translateY(0) rotate(0deg); color: var(--text-primary); }
+    }
 
-      /* Discipline Palette (Light Mode) */
-      --col-gd: #2962FF;
-      --col-ld: #00A854;
-      --col-ui: #D400A8;
+    /* 2. LOOK — High-contrast visor/HUD chromatic reflection sweep */
+    .word-look.is-animating {
+      background-image: linear-gradient(
+        112deg,
+        var(--text-primary) 0%,
+        var(--text-primary) 34%,
+        var(--col-ui) 46%,
+        #FFFFFF 51%,
+        var(--col-gd) 57%,
+        var(--text-primary) 68%,
+        var(--text-primary) 100%
+      );
+      background-size: 320% 100%;
+      background-position: 100% 0;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: animLookSweep 850ms cubic-bezier(0.4, 0, 0.2, 1) 0ms 1 forwards;
+    }
+    @keyframes animLookSweep {
+      0%   { background-position: 100% 0; }
+      100% { background-position: 0% 0; }
+    }
+
+    /* 3. FEEL GOOD — Tactile squash-and-stretch game-juice bounce + Acid Green echo */
+    .word-feel.is-animating {
+      transform-origin: center bottom;
+      animation: animFeelJuice 720ms cubic-bezier(0.22, 1, 0.36, 1) 0ms 1 both;
+    }
+    @keyframes animFeelJuice {
+      0%   { transform: scale(1, 1) translateY(0); text-shadow: 0 0 0 transparent; }
+      22%  { transform: scale(1.08, 0.86) translateY(3px); text-shadow: 0 0 0 transparent; }
+      48%  { transform: scale(0.95, 1.1) translateY(-7px); color: var(--col-ld); text-shadow: 5px 5px 0 var(--col-ld); }
+      72%  { transform: scale(1.03, 0.96) translateY(1px); color: var(--text-primary); text-shadow: 2px 2px 0 var(--col-ld); }
+      100% { transform: scale(1, 1) translateY(0); color: var(--text-primary); text-shadow: 0 0 0 transparent; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .word-tick.is-animating,
+      .word-look.is-animating,
+      .word-feel.is-animating {
+        animation: none !important;
+        -webkit-text-fill-color: currentColor !important;
+        background: none !important;
+      }
+    }
+
+    /* Case Study Media Carousel */
+    .carousel-btn {
+      background-color: rgba(10, 10, 11, 0.82);
+      color: #F4F4F5;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+    }
+    .carousel-btn:hover {
+      background-color: var(--carousel-accent, var(--accent));
+      color: var(--carousel-contrast, var(--accent-contrast));
+      border-color: var(--carousel-accent, var(--accent));
+    }
+    .carousel-dot {
+      height: 4px;
+      background-color: var(--border-strong);
+      transition: background-color 140ms ease, flex-grow 180ms ease;
+    }
+    .carousel-dot-active {
+      background-color: var(--carousel-accent, var(--accent));
     }
 
     html.dark {
@@ -1106,6 +1171,20 @@
         timeline: '2025 – 2026 // Steam Release',
         summary: 'Redesigned an underused consumable healing loop into an order-free chemical mixing tank that drives aggressive combat decisions.',
         cover: 'https://placehold.co/960x540/121216/2962FF?text=GD-01+%2F%2F+MEDICINE+SYSTEM',
+        gallery: [
+          {
+            src: 'https://placehold.co/960x540/121216/2962FF?text=GD-01+%2F%2F+01+MIXING+LOOP+OVERVIEW',
+            caption: '01 // Order-free chemical mixing loop & combat refill flow'
+          },
+          {
+            src: 'https://placehold.co/960x540/121216/2962FF?text=GD-01+%2F%2F+02+PLAYTEST+ITERATION',
+            caption: '02 // Playtest #1 vs #2 consumable engagement comparison'
+          },
+          {
+            src: 'https://placehold.co/960x540/121216/2962FF?text=GD-01+%2F%2F+03+SYSTEM+SPEC+DIAGRAM',
+            caption: '03 // Two-slot synergy matrix & engineering handoff spec'
+          }
+        ],
         tools: ['Unity', 'Notion', 'Miro'],
         videoUrl: '',
         problem: 'In Playtest #1, over 70% of players hoarded healing items or ignored the mixing mechanic under combat pressure because passive regeneration felt safer and recipe order was too punishing.',
@@ -1126,6 +1205,20 @@
         timeline: '2025 – 2026 // Steam Release',
         summary: 'Designed and assembled a high-contrast peripheral HUD that communicates tank mixture states, cooldowns, and danger cues in under 0.5 seconds.',
         cover: 'https://placehold.co/960x540/121216/FF00C8?text=UI-01+%2F%2F+COMBAT+HUD',
+        gallery: [
+          {
+            src: 'https://placehold.co/960x540/121216/FF00C8?text=UI-01+%2F%2F+01+FINAL+IN-GAME+HUD',
+            caption: '01 // Final high-contrast combat HUD anchored to peripheral sightlines'
+          },
+          {
+            src: 'https://placehold.co/960x540/121216/FF00C8?text=UI-01+%2F%2F+02+WIREFRAMES+%26+ICONOGRAPHY',
+            caption: '02 // Figma wireframes, silhouette states & color-blind-safe icons'
+          },
+          {
+            src: 'https://placehold.co/960x540/121216/FF00C8?text=UI-01+%2F%2F+03+UNITY+CANVAS+SETUP',
+            caption: '03 // Responsive Unity Canvas hierarchy & slicing setup'
+          }
+        ],
         tools: ['Figma', 'Photoshop', 'Illustrator', 'Unity'],
         videoUrl: '',
         problem: 'During intense firefights, players missed critical charge states and struggled to read which chemical combination was currently loaded without looking away from the crosshair.',
@@ -1146,6 +1239,16 @@
         timeline: '2025 // Level Design Study',
         summary: 'A 4-minute greybox combat encounter built purely with primitive geometry to control sightlines, flank routes, and vertical risk-reward.',
         cover: 'https://placehold.co/960x540/121216/00E676?text=LD-01+%2F%2F+GREYBOX+ARENA',
+        gallery: [
+          {
+            src: 'https://placehold.co/960x540/121216/00E676?text=LD-01+%2F%2F+01+TOP-DOWN+FLOW+MAP',
+            caption: '01 // Top-down bubble diagram, sightline cones & flank routes'
+          },
+          {
+            src: 'https://placehold.co/960x540/121216/00E676?text=LD-01+%2F%2F+02+GREYBOX+PERSPECTIVE',
+            caption: '02 // UE5 greybox elevation check & architectural framing'
+          }
+        ],
         tools: ['Unreal Engine', 'Miro', 'Notion'],
         videoUrl: '',
         problem: 'Early combat layouts allowed players to camp safely at the entrance choke point, bypassing intended flanking loops and flattening encounter pacing.',
@@ -1210,6 +1313,13 @@
 
     function renderProjectCard(project) {
       const meta = DISCIPLINE_META[project.category] || DISCIPLINE_META['game-design'];
+      const galleryCount = Array.isArray(project.gallery) ? project.gallery.length : 0;
+      const galleryBadge = galleryCount > 1
+        ? `<span class="absolute top-3 right-3 px-2 py-0.5 bg-black/80 text-white font-mono text-[10px] uppercase tracking-wider border border-white/15">
+             ${String(galleryCount).padStart(2, '0')} SLIDES
+           </span>`
+        : '';
+
       return `
         <article onclick="openCaseStudy('${project.id}')"
           style="--card-accent: ${meta.colorVar};"
@@ -1230,6 +1340,7 @@
                   ${meta.label}
                 </span>
               </div>
+              ${galleryBadge}
             </div>
 
             <!-- Card Body -->
@@ -1436,19 +1547,106 @@
 
     /**
      * =========================================================================
-     * 6. CASE STUDY DRAWER / MODAL
+     * 6. CASE STUDY DRAWER / MODAL & MEDIA CAROUSEL
      * =========================================================================
      */
     let currentModalProjectId = null;
+    let currentSlides = [];
+    let currentSlideIndex = 0;
+    let carouselTouchStartX = null;
     const modal = document.getElementById('caseStudyModal');
     const closeModalBtn = document.getElementById('closeModalBtn');
+
+    function buildProjectSlides(project) {
+      const slides = [];
+      if (project.videoUrl) {
+        slides.push({ type: 'video', src: project.videoUrl, caption: `${project.code} // Video Breakdown` });
+      }
+      if (Array.isArray(project.gallery) && project.gallery.length) {
+        project.gallery.forEach((item, idx) => {
+          if (typeof item === 'string') {
+            slides.push({ type: 'image', src: item, caption: `${project.code} // Slide ${String(idx + 1).padStart(2, '0')}` });
+          } else if (item && item.src) {
+            slides.push({ type: item.type || 'image', src: item.src, caption: item.caption || '' });
+          }
+        });
+      }
+      if (!slides.length && project.cover) {
+        slides.push({ type: 'image', src: project.cover, caption: '' });
+      }
+      return slides;
+    }
+
+    function updateCarouselView() {
+      const stage = document.getElementById('carouselStage');
+      const captionEl = document.getElementById('carouselCaption');
+      const counterEl = document.getElementById('carouselCounter');
+      const dotsEl = document.getElementById('carouselDots');
+      if (!stage || !currentSlides.length) return;
+
+      const slide = currentSlides[currentSlideIndex];
+      if (slide.type === 'video') {
+        stage.innerHTML = `<iframe class="w-full h-full" src="${slide.src}" title="${slide.caption || 'Video'}" frameborder="0" allowfullscreen></iframe>`;
+      } else {
+        stage.innerHTML = `<img src="${slide.src}" alt="${slide.caption || 'Case study image'}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/960x540/121216/9898A6?text=IMAGE+NOT+FOUND'" />`;
+      }
+
+      if (captionEl) {
+        captionEl.textContent = slide.caption || '';
+      }
+      if (counterEl) {
+        counterEl.textContent = `${String(currentSlideIndex + 1).padStart(2, '0')} / ${String(currentSlides.length).padStart(2, '0')}`;
+      }
+      if (dotsEl) {
+        dotsEl.querySelectorAll('[data-slide-idx]').forEach(btn => {
+          const idx = Number(btn.getAttribute('data-slide-idx'));
+          btn.classList.toggle('carousel-dot-active', idx === currentSlideIndex);
+          btn.setAttribute('aria-current', idx === currentSlideIndex ? 'true' : 'false');
+        });
+      }
+    }
+
+    function goToCarouselSlide(index) {
+      if (!currentSlides.length) return;
+      currentSlideIndex = (index + currentSlides.length) % currentSlides.length;
+      updateCarouselView();
+    }
+
+    function nextCarouselSlide() {
+      goToCarouselSlide(currentSlideIndex + 1);
+    }
+
+    function prevCarouselSlide() {
+      goToCarouselSlide(currentSlideIndex - 1);
+    }
+
+    function bindCarouselTouch() {
+      const viewport = document.getElementById('carouselViewport');
+      if (!viewport) return;
+      viewport.addEventListener('touchstart', (e) => {
+        carouselTouchStartX = e.changedTouches[0].clientX;
+      }, { passive: true });
+      viewport.addEventListener('touchend', (e) => {
+        if (carouselTouchStartX === null) return;
+        const deltaX = e.changedTouches[0].clientX - carouselTouchStartX;
+        carouselTouchStartX = null;
+        if (Math.abs(deltaX) > 40) {
+          if (deltaX < 0) nextCarouselSlide();
+          else prevCarouselSlide();
+        }
+      }, { passive: true });
+    }
 
     function openCaseStudy(projectId) {
       const project = PROJECTS.find(p => p.id === projectId);
       if (!project || !modal) return;
 
       currentModalProjectId = projectId;
+      currentSlides = buildProjectSlides(project);
+      currentSlideIndex = 0;
+
       const meta = DISCIPLINE_META[project.category] || DISCIPLINE_META['game-design'];
+      const contrastColor = (project.category === 'game-design' || !isDarkMode()) ? '#FFFFFF' : '#0A0A0B';
 
       const modalCode = document.getElementById('modalCode');
       const modalTag = document.getElementById('modalTag');
@@ -1459,6 +1657,165 @@
         modalCode.className = `px-2 py-0.5 font-bold ${meta.badgeClass}`;
         modalCode.textContent = project.code;
       }
+      if (modalTag) {
+        modalTag.textContent = `${meta.label} // ${project.timeline}`;
+      }
+      if (drawerAccentBar) {
+        drawerAccentBar.style.backgroundColor = meta.colorVar;
+      }
+
+      if (modalBody) {
+        const hasMultiple = currentSlides.length > 1;
+        const mediaBlock = hasMultiple
+          ? `<div style="--carousel-accent: ${meta.colorVar}; --carousel-contrast: ${contrastColor};" class="space-y-2.5">
+               <div id="carouselViewport" class="relative aspect-video w-full border border-grid overflow-hidden bg-[var(--bg-elevated)] select-none">
+                 <div id="carouselStage" class="w-full h-full"></div>
+
+                 <button type="button" onclick="prevCarouselSlide()" aria-label="Previous slide"
+                   class="carousel-btn absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center font-mono text-sm font-bold">
+                   ←
+                 </button>
+                 <button type="button" onclick="nextCarouselSlide()" aria-label="Next slide"
+                   class="carousel-btn absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center font-mono text-sm font-bold">
+                   →
+                 </button>
+
+                 <span id="carouselCounter" class="absolute top-3 right-3 px-2 py-0.5 bg-black/80 text-white font-mono text-[11px] font-bold tracking-wider border border-white/15">
+                   01 / ${String(currentSlides.length).padStart(2, '0')}
+                 </span>
+               </div>
+
+               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                 <p id="carouselCaption" class="font-mono text-[11px] uppercase tracking-wider text-muted truncate"></p>
+                 <div id="carouselDots" class="flex items-center gap-1.5 shrink-0">
+                   ${currentSlides.map((_, idx) => `
+                     <button type="button" data-slide-idx="${idx}" onclick="goToCarouselSlide(${idx})"
+                       aria-label="Go to slide ${idx + 1}"
+                       class="carousel-dot w-7 py-1.5 bg-clip-content cursor-pointer ${idx === 0 ? 'carousel-dot-active' : ''}">
+                     </button>
+                   `).join('')}
+                 </div>
+               </div>
+             </div>`
+          : (currentSlides[0]?.type === 'video'
+              ? `<div class="aspect-video w-full border border-grid bg-black">
+                   <iframe class="w-full h-full" src="${currentSlides[0].src}" title="${project.title}" frameborder="0" allowfullscreen></iframe>
+                 </div>`
+              : `<div class="aspect-video w-full border border-grid overflow-hidden bg-[var(--bg-elevated)]">
+                   <img src="${currentSlides[0]?.src || project.cover}" alt="${project.title}" class="w-full h-full object-cover" />
+                 </div>`);
+
+        modalBody.innerHTML = `
+          <div class="space-y-4">
+            <span class="font-mono text-xs uppercase tracking-widest text-muted">${project.role}</span>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl uppercase tracking-tight leading-tight">${project.title}</h2>
+            <p class="text-base text-muted leading-relaxed">${project.summary}</p>
+            <div class="flex flex-wrap items-center gap-1.5 pt-1">
+              ${renderToolChips(project.tools)}
+            </div>
+          </div>
+
+          ${mediaBlock}
+
+          <div class="grid grid-cols-1 gap-6 pt-2">
+            <div class="p-5 border border-grid bg-[var(--bg-base)] space-y-2">
+              <span class="font-mono text-xs font-bold uppercase tracking-widest text-[var(--text-primary)]">// 01 — THE PROBLEM</span>
+              <p class="text-sm sm:text-base text-muted leading-relaxed">${project.problem}</p>
+            </div>
+
+            <div class="p-5 border border-grid bg-[var(--bg-base)] space-y-3">
+              <span class="font-mono text-xs font-bold uppercase tracking-widest text-[var(--text-primary)]">// 02 — ITERATION &amp; PROCESS</span>
+              <ul class="space-y-2 text-sm sm:text-base text-muted leading-relaxed list-disc pl-5">
+                ${project.process.map(step => `<li>${step}</li>`).join('')}
+              </ul>
+            </div>
+
+            <div class="p-5 border border-grid bg-[var(--bg-base)] space-y-2">
+              <span class="font-mono text-xs font-bold uppercase tracking-widest text-[var(--text-primary)]">// 03 — OUTCOME</span>
+              <p class="text-sm sm:text-base text-muted leading-relaxed">${project.outcome}</p>
+            </div>
+          </div>
+        `;
+
+        if (hasMultiple) {
+          updateCarouselView();
+          bindCarouselTouch();
+        }
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCaseStudy() {
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+      currentModalProjectId = null;
+      currentSlides = [];
+      currentSlideIndex = 0;
+    }
+
+    if (closeModalBtn) {
+      closeModalBtn.addEventListener('click', closeCaseStudy);
+    }
+    if (modal) {
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeCaseStudy();
+      });
+    }
+    document.addEventListener('keydown', (e) => {
+      if (!currentModalProjectId) return;
+      if (e.key === 'Escape') {
+        closeCaseStudy();
+      } else if (e.key === 'ArrowRight' && currentSlides.length > 1) {
+        nextCarouselSlide();
+      } else if (e.key === 'ArrowLeft' && currentSlides.length > 1) {
+        prevCarouselSlide();
+      }
+    });
+
+    /**
+     * =========================================================================
+     * 7. HASH ROUTING, DYNAMIC SECTION ACCENTS & SLIDING NAV INDICATOR
+     * =========================================================================
+     */
+    const VALID_SECTIONS = ['home', 'game-design', 'level-design', 'ui-ux', 'about'];
+    let hasPlayedHomeHeroAnim = false;
+
+    function playHeroWord(el) {
+      if (!el || el.classList.contains('is-animating')) return;
+      el.classList.add('is-animating');
+      el.addEventListener('animationend', () => {
+        el.classList.remove('is-animating');
+      }, { once: true });
+    }
+
+    function initHeroWordHover() {
+      const heroTitle = document.getElementById('homeHeroTitle');
+      if (!heroTitle) return;
+      heroTitle.querySelectorAll('.hero-word').forEach(word => {
+        word.addEventListener('mouseenter', () => playHeroWord(word));
+        word.addEventListener('click', () => playHeroWord(word));
+      });
+    }
+
+    function triggerHomeHeroAnimationOnce() {
+      if (hasPlayedHomeHeroAnim) return;
+      const heroTitle = document.getElementById('homeHeroTitle');
+      if (!heroTitle) return;
+      hasPlayedHomeHeroAnim = true;
+
+      const tickEl = heroTitle.querySelector('.word-tick');
+      const lookEl = heroTitle.querySelector('.word-look');
+      const feelEl = heroTitle.querySelector('.word-feel');
+
+      setTimeout(() => playHeroWord(tickEl), 250);
+      setTimeout(() => playHeroWord(lookEl), 820);
+      setTimeout(() => playHeroWord(feelEl), 1420);
+    }
       if (modalTag) {
         modalTag.textContent = `${meta.label} // ${project.timeline}`;
       }
@@ -1710,6 +2067,7 @@
       } catch (e) {}
 
       hydrateProfile();
+      initHeroWordHover();
       renderNewsTicker();
       renderAboutToolkit();
       renderExperience(0);
