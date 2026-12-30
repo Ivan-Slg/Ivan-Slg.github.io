@@ -735,48 +735,56 @@
 
     /**
      * =========================================================================
-     * 3. OFFICIAL SOFTWARE TOOL LOGOS FROM GITHUB `Icons/` FOLDER (CASE-SENSITIVE)
+     * 3. OFFICIAL SOFTWARE TOOL LOGOS FROM GITHUB `Icons/DarkMode/` & `Icons/BrightMode/`
      * =========================================================================
      */
     const TOOL_ICONS = {
       'Unity': {
         category: 'GAME ENGINE',
-        src: 'Icons/Unity.webp',
+        darkSrc: 'Icons/DarkMode/Unity.png',
+        lightSrc: 'Icons/BrightMode/Unity.webp',
         mono: 'UN'
       },
       'Unreal Engine': {
         category: 'GAME ENGINE',
-        src: 'Icons/UnrealEngine5.png',
+        darkSrc: 'Icons/DarkMode/UnrealEngine5.png',
+        lightSrc: 'Icons/BrightMode/UnrealEngine5.png',
         mono: 'UE'
       },
       'Roblox Studio': {
         category: 'GAME ENGINE',
-        src: 'Icons/RobloxStudio.webp',
+        darkSrc: 'Icons/DarkMode/RobloxStudio.webp',
+        lightSrc: 'Icons/BrightMode/RobloxStudio.webp',
         mono: 'RB'
       },
       'Figma': {
         category: 'UI/UX DESIGN',
-        src: 'Icons/Figma.png',
+        darkSrc: 'Icons/DarkMode/Figma.png',
+        lightSrc: 'Icons/BrightMode/Figma.png',
         mono: 'FG'
       },
       'Photoshop': {
         category: '2D ASSETS & UI',
-        src: 'Icons/Photoshop.png',
+        darkSrc: 'Icons/DarkMode/Photoshop.png',
+        lightSrc: 'Icons/BrightMode/Photoshop.png',
         mono: 'PS'
       },
       'Illustrator': {
         category: 'VECTOR & ICONS',
-        src: 'Icons/Illustrator.webp',
+        darkSrc: 'Icons/DarkMode/Illustrator.webp',
+        lightSrc: 'Icons/BrightMode/Illustrator.webp',
         mono: 'AI'
       },
       'Notion': {
         category: 'DOCUMENTATION',
-        src: 'Icons/Notion.webp',
+        darkSrc: 'Icons/DarkMode/Notion.webp',
+        lightSrc: 'Icons/BrightMode/Notion.webp',
         mono: 'NT'
       },
       'Miro': {
         category: 'SYSTEMS & FLOW',
-        src: 'Icons/miro.png',
+        darkSrc: 'Icons/DarkMode/miro.png',
+        lightSrc: 'Icons/BrightMode/miro.png',
         mono: 'MR'
       }
     };
@@ -903,10 +911,12 @@
     function renderToolIcon(toolName, sizeClass = 'w-4 h-4') {
       const iconData = TOOL_ICONS[toolName];
       if (!iconData) return '';
+      const isDark = document.documentElement.classList.contains('dark');
+      const src = isDark ? iconData.darkSrc : iconData.lightSrc;
       return `
         <span class="relative inline-flex items-center justify-center ${sizeClass} shrink-0">
           <img
-            src="${iconData.src}"
+            src="${src}"
             alt="${toolName} logo"
             loading="lazy"
             class="w-full h-full object-contain"
@@ -1090,11 +1100,12 @@
     // =========================================================================
     const modal = document.getElementById('caseStudyModal');
     const modalBody = document.getElementById('modalBody');
+    let currentModalProjectId = null;
 
     function openCaseStudy(projectId) {
       const p = PROJECTS.find(item => item.id === projectId);
       if (!p) return;
-
+      currentModalProjectId = projectId;
       const isDark = document.documentElement.classList.contains('dark');
       const b = DISCIPLINE_BADGES[p.primaryCategory];
       const badgeBg = isDark ? b.darkBg : b.lightBg;
@@ -1165,6 +1176,7 @@
 
     function closeCaseStudy() {
       if (!modal) return;
+      currentModalProjectId = null;
       modal.classList.add('hidden');
       modal.classList.remove('flex');
       document.body.style.overflow = '';
@@ -1231,7 +1243,11 @@
       themeToggleBtn.addEventListener('click', () => {
         const isDark = document.documentElement.classList.toggle('dark');
         try { localStorage.setItem('ivan-slg-theme', isDark ? 'dark' : 'light'); } catch (e) {}
+        renderAboutToolkit();
         renderAllGrids();
+        if (currentModalProjectId && modal && !modal.classList.contains('hidden')) {
+          openCaseStudy(currentModalProjectId);
+        }
       });
     }
 
