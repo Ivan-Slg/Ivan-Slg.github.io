@@ -120,6 +120,30 @@
       background-color: var(--carousel-accent, var(--accent));
     }
 
+    /* =========================================================================
+       1. THEME VARIABLES (LIGHT MODE DEFAULT IN :root, DARK MODE IN html.dark)
+       ========================================================================= */
+    :root {
+      /* Light Mode Surfaces */
+      --bg-base: #F6F6F4;
+      --bg-surface: #FFFFFF;
+      --bg-elevated: #ECECE8;
+      --text-primary: #0A0A0B;
+      --text-muted: #5A5A66;
+      --border-color: #DCDCE2;
+      --border-strong: #B8B8C4;
+
+      /* Default Section Accent (Home & About in Light Mode: Pure Black) */
+      --accent: #0A0A0B;
+      --accent-text: #0A0A0B;
+      --accent-contrast: #FFFFFF;
+
+      /* Discipline Palette (Light Mode) */
+      --col-gd: #1B45F5;
+      --col-ld: #009E3E;
+      --col-ui: #D400BE;
+    }
+
     html.dark {
       /* Dark Mode Surfaces */
       --bg-base: #0A0A0B;
@@ -346,72 +370,6 @@
       transform: translate(1px, 1px);
       box-shadow: 2px 2px 0px var(--card-accent, var(--accent));
       transition: transform 70ms ease, box-shadow 70ms ease;
-    }
-
-    /* =========================================================================
-       6B. HOME HERO FIRST-LOAD WORD ANIMATIONS (TICK / LOOK / FEEL GOOD)
-       ========================================================================= */
-    .hero-word {
-      display: inline-block;
-    }
-
-    /* 1. TICK — Mechanical ratchet jump + brief Electric Blue flash */
-    .hero-animate .word-tick {
-      animation: animTick 520ms cubic-bezier(0.22, 1, 0.36, 1) 250ms 1 both;
-    }
-    @keyframes animTick {
-      0%   { transform: translateY(0) rotate(0deg); color: var(--text-primary); }
-      28%  { transform: translateY(-11px) rotate(-2.5deg); color: var(--col-gd); }
-      52%  { transform: translateY(2px) rotate(1deg); color: var(--col-gd); }
-      72%  { transform: translateY(-4px) rotate(-0.8deg); color: var(--text-primary); }
-      100% { transform: translateY(0) rotate(0deg); color: var(--text-primary); }
-    }
-
-    /* 2. LOOK — High-contrast visor/HUD chromatic reflection sweep */
-    .hero-animate .word-look {
-      background-image: linear-gradient(
-        112deg,
-        var(--text-primary) 0%,
-        var(--text-primary) 34%,
-        var(--col-ui) 46%,
-        #FFFFFF 51%,
-        var(--col-gd) 57%,
-        var(--text-primary) 68%,
-        var(--text-primary) 100%
-      );
-      background-size: 320% 100%;
-      background-position: 100% 0;
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      animation: animLookSweep 850ms cubic-bezier(0.4, 0, 0.2, 1) 820ms 1 forwards;
-    }
-    @keyframes animLookSweep {
-      0%   { background-position: 100% 0; }
-      100% { background-position: 0% 0; }
-    }
-
-    /* 3. FEEL GOOD — Tactile squash-and-stretch game-juice bounce + Acid Green echo */
-    .hero-animate .word-feel {
-      transform-origin: center bottom;
-      animation: animFeelJuice 720ms cubic-bezier(0.22, 1, 0.36, 1) 1420ms 1 both;
-    }
-    @keyframes animFeelJuice {
-      0%   { transform: scale(1, 1) translateY(0); text-shadow: 0 0 0 transparent; }
-      22%  { transform: scale(1.08, 0.86) translateY(3px); text-shadow: 0 0 0 transparent; }
-      48%  { transform: scale(0.95, 1.1) translateY(-7px); color: var(--col-ld); text-shadow: 5px 5px 0 var(--col-ld); }
-      72%  { transform: scale(1.03, 0.96) translateY(1px); color: var(--text-primary); text-shadow: 2px 2px 0 var(--col-ld); }
-      100% { transform: scale(1, 1) translateY(0); color: var(--text-primary); text-shadow: 0 0 0 transparent; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .hero-animate .word-tick,
-      .hero-animate .word-look,
-      .hero-animate .word-feel {
-        animation: none !important;
-        -webkit-text-fill-color: currentColor !important;
-        background: none !important;
-      }
     }
 
     /* Software Tool Card / Chip */
@@ -1815,97 +1773,6 @@
       setTimeout(() => playHeroWord(tickEl), 250);
       setTimeout(() => playHeroWord(lookEl), 820);
       setTimeout(() => playHeroWord(feelEl), 1420);
-    }
-      if (modalTag) {
-        modalTag.textContent = `${meta.label} // ${project.timeline}`;
-      }
-      if (drawerAccentBar) {
-        drawerAccentBar.style.backgroundColor = meta.colorVar;
-      }
-
-      if (modalBody) {
-        const mediaBlock = project.videoUrl
-          ? `<div class="aspect-video w-full border border-grid bg-black">
-               <iframe class="w-full h-full" src="${project.videoUrl}" title="${project.title}" frameborder="0" allowfullscreen></iframe>
-             </div>`
-          : `<div class="aspect-video w-full border border-grid overflow-hidden bg-[var(--bg-elevated)]">
-               <img src="${project.cover}" alt="${project.title}" class="w-full h-full object-cover" />
-             </div>`;
-
-        modalBody.innerHTML = `
-          <div class="space-y-4">
-            <span class="font-mono text-xs uppercase tracking-widest text-muted">${project.role}</span>
-            <h2 class="font-display font-bold text-3xl sm:text-4xl uppercase tracking-tight leading-tight">${project.title}</h2>
-            <p class="text-base text-muted leading-relaxed">${project.summary}</p>
-            <div class="flex flex-wrap items-center gap-1.5 pt-1">
-              ${renderToolChips(project.tools)}
-            </div>
-          </div>
-
-          ${mediaBlock}
-
-          <div class="grid grid-cols-1 gap-6 pt-2">
-            <div class="p-5 border border-grid bg-[var(--bg-base)] space-y-2">
-              <span class="font-mono text-xs font-bold uppercase tracking-widest text-[var(--text-primary)]">// 01 — THE PROBLEM</span>
-              <p class="text-sm sm:text-base text-muted leading-relaxed">${project.problem}</p>
-            </div>
-
-            <div class="p-5 border border-grid bg-[var(--bg-base)] space-y-3">
-              <span class="font-mono text-xs font-bold uppercase tracking-widest text-[var(--text-primary)]">// 02 — ITERATION &amp; PROCESS</span>
-              <ul class="space-y-2 text-sm sm:text-base text-muted leading-relaxed list-disc pl-5">
-                ${project.process.map(step => `<li>${step}</li>`).join('')}
-              </ul>
-            </div>
-
-            <div class="p-5 border border-grid bg-[var(--bg-base)] space-y-2">
-              <span class="font-mono text-xs font-bold uppercase tracking-widest text-[var(--text-primary)]">// 03 — OUTCOME</span>
-              <p class="text-sm sm:text-base text-muted leading-relaxed">${project.outcome}</p>
-            </div>
-          </div>
-        `;
-      }
-
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeCaseStudy() {
-      if (!modal) return;
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-      document.body.style.overflow = '';
-      currentModalProjectId = null;
-    }
-
-    if (closeModalBtn) {
-      closeModalBtn.addEventListener('click', closeCaseStudy);
-    }
-    if (modal) {
-      modal.addEventListener('click', (e) => {
-        if (e.target === modal) closeCaseStudy();
-      });
-    }
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && currentModalProjectId) {
-        closeCaseStudy();
-      }
-    });
-
-    /**
-     * =========================================================================
-     * 7. HASH ROUTING, DYNAMIC SECTION ACCENTS & SLIDING NAV INDICATOR
-     * =========================================================================
-     */
-    const VALID_SECTIONS = ['home', 'game-design', 'level-design', 'ui-ux', 'about'];
-    let hasPlayedHomeHeroAnim = false;
-
-    function triggerHomeHeroAnimationOnce() {
-      if (hasPlayedHomeHeroAnim) return;
-      const heroTitle = document.getElementById('homeHeroTitle');
-      if (!heroTitle) return;
-      hasPlayedHomeHeroAnim = true;
-      heroTitle.classList.add('hero-animate');
     }
 
     function updateNavSlider() {
