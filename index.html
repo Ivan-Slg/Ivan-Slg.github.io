@@ -24,7 +24,6 @@
           },
           borderRadius: {
             none: '0px',
-            xs: '2px',
           }
         }
       }
@@ -40,21 +39,25 @@
       --bg-base: #F7F7F5;
       --bg-surface: #FFFFFF;
       --bg-elevated: #EFEFED;
-      --text-primary: #0A0A0C;
+      --text-primary: #0A0A0B;
       --text-muted: #52525B;
       --border-color: #DCDCE0;
       --border-strong: #B4B4BC;
 
       /* Default Section Accent (Home & About in Light Mode: Pure Black) */
-      --accent: #0A0A0C;
-      --accent-text: #0A0A0C;
+      --accent: #0A0A0B;
+      --accent-text: #0A0A0B;
       --accent-contrast: #FFFFFF;
-      --accent-soft: rgba(10, 10, 12, 0.08);
+
+      /* Discipline Palette (Light Mode) */
+      --col-gd: #1B45F5;
+      --col-ld: #009E3E;
+      --col-ui: #D400BE;
     }
 
     html.dark {
       /* Dark Mode Surfaces */
-      --bg-base: #0A0A0C;
+      --bg-base: #0A0A0B;
       --bg-surface: #121216;
       --bg-elevated: #1A1A21;
       --text-primary: #F4F4F5;
@@ -65,42 +68,51 @@
       /* Default Section Accent (Home & About in Dark Mode: Pure White) */
       --accent: #FFFFFF;
       --accent-text: #FFFFFF;
-      --accent-contrast: #0A0A0C;
-      --accent-soft: rgba(255, 255, 255, 0.10);
+      --accent-contrast: #0A0A0B;
+
+      /* Discipline Palette (Dark Mode) */
+      --col-gd: #2D5BFF;
+      --col-ld: #26FF6A;
+      --col-ui: #FF00E5;
     }
 
     /* =========================================================================
        2. DYNAMIC SECTION ACCENT OVERRIDES (DRIVEN BY body[data-section])
        ========================================================================= */
-
-    /* Game Design — Vivid Electric Blue */
+    /* Game Design — Electric Blue */
     body[data-section="game-design"] {
-      --accent: #2E4FFF;
-      --accent-text: #2E4FFF;
+      --accent: #1B45F5;
+      --accent-text: #1B45F5;
       --accent-contrast: #FFFFFF;
-      --accent-soft: rgba(46, 79, 255, 0.14);
+    }
+    html.dark body[data-section="game-design"] {
+      --accent: #2D5BFF;
+      --accent-text: #2D5BFF;
+      --accent-contrast: #FFFFFF;
     }
 
-    /* Level Design — Vivid Acid Green */
+    /* Level Design — Acid Green */
     body[data-section="level-design"] {
-      --accent: #1CF258;
-      --accent-text: #008A2E; /* High-legibility green for small text in Light Mode */
-      --accent-contrast: #0A0A0C;
-      --accent-soft: rgba(28, 242, 88, 0.14);
+      --accent: #009E3E;
+      --accent-text: #009E3E;
+      --accent-contrast: #FFFFFF;
     }
     html.dark body[data-section="level-design"] {
-      --accent-text: #1CF258;
+      --accent: #26FF6A;
+      --accent-text: #26FF6A;
+      --accent-contrast: #0A0A0B;
     }
 
-    /* UI/UX — Vivid Electric Magenta/Pink */
+    /* UI/UX — Electric Pink */
     body[data-section="ui-ux"] {
-      --accent: #F500DF;
-      --accent-text: #C800B6; /* High-legibility magenta for small text in Light Mode */
+      --accent: #D400BE;
+      --accent-text: #D400BE;
       --accent-contrast: #FFFFFF;
-      --accent-soft: rgba(245, 0, 223, 0.12);
     }
     html.dark body[data-section="ui-ux"] {
-      --accent-text: #F500DF;
+      --accent: #FF00E5;
+      --accent-text: #FF00E5;
+      --accent-contrast: #0A0A0B;
     }
 
     /* =========================================================================
@@ -138,66 +150,158 @@
       color: var(--text-muted);
     }
 
-    /* Accent Helpers */
+    /* Dynamic Accent Helpers */
     .accent-bg {
       background-color: var(--accent);
       color: var(--accent-contrast);
-      transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+      transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease;
     }
 
     .accent-text {
       color: var(--accent-text);
-      transition: color 150ms ease;
+      transition: color 220ms ease;
     }
 
     .accent-border {
       border-color: var(--accent);
-      transition: border-color 150ms ease;
+      transition: border-color 220ms ease;
     }
 
-    /* Interactive Card Hover: Snappy 140ms, crisp accent border + subtle 2px lift */
+    /* =========================================================================
+       4. DYNAMIC SLIDING TOPBAR NAV INDICATOR & DISCIPLINE HOVER SNAPS
+       ========================================================================= */
+    #navSlider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 0;
+      background-color: var(--accent);
+      pointer-events: none;
+      opacity: 0;
+      transition:
+        transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+        width 280ms cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 220ms ease,
+        opacity 150ms ease;
+    }
+
+    .nav-tab {
+      position: relative;
+      z-index: 1;
+      color: var(--text-muted);
+      border-bottom: 2px solid transparent;
+      transition: color 140ms ease, border-color 140ms ease;
+    }
+
+    .nav-tab:hover:not(.nav-tab-active) {
+      color: var(--text-primary);
+      border-bottom-color: var(--text-primary);
+    }
+
+    /* Discipline-Specific Hover Snaps */
+    .nav-tab[data-nav="game-design"]:hover:not(.nav-tab-active) {
+      color: var(--col-gd);
+      border-bottom-color: var(--col-gd);
+    }
+    .nav-tab[data-nav="level-design"]:hover:not(.nav-tab-active) {
+      color: var(--col-ld);
+      border-bottom-color: var(--col-ld);
+    }
+    .nav-tab[data-nav="ui-ux"]:hover:not(.nav-tab-active) {
+      color: var(--col-ui);
+      border-bottom-color: var(--col-ui);
+    }
+
+    /* Active Tab Text Contrast (Slider sits behind it) */
+    .nav-tab-active {
+      color: var(--accent-contrast) !important;
+      border-bottom-color: transparent !important;
+    }
+
+    /* Mobile Nav Active Fallback */
+    .mobile-nav-tab {
+      color: var(--text-muted);
+      border: 1px solid transparent;
+      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+    }
+    .mobile-nav-tab.nav-tab-active {
+      background-color: var(--accent);
+      color: var(--accent-contrast) !important;
+      border-color: var(--accent);
+    }
+
+    /* =========================================================================
+       5. SEAMLESS INFINITE NEWS TICKER (HOME TAB ONLY)
+       ========================================================================= */
+    .ticker-wrapper {
+      overflow: hidden;
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .ticker-track {
+      display: inline-flex;
+      width: max-content;
+      animation: marathonMarquee 28s linear infinite;
+    }
+
+    .ticker-wrapper:hover .ticker-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes marathonMarquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* =========================================================================
+       6. CARDS, SOFTWARE TOOL CHIPS & VIEW TRANSITIONS
+       ========================================================================= */
     .project-card {
       background-color: var(--bg-surface);
       border: 1px solid var(--border-color);
-      transition: transform 140ms cubic-bezier(0.2, 0.8, 0.2, 1), border-color 140ms ease, box-shadow 140ms ease;
+      transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), border-color 140ms ease;
     }
     .project-card:hover {
       transform: translateY(-2px);
       border-color: var(--accent);
     }
 
-    /* Discipline Jump Block Hover */
     .discipline-block {
       background-color: var(--bg-surface);
       border: 1px solid var(--border-color);
-      transition: transform 140ms ease, border-color 140ms ease;
+      transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), border-color 140ms ease;
     }
     .discipline-block:hover {
       transform: translateY(-2px);
     }
 
-    /* Nav Tab Styling */
-    .nav-tab {
-      color: var(--text-muted);
-      border: 1px solid transparent;
-      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
-    }
-    .nav-tab:hover:not(.nav-tab-active) {
+    /* Software Tool Card / Chip */
+    .tool-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.25rem 0.55rem;
+      background-color: var(--bg-base);
+      border: 1px solid var(--border-color);
       color: var(--text-primary);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      line-height: 1;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      transition: border-color 140ms ease;
+    }
+    .project-card:hover .tool-chip {
       border-color: var(--border-strong);
     }
-    .nav-tab-active {
-      background-color: var(--accent);
-      color: var(--accent-contrast);
-      border-color: var(--accent);
-    }
 
-    /* Section Fade */
     .section-view {
-      animation: viewSnap 140ms ease-out;
+      animation: viewSnap 150ms cubic-bezier(0.22, 1, 0.36, 1);
     }
     @keyframes viewSnap {
-      from { opacity: 0; transform: translateY(4px); }
+      from { opacity: 0; transform: translateY(5px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
@@ -217,30 +321,32 @@
 <body data-section="home" class="font-sans antialiased min-h-screen flex flex-col">
 
   <!-- ===================================================================== -->
-  <!-- FIXED TOPBAR WITH DYNAMIC 2PX ACCENT STRIPE                           -->
+  <!-- FIXED TOPBAR WITH DYNAMIC 2PX ACCENT STRIPE & SLIDING NAV INDICATOR   -->
   <!-- ===================================================================== -->
   <header class="sticky top-0 z-40 w-full surface border-b">
-    <!-- Thin 2px top accent bar that shifts color per section -->
+    <!-- Dynamic 2px top accent bar -->
     <div class="w-full h-[2px] accent-bg"></div>
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
 
-      <!-- Left Brand: ONLY clean bold text "IVAN SLG" (no subtitle, no square icon) -->
-      <a href="#home" class="font-display font-bold text-lg sm:text-xl tracking-tight uppercase focus:outline-none hover:opacity-80 transition-opacity">
+      <!-- Left Brand: Pure bold uppercase IVAN SLG (no subtitle, no colored square) -->
+      <a href="#home" class="font-display font-bold text-lg sm:text-xl tracking-tight uppercase focus:outline-none hover:opacity-80 transition-opacity shrink-0">
         IVAN SLG
       </a>
 
-      <!-- Center Navigation Tabs (Desktop) -->
-      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-1">
-        <a href="#home" data-nav="home" class="nav-tab px-3.5 py-1.5 rounded-none font-mono text-xs font-medium uppercase tracking-wider">Home</a>
-        <a href="#game-design" data-nav="game-design" class="nav-tab px-3.5 py-1.5 rounded-none font-mono text-xs font-medium uppercase tracking-wider">Game Design</a>
-        <a href="#level-design" data-nav="level-design" class="nav-tab px-3.5 py-1.5 rounded-none font-mono text-xs font-medium uppercase tracking-wider">Level Design</a>
-        <a href="#ui-ux" data-nav="ui-ux" class="nav-tab px-3.5 py-1.5 rounded-none font-mono text-xs font-medium uppercase tracking-wider">UI/UX</a>
-        <a href="#about" data-nav="about" class="nav-tab px-3.5 py-1.5 rounded-none font-mono text-xs font-medium uppercase tracking-wider">About</a>
+      <!-- Center Navigation Tabs with Sliding Active Block (Desktop) -->
+      <nav id="desktopNav" aria-label="Primary navigation" class="hidden md:flex items-center relative gap-1">
+        <!-- Sliding background block behind active tab -->
+        <div id="navSlider" aria-hidden="true"></div>
+        <a href="#home" data-nav="home" class="nav-tab px-3.5 py-2 font-mono text-xs font-medium uppercase tracking-wider">Home</a>
+        <a href="#game-design" data-nav="game-design" class="nav-tab px-3.5 py-2 font-mono text-xs font-medium uppercase tracking-wider">Game Design</a>
+        <a href="#level-design" data-nav="level-design" class="nav-tab px-3.5 py-2 font-mono text-xs font-medium uppercase tracking-wider">Level Design</a>
+        <a href="#ui-ux" data-nav="ui-ux" class="nav-tab px-3.5 py-2 font-mono text-xs font-medium uppercase tracking-wider">UI/UX</a>
+        <a href="#about" data-nav="about" class="nav-tab px-3.5 py-2 font-mono text-xs font-medium uppercase tracking-wider">About</a>
       </nav>
 
       <!-- Right Utility Actions -->
-      <div class="flex items-center gap-2">
+      <div class="flex items-center gap-2 shrink-0">
         <!-- Copy Direct Section Link Button -->
         <button id="copySectionLinkBtn" title="Copy direct link to this section"
           class="h-9 px-2.5 sm:px-3 border border-grid hover:border-[var(--accent)] flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-muted hover:text-[var(--text-primary)] transition-colors"
@@ -252,11 +358,20 @@
         </button>
 
         <!-- LinkedIn Icon Link -->
-        <a href="https://linkedin.com/in/ivan-slg" target="_blank" rel="noopener noreferrer" title="LinkedIn Profile"
+        <a id="topLinkedinLink" href="https://linkedin.com/in/ivan-slg" target="_blank" rel="noopener noreferrer" title="LinkedIn Profile"
           class="hidden sm:inline-flex h-9 w-9 items-center justify-center border border-grid hover:border-[var(--accent)] text-muted hover:text-[var(--text-primary)] transition-colors"
           aria-label="LinkedIn">
           <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
             <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+          </svg>
+        </a>
+
+        <!-- ArtStation Icon Link (Geometric Triangle-A SVG) -->
+        <a id="topArtstationLink" href="https://www.artstation.com/ivan-slg" target="_blank" rel="noopener noreferrer" title="ArtStation Portfolio"
+          class="hidden sm:inline-flex h-9 w-9 items-center justify-center border border-grid hover:border-[var(--accent)] text-muted hover:text-[var(--text-primary)] transition-colors"
+          aria-label="ArtStation">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M0 17.723l2.027 3.505h.001a2.424 2.424 0 0 0 2.164 1.333h13.457l-2.792-4.838H0zm24 .025c0-.484-.143-.935-.388-1.314L15.728 2.728a2.424 2.424 0 0 0-2.142-1.289H9.419L21.598 22.54l1.92-3.325c.378-.637.482-.919.482-1.467zm-11.129-3.462L7.428 4.858 1.984 14.286h10.887z"/>
           </svg>
         </a>
 
@@ -292,17 +407,27 @@
 
     <!-- Mobile Navigation Drawer -->
     <div id="mobileMenu" class="hidden md:hidden border-t border-grid surface px-4 py-4 space-y-1.5">
-      <a href="#home" data-nav="home" class="nav-tab block px-3 py-2.5 font-mono text-xs font-medium uppercase tracking-wider">00 // Home</a>
-      <a href="#game-design" data-nav="game-design" class="nav-tab block px-3 py-2.5 font-mono text-xs font-medium uppercase tracking-wider">01 // Game Design</a>
-      <a href="#level-design" data-nav="level-design" class="nav-tab block px-3 py-2.5 font-mono text-xs font-medium uppercase tracking-wider">02 // Level Design</a>
-      <a href="#ui-ux" data-nav="ui-ux" class="nav-tab block px-3 py-2.5 font-mono text-xs font-medium uppercase tracking-wider">03 // UI/UX</a>
-      <a href="#about" data-nav="about" class="nav-tab block px-3 py-2.5 font-mono text-xs font-medium uppercase tracking-wider">04 // About</a>
-      <div class="pt-3 mt-3 border-t border-grid grid grid-cols-2 gap-2">
-        <button onclick="handleCVDownload()" class="py-2.5 px-3 accent-bg font-mono text-xs font-bold uppercase tracking-wider text-center">Download CV</button>
-        <a href="https://linkedin.com/in/ivan-slg" target="_blank" rel="noopener noreferrer" class="py-2.5 px-3 border border-grid font-mono text-xs uppercase tracking-wider text-center">LinkedIn ↗</a>
+      <a href="#home" data-nav="home" class="mobile-nav-tab block px-3 py-2.5 font-mono text-xs font-medium uppercase tracking-wider">00 // Home</a>
+      <a href="#game-design" data-nav="game-design" class="mobile-nav-tab block px-3 py-2.5 font-mono text-xs font-medium uppercase tracking-wider">01 // Game Design</a>
+      <a href="#level-design" data-nav="level-design" class="mobile-nav-tab block px-3 py-2.5 font-mono text-xs font-medium uppercase tracking-wider">02 // Level Design</a>
+      <a href="#ui-ux" data-nav="ui-ux" class="mobile-nav-tab block px-3 py-2.5 font-mono text-xs font-medium uppercase tracking-wider">03 // UI/UX</a>
+      <a href="#about" data-nav="about" class="mobile-nav-tab block px-3 py-2.5 font-mono text-xs font-medium uppercase tracking-wider">04 // About</a>
+      <div class="pt-3 mt-3 border-t border-grid grid grid-cols-3 gap-2">
+        <button onclick="handleCVDownload()" class="py-2.5 px-2 accent-bg font-mono text-[11px] font-bold uppercase tracking-wider text-center">CV ↓</button>
+        <a id="mobLinkedinLink" href="https://linkedin.com/in/ivan-slg" target="_blank" rel="noopener noreferrer" class="py-2.5 px-2 border border-grid font-mono text-[11px] uppercase tracking-wider text-center">LinkedIn ↗</a>
+        <a id="mobArtstationLink" href="https://www.artstation.com/ivan-slg" target="_blank" rel="noopener noreferrer" class="py-2.5 px-2 border border-grid font-mono text-[11px] uppercase tracking-wider text-center">ArtStation ↗</a>
       </div>
     </div>
   </header>
+
+  <!-- ===================================================================== -->
+  <!-- ANIMATED NEWS TICKER BAR (VISIBLE ONLY ON #home)                      -->
+  <!-- ===================================================================== -->
+  <div id="newsTicker" class="w-full border-b border-grid surface py-2.5 ticker-wrapper">
+    <div id="tickerTrack" class="ticker-track font-mono text-[11px] uppercase tracking-widest text-muted">
+      <!-- Populated & duplicated dynamically from NEWS_ITEMS for seamless loop -->
+    </div>
+  </div>
 
   <!-- ===================================================================== -->
   <!-- MAIN CONTENT VIEWS (HASH-ROUTED)                                      -->
@@ -318,8 +443,8 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end border-b border-grid pb-12">
         <div class="lg:col-span-8 space-y-6">
           <div class="inline-flex items-center gap-2.5 px-3 py-1 border border-grid surface font-mono text-[11px] uppercase tracking-widest text-muted">
-            <span class="w-2 h-2 bg-[#1CF258]"></span>
-            <span>STATUS: AVAILABLE FOR JUNIOR ROLES // STEAM RELEASE SUMMER 2026</span>
+            <span class="w-2 h-2 bg-[#26FF6A]"></span>
+            <span>GAME DESIGN · LEVEL DESIGN · UI/UX</span>
           </div>
 
           <h1 class="font-display font-bold text-4xl sm:text-6xl lg:text-7xl uppercase tracking-tight leading-[0.98]">
@@ -327,7 +452,7 @@
           </h1>
 
           <p class="text-base sm:text-lg text-muted max-w-2xl leading-relaxed">
-            4th-year Game Design student building and iterating on player-facing games since 2018. Focused on combat systems, spatial level design, rapid prototyping, and end-to-end UI/UX built for real playtesting.
+            4th-year Game Design student building and shipping player-facing games since 2018. Focused on combat systems, spatial level design, rapid prototyping, and end-to-end UI/UX validated through real playtesting.
           </p>
         </div>
 
@@ -337,7 +462,7 @@
             <span>↓</span>
           </button>
           <a href="#about" class="w-full py-3.5 px-5 border border-grid surface hover:border-[var(--accent)] font-mono text-xs uppercase tracking-widest flex items-center justify-between transition-colors">
-            <span>PROFILE &amp; CONTACT</span>
+            <span>ABOUT ME &amp; CONTACT</span>
             <span>→</span>
           </a>
         </div>
@@ -347,53 +472,53 @@
       <div class="space-y-4">
         <div class="flex items-center justify-between">
           <span class="font-mono text-xs uppercase tracking-widest text-muted">// 01 — SELECT DISCIPLINE VIEW</span>
-          <span class="font-mono text-[11px] text-muted hidden sm:inline">EACH SECTION SHIFTS PAGE ACCENT</span>
+          <span class="font-mono text-[11px] text-muted hidden sm:inline">CLICK TO FILTER BY SPECIALTY</span>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
           <!-- Game Design Block (Electric Blue) -->
-          <a href="#game-design" class="discipline-block p-6 flex flex-col justify-between space-y-6 group hover:border-[#2E4FFF]">
+          <a href="#game-design" class="discipline-block p-6 flex flex-col justify-between space-y-6 group hover:border-[var(--col-gd)]">
             <div class="space-y-3">
               <div class="flex items-center justify-between">
-                <span class="font-mono text-xs font-bold uppercase tracking-wider px-2 py-0.5 bg-[#2E4FFF] text-white">GD // 01</span>
-                <span class="font-mono text-xs text-muted group-hover:text-[#2E4FFF] transition-colors">OPEN →</span>
+                <span class="font-mono text-xs font-bold uppercase tracking-wider px-2 py-0.5 bg-[#1B45F5] dark:bg-[#2D5BFF] text-white">GD // 01</span>
+                <span class="font-mono text-xs text-muted group-hover:text-[var(--col-gd)] transition-colors">OPEN →</span>
               </div>
               <h2 class="font-display font-bold text-2xl uppercase tracking-tight">Game Design</h2>
               <p class="text-sm text-muted leading-relaxed">
                 Combat loops, systems architecture, rapid prototyping, and playtest-driven iteration.
               </p>
             </div>
-            <div class="h-1 w-full bg-[#2E4FFF]"></div>
+            <div class="h-1 w-full bg-[#1B45F5] dark:bg-[#2D5BFF]"></div>
           </a>
 
           <!-- Level Design Block (Acid Green) -->
-          <a href="#level-design" class="discipline-block p-6 flex flex-col justify-between space-y-6 group hover:border-[#1CF258]">
+          <a href="#level-design" class="discipline-block p-6 flex flex-col justify-between space-y-6 group hover:border-[var(--col-ld)]">
             <div class="space-y-3">
               <div class="flex items-center justify-between">
-                <span class="font-mono text-xs font-bold uppercase tracking-wider px-2 py-0.5 bg-[#1CF258] text-[#0A0A0C]">LD // 02</span>
-                <span class="font-mono text-xs text-muted group-hover:text-[#008A2E] dark:group-hover:text-[#1CF258] transition-colors">OPEN →</span>
+                <span class="font-mono text-xs font-bold uppercase tracking-wider px-2 py-0.5 bg-[#009E3E] text-white dark:bg-[#26FF6A] dark:text-[#0A0A0B]">LD // 02</span>
+                <span class="font-mono text-xs text-muted group-hover:text-[var(--col-ld)] transition-colors">OPEN →</span>
               </div>
               <h2 class="font-display font-bold text-2xl uppercase tracking-tight">Level Design</h2>
               <p class="text-sm text-muted leading-relaxed">
                 Greybox arenas, golden paths, line-of-sight control, cover pacing, and non-verbal guidance.
               </p>
             </div>
-            <div class="h-1 w-full bg-[#1CF258]"></div>
+            <div class="h-1 w-full bg-[#009E3E] dark:bg-[#26FF6A]"></div>
           </a>
 
-          <!-- UI/UX Block (Electric Magenta/Pink) -->
-          <a href="#ui-ux" class="discipline-block p-6 flex flex-col justify-between space-y-6 group hover:border-[#F500DF]">
+          <!-- UI/UX Block (Electric Pink) -->
+          <a href="#ui-ux" class="discipline-block p-6 flex flex-col justify-between space-y-6 group hover:border-[var(--col-ui)]">
             <div class="space-y-3">
               <div class="flex items-center justify-between">
-                <span class="font-mono text-xs font-bold uppercase tracking-wider px-2 py-0.5 bg-[#F500DF] text-white">UI // 03</span>
-                <span class="font-mono text-xs text-muted group-hover:text-[#C800B6] dark:group-hover:text-[#F500DF] transition-colors">OPEN →</span>
+                <span class="font-mono text-xs font-bold uppercase tracking-wider px-2 py-0.5 bg-[#D400BE] text-white dark:bg-[#FF00E5] dark:text-[#0A0A0B]">UI // 03</span>
+                <span class="font-mono text-xs text-muted group-hover:text-[var(--col-ui)] transition-colors">OPEN →</span>
               </div>
               <h2 class="font-display font-bold text-2xl uppercase tracking-tight">UI/UX Design</h2>
               <p class="text-sm text-muted leading-relaxed">
                 End-to-end HUDs and menus: wireframes, custom assets, accessible feedback, and engine setup.
               </p>
             </div>
-            <div class="h-1 w-full bg-[#F500DF]"></div>
+            <div class="h-1 w-full bg-[#D400BE] dark:bg-[#FF00E5]"></div>
           </a>
         </div>
       </div>
@@ -434,9 +559,7 @@
         </div>
       </div>
 
-      <div id="grid-game-design" class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <!-- Dynamically populated -->
-      </div>
+      <div id="grid-game-design" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
     </section>
 
     <!-- =================================================================== -->
@@ -459,13 +582,11 @@
         </div>
       </div>
 
-      <div id="grid-level-design" class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <!-- Dynamically populated -->
-      </div>
+      <div id="grid-level-design" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
     </section>
 
     <!-- =================================================================== -->
-    <!-- 4. UI/UX VIEW (#ui-ux) — ELECTRIC MAGENTA/PINK ACCENT               -->
+    <!-- 4. UI/UX VIEW (#ui-ux) — ELECTRIC PINK ACCENT                       -->
     <!-- =================================================================== -->
     <section id="view-ui-ux" class="section-view hidden space-y-10">
       <div class="border-b-2 accent-border pb-8 flex flex-col md:flex-row md:items-end justify-between gap-6">
@@ -484,9 +605,7 @@
         </div>
       </div>
 
-      <div id="grid-ui-ux" class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <!-- Dynamically populated -->
-      </div>
+      <div id="grid-ui-ux" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
     </section>
 
     <!-- =================================================================== -->
@@ -498,13 +617,13 @@
         <!-- Bio -->
         <div class="lg:col-span-8 space-y-5">
           <span class="font-mono text-xs uppercase tracking-widest text-muted">// 04 — PROFILE &amp; WORKFLOW</span>
-          <h1 class="font-display font-bold text-4xl sm:text-5xl uppercase tracking-tight">About Ivan Slg</h1>
+          <h1 class="font-display font-bold text-4xl sm:text-5xl uppercase tracking-tight">ABOUT ME</h1>
           <div class="space-y-4 text-base text-muted leading-relaxed">
             <p>
-              I am a 4th-year <strong class="text-[var(--text-primary)] font-medium">Game Design university student</strong> with hands-on experience building and publishing player-facing projects in <strong class="text-[var(--text-primary)] font-medium">Roblox Studio since 2018</strong>. Working with real players early taught me to kill ideas that only look good on paper and prioritize clarity, pacing, and feel.
+              I am a 4th-year <strong class="text-[var(--text-primary)] font-medium">Game Design university student</strong> specializing in Game Design, Level Design, and UI/UX. Since <strong class="text-[var(--text-primary)] font-medium">2018</strong>, I have been building and shipping player-facing experiences in <strong class="text-[var(--text-primary)] font-medium">Roblox Studio</strong>, learning firsthand how to iterate based on real player behavior rather than assumptions.
             </p>
             <p>
-              I am currently finishing a university action shooter <strong class="text-[var(--text-primary)] font-medium">shipping on Steam this summer</strong>, where I own the combat/healing systems and HUD design. My workflow centers on rapid prototyping to test hypotheses fast, combined with technical literacy (NavMesh, enemy state logic, edge-case specs) to collaborate smoothly with engineers.
+              I am currently wrapping up a university action shooter <strong class="text-[var(--text-primary)] font-medium">releasing on Steam in Summer 2026</strong>, where I designed the combat/healing systems and built the HUD end-to-end. My workflow focuses on rapid prototyping to validate player experience early, paired with technical literacy (NavMesh, enemy state logic, edge-case documentation) and engine-ready UI assembly.
             </p>
           </div>
         </div>
@@ -513,17 +632,17 @@
         <div class="lg:col-span-4 p-6 surface border border-grid space-y-5 h-fit">
           <div class="flex items-center justify-between border-b border-grid pb-3">
             <span class="font-mono text-xs font-bold uppercase tracking-widest">DIRECT CONTACT</span>
-            <span class="w-2 h-2 bg-[#1CF258]"></span>
+            <span class="w-2 h-2 bg-[#26FF6A]"></span>
           </div>
 
           <p class="text-sm text-muted">
-            Open to Junior Game Design, Level Design, and UI/UX roles (onsite, hybrid, or remote).
+            Open to Junior Game Design, Level Design, and UI/UX roles (remote, hybrid, or relocation).
           </p>
 
           <div class="space-y-2.5">
             <div class="flex items-center justify-between gap-2 p-2.5 border border-grid bg-[var(--bg-base)]">
-              <span class="font-mono text-xs truncate">ivan.slg@example.com</span>
-              <button onclick="copyText('ivan.slg@example.com', 'EMAIL COPIED')"
+              <span id="aboutEmailText" class="font-mono text-xs truncate">ivan.slg@example.com</span>
+              <button onclick="copyText(PROFILE.email, 'EMAIL COPIED')"
                 class="px-2.5 py-1 border border-grid hover:border-[var(--accent)] font-mono text-[11px] uppercase tracking-wider shrink-0 transition-colors">
                 COPY
               </button>
@@ -534,47 +653,24 @@
             </button>
 
             <div class="grid grid-cols-2 gap-2 pt-1">
-              <a href="https://linkedin.com/in/ivan-slg" target="_blank" rel="noopener noreferrer"
+              <a id="aboutLinkedinLink" href="https://linkedin.com/in/ivan-slg" target="_blank" rel="noopener noreferrer"
                 class="py-2.5 px-3 border border-grid hover:border-[var(--accent)] font-mono text-xs uppercase tracking-wider text-center transition-colors">
                 LinkedIn ↗
               </a>
-              <a href="https://ivan-slg.itch.io" target="_blank" rel="noopener noreferrer"
+              <a id="aboutArtstationLink" href="https://www.artstation.com/ivan-slg" target="_blank" rel="noopener noreferrer"
                 class="py-2.5 px-3 border border-grid hover:border-[var(--accent)] font-mono text-xs uppercase tracking-wider text-center transition-colors">
-                Itch.io ↗
+                ArtStation ↗
               </a>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Structured Skills & Tools Grid -->
+      <!-- Software Toolkit Grid (With Inline SVG Logos) -->
       <div class="space-y-5">
-        <span class="font-mono text-xs uppercase tracking-widest text-muted">// CAPABILITIES &amp; TOOLKIT</span>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          <div class="p-5 surface border border-grid space-y-3">
-            <div class="font-mono text-xs font-bold uppercase tracking-wider accent-text">01 // Engines</div>
-            <ul class="text-sm text-muted space-y-1.5 font-mono">
-              <li>— Unity (Prototyping, UI, Combat)</li>
-              <li>— Roblox Studio (Since 2018)</li>
-              <li>— Unreal Engine (Greyboxing, LD)</li>
-            </ul>
-          </div>
-          <div class="p-5 surface border border-grid space-y-3">
-            <div class="font-mono text-xs font-bold uppercase tracking-wider accent-text">02 // UI/UX End-to-End</div>
-            <ul class="text-sm text-muted space-y-1.5 font-mono">
-              <li>— Wireframes &amp; Info Hierarchy</li>
-              <li>— Custom Assets &amp; Iconography</li>
-              <li>— Engine-Ready Canvas Assembly</li>
-            </ul>
-          </div>
-          <div class="p-5 surface border border-grid space-y-3">
-            <div class="font-mono text-xs font-bold uppercase tracking-wider accent-text">03 // Technical &amp; Playtest</div>
-            <ul class="text-sm text-muted space-y-1.5 font-mono">
-              <li>— Playtesting &amp; Root-Cause Analysis</li>
-              <li>— Enemy AI Logic &amp; NavMesh Flow</li>
-              <li>— Living Specs &amp; Edge Cases</li>
-            </ul>
-          </div>
+        <span class="font-mono text-xs uppercase tracking-widest text-muted">// SOFTWARE TOOLKIT</span>
+        <div id="aboutToolkitGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+          <!-- Populated dynamically from TOOL_ICONS -->
         </div>
       </div>
 
@@ -590,9 +686,9 @@
       <span>© <span id="currentYear"></span> IVAN SLG // GAME · LEVEL · UI/UX</span>
       <div class="flex items-center gap-5">
         <a href="#home" class="hover:text-[var(--text-primary)] transition-colors">Home</a>
-        <a href="#game-design" class="hover:text-[#2E4FFF] transition-colors">Game</a>
-        <a href="#level-design" class="hover:text-[#008A2E] dark:hover:text-[#1CF258] transition-colors">Level</a>
-        <a href="#ui-ux" class="hover:text-[#C800B6] dark:hover:text-[#F500DF] transition-colors">UI/UX</a>
+        <a href="#game-design" class="hover:text-[var(--col-gd)] transition-colors">Game</a>
+        <a href="#level-design" class="hover:text-[var(--col-ld)] transition-colors">Level</a>
+        <a href="#ui-ux" class="hover:text-[var(--col-ui)] transition-colors">UI/UX</a>
         <a href="#about" class="hover:text-[var(--text-primary)] transition-colors">About</a>
       </div>
     </div>
@@ -634,145 +730,265 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- JAVASCRIPT: CENTRALIZED PROJECT DATA + ROUTING + DYNAMIC ACCENTS      -->
+  <!-- JAVASCRIPT: PROFILE, NEWS TICKER, SOFTWARE ICONS, PROJECTS & ROUTING  -->
   <!-- ===================================================================== -->
   <script>
     /**
      * =========================================================================
-     * 1. CENTRALIZED PROJECTS ARRAY (EDIT ONLY THIS BLOCK TO UPDATE PORTFOLIO)
+     * 1. PROFILE CONFIGURATION (EDIT YOUR LINKS & CV PATH HERE)
      * =========================================================================
-     * category: 'game-design' | 'level-design' | 'ui-ux'
-     * youtubeId: optional YouTube video ID (e.g. 'dQw4w9WgXcQ')
+     */
+    const PROFILE = {
+      name: 'IVAN SLG',
+      email: 'ivan.slg@example.com',
+      linkedin: 'https://linkedin.com/in/ivan-slg',
+      artstation: 'https://www.artstation.com/ivan-slg',
+      cvUrl: '' // e.g., 'Ivan_Slg_CV.pdf' once uploaded to your repo
+    };
+
+    /**
+     * =========================================================================
+     * 2. HOME NEWS TICKER ITEMS (EDITABLE STATUS BAR — SHOWN ONLY ON #home)
+     * =========================================================================
+     */
+    const NEWS_ITEMS = [
+      'AVAILABLE FOR JUNIOR ROLES',
+      'STEAM RELEASE — SUMMER 2026',
+      'GAME DESIGN · LEVEL DESIGN · UI/UX',
+      'OPEN TO REMOTE & RELOCATION',
+      'PLAYTESTING-DRIVEN ITERATION'
+    ];
+
+    /**
+     * =========================================================================
+     * 3. SOFTWARE TOOL LOGOS (STRICTLY REAL SOFTWARE / PROGRAMS ONLY)
+     * =========================================================================
+     */
+    const TOOL_ICONS = {
+      'Unity': {
+        category: 'Game Engine',
+        svg: `<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 1.5L2.5 7v10L12 22.5l9.5-5.5V7L12 1.5zm0 2.3l6.8 3.9-2.8 1.6-4-2.3-4 2.3-2.8-1.6L12 3.8zm-7.5 5.6l2.8 1.6v4.6l-2.8 1.6V9.4zm15 7.8l-2.8-1.6V11l2.8-1.6v7.8zM12 20.2l-6.8-3.9 2.8-1.6 4 2.3 4-2.3 2.8 1.6-6.8 3.9z"/>
+              </svg>`
+      },
+      'Unreal Engine': {
+        category: 'Game Engine',
+        svg: `<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 1.8c4.53 0 8.2 3.67 8.2 8.2s-3.67 8.2-8.2 8.2-8.2-3.67-8.2-8.2 3.67-8.2 8.2-8.2zm-2.4 4.1c-.9.4-1.8 1.2-2.2 2.2.5-.3 1-.3 1.2.1v4.7c0 1.2.7 2 1.9 2 .9 0 1.7-.5 2.3-1.2l.9 1.1c.9-.4 1.8-1.1 2.4-2-.4.2-.8.2-1-.1V8.4c-.7.3-1.5.8-2.1 1.5v4.5c-.4.4-.9.7-1.4.7-.5 0-.8-.3-.8-.9V7.9h-1.2z"/>
+              </svg>`
+      },
+      'Roblox Studio': {
+        category: 'Game Engine',
+        svg: `<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M5.4 2L2 18.6 18.6 22 22 5.4 5.4 2zm8.8 12.1l-4.3-.9.9-4.3 4.3.9-.9 4.3z"/>
+              </svg>`
+      },
+      'Figma': {
+        category: 'UI/UX Design',
+        svg: `<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M8.5 2A3.5 3.5 0 0 0 5 5.5 3.5 3.5 0 0 0 8.5 9H12V2H8.5zm0 7A3.5 3.5 0 0 0 5 12.5 3.5 3.5 0 0 0 8.5 16H12V9H8.5zm0 7A3.5 3.5 0 0 0 5 19.5 3.5 3.5 0 0 0 8.5 23a3.5 3.5 0 0 0 3.5-3.5V16H8.5zM12 2v7h3.5a3.5 3.5 0 1 0 0-7H12zm3.5 7a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z"/>
+              </svg>`
+      },
+      'Notion': {
+        category: 'Documentation',
+        svg: `<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M4.5 3.5L17.5 2l3 2.5v15L7.5 21l-3-2.5v-15zm3.3 3.8v10.2h2.1v-6.4l4.5 6.4h2.1V7.3h-2.1v6.2L9.9 7.3H7.8z"/>
+              </svg>`
+      },
+      'Miro': {
+        category: 'Systems & Flow',
+        svg: `<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M3 4h3.2l2.3 5.5L11.2 4h3.1l2.1 5.5L19.1 4H21v16h-3V10.6L15.4 20h-2.5l-2.3-9.4L8.2 20H5.6L3 10.6V20H3V4z"/>
+              </svg>`
+      },
+      'Photoshop': {
+        category: '2D Assets & UI',
+        svg: `<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M2 2h20v20H2V2zm2 2v16h16V4H4zm3.2 4h3.4c2 0 3.2 1.1 3.2 2.8 0 1.8-1.2 2.9-3.2 2.9H9.1V17H7.2V8zm1.9 4.2h1.3c.9 0 1.5-.5 1.5-1.4 0-.8-.6-1.3-1.5-1.3H9.1v2.7zm5.3 2.6c.5.4 1.2.7 2 .7.7 0 1.1-.3 1.1-.7 0-.5-.4-.7-1.3-1-1.3-.4-2.1-1-2.1-2.1 0-1.3 1.1-2.2 2.7-2.2.9 0 1.7.2 2.2.6l-.6 1.3c-.4-.3-1-.5-1.6-.5-.6 0-1 .2-1 .6 0 .4.4.6 1.3.9 1.4.4 2.1 1 2.1 2.2 0 1.3-1 2.3-2.9 2.3-1 0-2-.3-2.6-.8l.7-1.3z"/>
+              </svg>`
+      }
+    };
+
+    /**
+     * =========================================================================
+     * 4. CENTRALIZED PROJECTS ARRAY (EDIT ONLY THIS BLOCK TO UPDATE PORTFOLIO)
+     * =========================================================================
+     * categories: array of 'game-design' | 'level-design' | 'ui-ux'
+     * tools: STRICTLY real software names matching keys in TOOL_ICONS
      */
     const PROJECTS = [
       {
         id: 'combat-medicine-system',
         code: 'GD-01',
         title: 'Combat & Medicine Mixing System',
-        tag: 'STEAM RELEASE // SYSTEMS',
-        category: 'game-design',
+        tag: 'STEAM RELEASE // SUMMER 2026',
+        primaryCategory: 'game-design',
+        categories: ['game-design'],
         role: 'Game Designer (Combat & Systems)',
-        tools: 'Unity · Playtesting · Living Specs',
+        tools: ['Unity', 'Notion', 'Miro'],
         year: '2025–2026',
-        thumbnail: 'https://placehold.co/960x540/121216/2E4FFF?text=GD-01+%2F%2F+COMBAT+%26+MEDICINE+MIXING',
-        summary: 'Diagnosed why playtesters ignored core healing mechanics in a fast-paced action shooter, then redesigned regen, effects, and mixing synergy.',
+        thumbnail: 'https://placehold.co/960x540/121216/2D5BFF?text=GD-01+%2F%2F+COMBAT+%26+MEDICINE+MIXING',
+        summary: 'Diagnosed why playtesters ignored core healing mechanics in a fast-paced Steam action shooter, then redesigned regen, effects, and mixing synergy.',
         youtubeId: '',
-        mediaCaption: 'MEDIA SLOT // Before vs. After playtest footage showing medicine usage & tank activation.',
-        problem: 'During our first external playtesting round for our upcoming Steam action shooter, almost no testers used the medicine consumables. Players cleared the level using weapons alone, completely bypassing a core pillar of the combat loop.',
-        analysis: [
-          '<strong>Auto-Regen Redundancy:</strong> Full passive health regeneration removed any urgency to consume healing items.',
-          '<strong>Low-Impact, Overly Specific Effects:</strong> Conditional buffs (e.g., "headshots heal 20% for 10s") were too subtle to register during chaotic firefights.',
-          '<strong>High Cognitive Load in Mixing:</strong> Filling the 3-slot tank originally changed the output based on exact slot order. Stopping to calculate formulas clashed directly with the game\'s frantic pace.'
-        ],
+        mediaCaption: 'VIDEO SLOT // Before vs. After playtest footage showing medicine usage & mixing tank activation.',
+        context: 'University capstone action shooter shipping on Steam in Summer 2026. I owned the combat loop, consumable medicine system, and playtest iteration.',
+        problem: 'During our first external playtest round, almost no testers used the medicine consumables. Players cleared the entire level using weapons alone, completely bypassing a core pillar of the combat loop.',
         decisions: [
           '<strong>Capped Passive Regen:</strong> Extended regen cooldown and capped automatic recovery at 40–50% max HP so medicines became essential for full survivability.',
-          '<strong>Simplified Immediate Effects:</strong> Replaced narrow conditions with readable rules (e.g., "each elimination restores 20% HP").',
-          '<strong>Order-Free Stacked Synergy:</strong> Removed sequential formulas. The tank now combines all 3 loaded medicines regardless of order, amplifying potency when duplicates are stacked. Activating it costs half of the player\'s tolerance bar but negates all side-effect debuffs—turning it into a clear emergency button.'
+          '<strong>Simplified Immediate Effects:</strong> Replaced narrow conditional buffs ("headshots heal 20% for 10s") with crisp, readable rules ("each elimination restores 20% HP").',
+          '<strong>Order-Free Stacked Synergy:</strong> Killed the sequential slot-order formula that slowed down combat. The 3-slot tank now combines all loaded medicines regardless of order, amplifying potency when duplicates are stacked. Activating it costs half of the player\'s tolerance bar while negating all side-effect debuffs—creating a clear emergency button.'
         ],
-        results: 'In the second playtest round, testers understood and triggered the mixing tank naturally multiple times per run without verbal onboarding, confirming the mechanics finally aligned with the shooter\'s tempo.'
+        results: 'In the second playtest round, testers understood and triggered the mixing tank naturally multiple times per run without verbal onboarding, confirming the mechanics finally matched the shooter\'s tempo.'
       },
       {
         id: 'combat-hud-mixing-tank',
         code: 'UI-01',
-        title: 'High-Speed Combat HUD & Mixing Tank',
-        tag: 'END-TO-END UI/UX',
-        category: 'ui-ux',
+        title: 'Combat HUD & Mixing Tank Feedback',
+        tag: 'STEAM RELEASE // END-TO-END UI',
+        primaryCategory: 'ui-ux',
+        categories: ['ui-ux'],
         role: 'UI/UX Designer (End-to-End)',
-        tools: 'Figma · Photoshop · Unity Canvas',
+        tools: ['Figma', 'Unity', 'Photoshop'],
         year: '2025–2026',
-        thumbnail: 'https://placehold.co/960x540/121216/F500DF?text=UI-01+%2F%2F+COMBAT+HUD+%26+MIXING+TANK',
-        summary: 'Designed and assembled a 3-slot combat HUD from paper sketches to engine-ready Unity assets, built for split-second readability without text.',
+        thumbnail: 'https://placehold.co/960x540/121216/FF00E5?text=UI-01+%2F%2F+COMBAT+HUD+%26+MIXING+TANK',
+        summary: 'Designed and assembled a 3-slot combat HUD from wireframes to engine-ready Unity Canvas assets, built for split-second readability without text.',
         youtubeId: '',
-        mediaCaption: 'MEDIA SLOT // Paper Sketch → Wireframe → Vector Assets → Engine-Ready Unity HUD.',
-        problem: 'In a high-speed shooter, players cannot look away from the crosshair to read tooltips. The HUD needed to communicate loaded medicines, stacked duplicate synergies, and tank readiness in peripheral vision.',
-        analysis: [
-          '<strong>Zero-Reading Constraint:</strong> Text descriptions fail in active combat; state changes must be readable in under 300ms.',
-          '<strong>Colorblind Accessibility:</strong> Relying solely on medicine color creates ambiguity for colorblind players.',
-          '<strong>Risk/Reward Framing:</strong> Players needed to feel the weight of spending tolerance while recognizing the safe "emergency button" state.'
-        ],
+        mediaCaption: 'VIDEO SLOT // Wireframe → Vector Assets → Engine-Ready Unity HUD animation & audio cue.',
+        context: 'Created for our upcoming Steam action shooter to communicate the 3-slot medicine mixing tank, duplicate synergies, and emergency activation state in peripheral vision.',
+        problem: 'In a high-speed shooter, players cannot look away from the crosshair to read tooltips. The HUD needed to communicate loaded states, duplicate combos, and activation readiness in under 300ms while remaining colorblind-accessible.',
         decisions: [
-          '<strong>Dual Color + Icon Encoding:</strong> Each of the 3 tank slots fills with both a distinct color and a high-contrast effect icon.',
-          '<strong>Rhythmic Synergy Pulse:</strong> When duplicate medicines are loaded, matching slots pulse rhythmically in unison—communicating combo amplification without numbers.',
-          '<strong>Crisp Activation Prompt + Audio Cue:</strong> At 3/3 charge, the tank illuminates, surfaces a tight "PRESS [X]" prompt, and fires a dry, tactile audio cue.',
-          '<strong>Engine Handoff:</strong> Built all vector assets from scratch and assembled the full hierarchy directly inside Unity so programmers only had to bind data hooks.'
+          '<strong>Dual Color + Icon Encoding:</strong> Each of the 3 tank slots fills with both a distinct color and a high-contrast effect icon so states never rely on color alone.',
+          '<strong>Rhythmic Synergy Pulse:</strong> When duplicate medicines are loaded, matching slots pulse rhythmically in unison—communicating combo amplification without cluttering the screen with numbers.',
+          '<strong>Tactile Activation Cue:</strong> At 3/3 charge, the tank illuminates, surfaces a tight "PRESS [X]" prompt, and triggers a dry, snappy audio cue.',
+          '<strong>Engine-Ready Handoff:</strong> Built all 2D assets from scratch in Figma/Photoshop and assembled the full Canvas hierarchy inside Unity so programmers only had to bind data hooks.'
         ],
         results: 'Playtesters read tank states and stacked synergies immediately on first contact without tutorial popups, and engineering integrated the Canvas cleanly with zero layout rework.'
       },
       {
         id: 'tps-greybox-arena',
         code: 'LD-01',
-        title: 'Third-Person Shooter Greybox Arena',
-        tag: 'LEVEL DESIGN // GREYBOX',
-        category: 'level-design',
+        title: 'Third-Person Arena Greybox Study',
+        tag: 'LEVEL DESIGN // SPATIAL FLOW',
+        primaryCategory: 'level-design',
+        categories: ['level-design'],
         role: 'Level Designer',
-        tools: 'Unreal Engine / Unity · Greyboxing',
+        tools: ['Unreal Engine', 'Miro'],
         year: '2026',
-        thumbnail: 'https://placehold.co/960x540/121216/1CF258?text=LD-01+%2F%2F+TPS+GREYBOX+ARENA',
+        thumbnail: 'https://placehold.co/960x540/121216/26FF6A?text=LD-01+%2F%2F+TPS+GREYBOX+ARENA',
         summary: 'Solved "doorway camping" purely through spatial design, sightlines, lighting contrast, and delayed encounter triggers—no invisible walls.',
         youtubeId: '',
-        mediaCaption: 'MEDIA SLOT // Top-Down 2D Layout with sightlines + 60-second greybox walkthrough.',
-        problem: 'In playtests of a large greybox combat arena, players entered the room, took cover at the doorway, and sniped enemies safely from the threshold instead of engaging with the central cover layout.',
-        analysis: [
-          '<strong>Safe Threshold Geometry:</strong> Strong doorway cover combined with immediate enemy spawns rewarded passive camping.',
-          '<strong>Weak Focal Pull:</strong> The central arena lacked strong lighting contrast and clear leading lines from the entry point.',
-          '<strong>Premature Aggro:</strong> Triggering the full wave at the door forced players into defensive instincts before they could read the space.'
-        ],
+        mediaCaption: 'VIDEO SLOT // Top-Down 2D Layout with sightlines + 60-second greybox arena walkthrough.',
+        context: 'A focused third-person shooter combat arena greybox study designed to test cover pacing, sightline framing, and non-verbal player guidance.',
+        problem: 'In initial playtests of the arena, players entered the room, immediately took cover at the doorway, and sniped enemies safely from the threshold instead of engaging with the central cover layout.',
         decisions: [
           '<strong>Golden Path &amp; Sightlines:</strong> Framed the central cover cluster directly in the player\'s entry line of sight using overhead lighting contrast and clean architectural leading lines.',
           '<strong>Eliminated Doorway Firing Angles:</strong> Adjusted threshold geometry so camping at the entrance offered poor sightlines and exposed flanks.',
           '<strong>Delayed Wave Trigger:</strong> Moved the encounter trigger deeper into the arena so players naturally committed to the forward cover before enemies deployed.'
         ],
-        results: 'Players moved into the central combat space organically on entry, increasing flanking movement and utilizing the full arena geometry without needing UI waypoints or invisible blockers.'
+        results: 'Players moved into the central combat space organically on entry, increasing flanking movement and utilizing the full arena geometry without UI waypoints or artificial blockers.'
       },
       {
         id: 'roblox-live-experiences',
         code: 'GD-02',
-        title: 'Live Roblox Studio Experiences (2018–Present)',
+        title: 'Live-Published Roblox Experiences (2018–Present)',
         tag: 'ROBLOX STUDIO // LIVE OPS',
-        category: 'game-design',
-        role: 'Game, Level & UI Designer',
-        tools: 'Roblox Studio · Rapid Prototyping · UI',
+        primaryCategory: 'game-design',
+        categories: ['game-design', 'level-design'],
+        role: 'Game & Level Designer',
+        tools: ['Roblox Studio', 'Figma'],
         year: '2018–Present',
-        thumbnail: 'https://placehold.co/960x540/121216/2E4FFF?text=GD-02+%2F%2F+ROBLOX+LIVE+EXPERIENCES',
-        summary: 'Years of shipping, testing, and iterating on real player-facing games in Roblox Studio—covering onboarding, spatial guidance, and UI clarity.',
+        thumbnail: 'https://placehold.co/960x540/121216/2D5BFF?text=GD-02+%2F%2F+ROBLOX+LIVE+EXPERIENCES',
+        summary: 'Years of shipping, testing, and iterating on live player-facing games in Roblox Studio—covering spatial onboarding, combat prototypes, and UI clarity.',
         youtubeId: '',
-        mediaCaption: 'MEDIA SLOT // Lobby onboarding redesign & combat prototype clips from Roblox Studio.',
-        problem: 'Live audiences in Roblox are brutally honest: if a new player does not understand the core loop within the first 60 seconds, they immediately leave.',
-        analysis: [
-          '<strong>First-Two-Minute Drop-off:</strong> Cluttered menus and unclear lobby layouts caused early abandonment before players reached core gameplay.',
-          '<strong>Prototyping Velocity:</strong> Needed fast ways to test weapon feel, enemy NavMesh behavior, and level flow before committing to art.'
-        ],
+        mediaCaption: 'VIDEO SLOT // Lobby onboarding redesign & rapid combat prototype clips in Roblox Studio.',
+        context: 'Independent development and live iteration in Roblox Studio since 2018, facing real public audiences across multiple genres and prototypes.',
+        problem: 'Live audiences in Roblox are brutally honest: if a new player does not understand the core loop within the first 60 seconds, they leave immediately.',
         decisions: [
-          '<strong>Spatial Onboarding:</strong> Simplified lobby sightlines so the primary play trigger was unmistakable on spawn, pairing spatial cues with streamlined UI hierarchy.',
-          '<strong>Rapid Combat Prototyping:</strong> Built focused greybox test maps with dummies and custom audio/VFX sockets to iterate on game feel quickly before full production.'
+          '<strong>Spatial Onboarding:</strong> Simplified lobby sightlines so the primary play trigger was unmistakable on spawn, pairing spatial guidance with a streamlined UI hierarchy.',
+          '<strong>Rapid Combat Prototyping:</strong> Built focused greybox test maps with dummies and custom audio/VFX sockets to iterate on weapon feel and NavMesh enemy behavior quickly before committing to art.'
         ],
-        results: 'Developed a practical, ego-free design process grounded in real player behavior, live feedback loops, and fast iteration across dozens of playable prototypes and published maps.'
+        results: 'Built a practical, ego-free design process grounded in real player behavior, live feedback loops, and fast iteration across dozens of playable prototypes and published maps.'
       }
     ];
 
-    // Discipline Color Map (used for badges on Home & inside Drawer)
-    const DISCIPLINE_STYLES = {
-      'game-design': { label: 'GAME DESIGN', bg: '#2E4FFF', text: '#FFFFFF' },
-      'level-design': { label: 'LEVEL DESIGN', bg: '#1CF258', text: '#0A0A0C' },
-      'ui-ux': { label: 'UI/UX DESIGN', bg: '#F500DF', text: '#FFFFFF' }
+    // Discipline Badge Colors (adapts cleanly in Dark/Light mode)
+    const DISCIPLINE_BADGES = {
+      'game-design': { lightBg: '#1B45F5', lightText: '#FFFFFF', darkBg: '#2D5BFF', darkText: '#FFFFFF' },
+      'level-design': { lightBg: '#009E3E', lightText: '#FFFFFF', darkBg: '#26FF6A', darkText: '#0A0A0B' },
+      'ui-ux': { lightBg: '#D400BE', lightText: '#FFFFFF', darkBg: '#FF00E5', darkText: '#0A0A0B' }
     };
 
     // =========================================================================
-    // 2. RENDER PROJECT CARDS
+    // 5. RENDER SOFTWARE TOOL CHIPS (LOGO + NAME ONLY)
+    // =========================================================================
+    function renderToolChips(toolsArray) {
+      return toolsArray.map(toolName => {
+        const iconData = TOOL_ICONS[toolName];
+        const svg = iconData ? iconData.svg : '';
+        return `
+          <span class="tool-chip" title="${toolName}">
+            ${svg}
+            <span>${toolName}</span>
+          </span>
+        `;
+      }).join('');
+    }
+
+    function renderAboutToolkit() {
+      const container = document.getElementById('aboutToolkitGrid');
+      if (!container) return;
+      container.innerHTML = Object.entries(TOOL_ICONS).map(([name, data]) => `
+        <div class="p-4 surface border border-grid hover:border-[var(--accent)] transition-colors flex items-center gap-3">
+          <div class="w-8 h-8 flex items-center justify-center border border-grid bg-[var(--bg-base)] shrink-0">
+            ${data.svg}
+          </div>
+          <div class="min-w-0">
+            <div class="font-mono text-xs font-bold uppercase tracking-wider truncate">${name}</div>
+            <div class="font-mono text-[10px] text-muted uppercase tracking-wider truncate">${data.category}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 6. RENDER ANIMATED NEWS TICKER (SEAMLESS LOOP)
+    // =========================================================================
+    function renderNewsTicker() {
+      const track = document.getElementById('tickerTrack');
+      if (!track) return;
+
+      const buildGroup = () => NEWS_ITEMS.map(item => `
+        <span class="inline-flex items-center gap-4 px-4">
+          <span class="w-1.5 h-1.5 bg-[var(--text-primary)] inline-block"></span>
+          <span class="text-[var(--text-primary)] font-medium">${item}</span>
+          <span class="text-muted opacity-50">///</span>
+        </span>
+      `).join('');
+
+      // Duplicate twice for seamless -50% infinite CSS marquee
+      track.innerHTML = `<div class="inline-flex items-center">${buildGroup()}${buildGroup()}</div><div class="inline-flex items-center" aria-hidden="true">${buildGroup()}${buildGroup()}</div>`;
+    }
+
+    // =========================================================================
+    // 7. RENDER PROJECT CARDS
     // =========================================================================
     function createProjectCard(project) {
-      const style = DISCIPLINE_STYLES[project.category];
+      const isDark = document.documentElement.classList.contains('dark');
+      const b = DISCIPLINE_BADGES[project.primaryCategory];
+      const badgeBg = isDark ? b.darkBg : b.lightBg;
+      const badgeText = isDark ? b.darkText : b.lightText;
+
       return `
         <article onclick="openCaseStudy('${project.id}')" class="project-card cursor-pointer flex flex-col group">
-          <div class="relative aspect-video bg-[#0A0A0C] overflow-hidden border-b border-grid">
+          <div class="relative aspect-video bg-[#0A0A0B] overflow-hidden border-b border-grid">
             <img src="${project.thumbnail}" alt="${project.title}"
               onerror="this.src='https://placehold.co/960x540/121216/9898A6?text=CASE+STUDY'"
               class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-200" />
             <div class="absolute top-3 left-3 px-2 py-0.5 font-mono text-[11px] font-bold uppercase tracking-wider"
-                 style="background-color: ${style.bg}; color: ${style.text};">
+                 style="background-color: ${badgeBg}; color: ${badgeText};">
               ${project.code}
             </div>
-            <div class="absolute bottom-3 right-3 px-2 py-0.5 bg-[#0A0A0C]/90 border border-[#24242B] font-mono text-[10px] text-[#F4F4F5] uppercase tracking-wider">
+            <div class="absolute bottom-3 right-3 px-2 py-0.5 bg-[#0A0A0B]/90 border border-[#24242B] font-mono text-[10px] text-[#F4F4F5] uppercase tracking-wider">
               ${project.tag}
             </div>
           </div>
@@ -791,9 +1007,14 @@
               </p>
             </div>
 
-            <div class="pt-4 border-t border-grid flex items-center justify-between font-mono text-xs uppercase tracking-wider">
-              <span class="text-muted">${project.tools}</span>
-              <span class="accent-text font-bold group-hover:translate-x-1 transition-transform">READ CASE →</span>
+            <!-- Software Tool Cards + Read Case CTA -->
+            <div class="pt-4 border-t border-grid flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-1.5">
+                ${renderToolChips(project.tools)}
+              </div>
+              <span class="font-mono text-xs uppercase tracking-wider accent-text font-bold group-hover:translate-x-1 transition-transform shrink-0">
+                READ CASE →
+              </span>
             </div>
           </div>
         </article>
@@ -802,15 +1023,31 @@
 
     function renderAllGrids() {
       document.getElementById('grid-featured').innerHTML = PROJECTS.map(createProjectCard).join('');
-      document.getElementById('grid-game-design').innerHTML = PROJECTS.filter(p => p.category === 'game-design').map(createProjectCard).join('');
-      document.getElementById('grid-level-design').innerHTML = PROJECTS.filter(p => p.category === 'level-design').map(createProjectCard).join('');
-      document.getElementById('grid-ui-ux').innerHTML = PROJECTS.filter(p => p.category === 'ui-ux').map(createProjectCard).join('');
+      document.getElementById('grid-game-design').innerHTML = PROJECTS.filter(p => p.categories.includes('game-design')).map(createProjectCard).join('');
+      document.getElementById('grid-level-design').innerHTML = PROJECTS.filter(p => p.categories.includes('level-design')).map(createProjectCard).join('');
+      document.getElementById('grid-ui-ux').innerHTML = PROJECTS.filter(p => p.categories.includes('ui-ux')).map(createProjectCard).join('');
     }
 
     // =========================================================================
-    // 3. HASH ROUTING & DYNAMIC SECTION ACCENT SWITCHING
+    // 8. HASH ROUTING, SLIDING TOPBAR INDICATOR & HOME-ONLY NEWS TICKER
     // =========================================================================
     const VALID_SECTIONS = ['home', 'game-design', 'level-design', 'ui-ux', 'about'];
+
+    function updateNavSlider() {
+      const nav = document.getElementById('desktopNav');
+      const slider = document.getElementById('navSlider');
+      if (!nav || !slider) return;
+
+      const activeTab = nav.querySelector('.nav-tab-active');
+      if (!activeTab || nav.offsetParent === null) {
+        slider.style.opacity = '0';
+        return;
+      }
+
+      slider.style.width = `${activeTab.offsetWidth}px`;
+      slider.style.transform = `translateX(${activeTab.offsetLeft}px)`;
+      slider.style.opacity = '1';
+    }
 
     function navigateToHash() {
       let section = window.location.hash.replace('#', '').trim();
@@ -818,30 +1055,40 @@
         section = 'home';
       }
 
-      // Drive the entire page's CSS variable accent system
+      // 1. Update page-wide dynamic accent variables
       document.body.setAttribute('data-section', section);
 
-      // Toggle visible section
+      // 2. Show News Ticker ONLY on Home tab
+      const ticker = document.getElementById('newsTicker');
+      if (ticker) {
+        ticker.classList.toggle('hidden', section !== 'home');
+      }
+
+      // 3. Toggle visible section view
       VALID_SECTIONS.forEach(sec => {
         const el = document.getElementById(`view-${sec}`);
         if (el) el.classList.toggle('hidden', sec !== section);
       });
 
-      // Highlight active tab in desktop & mobile nav
+      // 4. Update active state on desktop & mobile nav tabs
       document.querySelectorAll('[data-nav]').forEach(link => {
         const isActive = link.getAttribute('data-nav') === section;
         link.classList.toggle('nav-tab-active', isActive);
       });
 
-      // Close mobile menu and scroll to top
+      // 5. Glide the sliding indicator smoothly to the active tab
+      requestAnimationFrame(updateNavSlider);
+
+      // 6. Close mobile menu & reset scroll
       document.getElementById('mobileMenu').classList.add('hidden');
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
     window.addEventListener('hashchange', navigateToHash);
+    window.addEventListener('resize', () => requestAnimationFrame(updateNavSlider));
 
     // =========================================================================
-    // 4. CASE STUDY DRAWER / MODAL
+    // 9. CASE STUDY DRAWER / MODAL
     // =========================================================================
     const modal = document.getElementById('caseStudyModal');
     const modalBody = document.getElementById('modalBody');
@@ -850,13 +1097,17 @@
       const p = PROJECTS.find(item => item.id === projectId);
       if (!p) return;
 
-      const style = DISCIPLINE_STYLES[p.category];
+      const isDark = document.documentElement.classList.contains('dark');
+      const b = DISCIPLINE_BADGES[p.primaryCategory];
+      const badgeBg = isDark ? b.darkBg : b.lightBg;
+      const badgeText = isDark ? b.darkText : b.lightText;
+
       const codeEl = document.getElementById('modalCode');
       codeEl.textContent = p.code;
-      codeEl.style.backgroundColor = style.bg;
-      codeEl.style.color = style.text;
+      codeEl.style.backgroundColor = badgeBg;
+      codeEl.style.color = badgeText;
       document.getElementById('modalTag').textContent = p.tag;
-      document.getElementById('drawerAccentBar').style.backgroundColor = style.bg;
+      document.getElementById('drawerAccentBar').style.backgroundColor = badgeBg;
 
       const mediaHtml = p.youtubeId
         ? `<div class="aspect-video bg-black border border-grid">
@@ -868,12 +1119,17 @@
            </div>`;
 
       modalBody.innerHTML = `
-        <div class="space-y-3">
+        <div class="space-y-4">
           <h2 class="font-display font-bold text-3xl sm:text-4xl uppercase tracking-tight leading-none">${p.title}</h2>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3 border-t border-grid font-mono text-xs">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3 border-t border-grid font-mono text-xs">
             <div><span class="block text-muted text-[10px] uppercase">ROLE</span><span class="font-medium">${p.role}</span></div>
-            <div><span class="block text-muted text-[10px] uppercase">TOOLS</span><span class="font-medium">${p.tools}</span></div>
             <div><span class="block text-muted text-[10px] uppercase">TIMELINE</span><span class="font-medium">${p.year}</span></div>
+          </div>
+          <div class="space-y-1.5">
+            <span class="block font-mono text-muted text-[10px] uppercase">SOFTWARE USED</span>
+            <div class="flex flex-wrap gap-1.5">
+              ${renderToolChips(p.tools)}
+            </div>
           </div>
         </div>
 
@@ -881,32 +1137,24 @@
 
         <div class="space-y-6">
           <div class="space-y-2">
-            <h3 class="font-mono text-xs font-bold uppercase tracking-widest" style="color: ${style.bg === '#1CF258' && !document.documentElement.classList.contains('dark') ? '#008A2E' : (style.bg === '#F500DF' && !document.documentElement.classList.contains('dark') ? '#C800B6' : style.bg)};">
-              01 // THE PROBLEM
-            </h3>
+            <h3 class="font-mono text-xs font-bold uppercase tracking-widest" style="color: ${badgeBg};">01 // CONTEXT</h3>
+            <p class="text-sm sm:text-base text-muted leading-relaxed">${p.context}</p>
+          </div>
+
+          <div class="space-y-2">
+            <h3 class="font-mono text-xs font-bold uppercase tracking-widest" style="color: ${badgeBg};">02 // THE PROBLEM</h3>
             <p class="text-sm sm:text-base text-muted leading-relaxed">${p.problem}</p>
           </div>
 
           <div class="space-y-2">
-            <h3 class="font-mono text-xs font-bold uppercase tracking-widest" style="color: ${style.bg === '#1CF258' && !document.documentElement.classList.contains('dark') ? '#008A2E' : (style.bg === '#F500DF' && !document.documentElement.classList.contains('dark') ? '#C800B6' : style.bg)};">
-              02 // ROOT CAUSES &amp; ANALYSIS
-            </h3>
-            <ul class="space-y-2 text-sm sm:text-base text-muted leading-relaxed list-disc pl-5">
-              ${p.analysis.map(item => `<li>${item}</li>`).join('')}
-            </ul>
-          </div>
-
-          <div class="space-y-2">
-            <h3 class="font-mono text-xs font-bold uppercase tracking-widest" style="color: ${style.bg === '#1CF258' && !document.documentElement.classList.contains('dark') ? '#008A2E' : (style.bg === '#F500DF' && !document.documentElement.classList.contains('dark') ? '#C800B6' : style.bg)};">
-              03 // DESIGN DECISIONS
-            </h3>
+            <h3 class="font-mono text-xs font-bold uppercase tracking-widest" style="color: ${badgeBg};">03 // DESIGN DECISIONS</h3>
             <ul class="space-y-2 text-sm sm:text-base text-muted leading-relaxed list-disc pl-5">
               ${p.decisions.map(item => `<li>${item}</li>`).join('')}
             </ul>
           </div>
 
           <div class="p-5 border border-grid bg-[var(--bg-base)] space-y-2">
-            <h3 class="font-mono text-xs font-bold uppercase tracking-widest">04 // ITERATION &amp; RESULTS</h3>
+            <h3 class="font-mono text-xs font-bold uppercase tracking-widest">04 // ITERATION &amp; VALIDATION</h3>
             <p class="text-sm sm:text-base text-muted leading-relaxed">${p.results}</p>
           </div>
         </div>
@@ -928,7 +1176,7 @@
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeCaseStudy(); });
 
     // =========================================================================
-    // 5. UTILITIES: COPY LINK, TOAST, THEME TOGGLE, CV
+    // 10. UTILITIES: COPY LINK, TOAST, THEME TOGGLE, CV, PROFILE HYDRATION
     // =========================================================================
     let toastTimer;
     function showToast(msg) {
@@ -971,11 +1219,14 @@
     });
 
     function handleCVDownload() {
-      // Replace with: window.open('Ivan_Slg_CV.pdf', '_blank'); once you upload your PDF
-      showToast('LINK YOUR CV PDF IN handleCVDownload()');
+      if (PROFILE.cvUrl) {
+        window.open(PROFILE.cvUrl, '_blank', 'noopener,noreferrer');
+      } else {
+        showToast('SET PROFILE.cvUrl TO LINK YOUR PDF');
+      }
     }
 
-    // Mobile Menu
+    // Mobile Menu Toggle
     document.getElementById('mobileMenuBtn').addEventListener('click', () => {
       document.getElementById('mobileMenu').classList.toggle('hidden');
     });
@@ -984,9 +1235,23 @@
     document.getElementById('themeToggleBtn').addEventListener('click', () => {
       const isDark = document.documentElement.classList.toggle('dark');
       try { localStorage.setItem('ivan-slg-theme', isDark ? 'dark' : 'light'); } catch (e) {}
+      renderAllGrids();
     });
 
-    // Initialize
+    // Hydrate Profile Links
+    function hydrateProfile() {
+      const setHref = (id, url) => { const el = document.getElementById(id); if (el) el.href = url; };
+      setHref('topLinkedinLink', PROFILE.linkedin);
+      setHref('mobLinkedinLink', PROFILE.linkedin);
+      setHref('aboutLinkedinLink', PROFILE.linkedin);
+      setHref('topArtstationLink', PROFILE.artstation);
+      setHref('mobArtstationLink', PROFILE.artstation);
+      setHref('aboutArtstationLink', PROFILE.artstation);
+      const emailEl = document.getElementById('aboutEmailText');
+      if (emailEl) emailEl.textContent = PROFILE.email;
+    }
+
+    // Initialize App
     window.addEventListener('DOMContentLoaded', () => {
       try {
         const saved = localStorage.getItem('ivan-slg-theme');
@@ -994,8 +1259,16 @@
       } catch (e) {}
 
       document.getElementById('currentYear').textContent = new Date().getFullYear();
+      hydrateProfile();
+      renderNewsTicker();
+      renderAboutToolkit();
       renderAllGrids();
       navigateToHash();
+
+      // Re-align sliding nav indicator once web fonts finish loading
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => requestAnimationFrame(updateNavSlider));
+      }
     });
   </script>
 </body>
