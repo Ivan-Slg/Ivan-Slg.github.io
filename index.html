@@ -655,10 +655,6 @@
     <section id="view-game-design" class="section-view hidden space-y-10">
       <div class="border-b-2 accent-border pb-8">
         <div class="max-w-3xl space-y-3">
-          <div class="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-widest accent-text">
-            <span>// 01</span>
-            <span>DISCIPLINE: GAME DESIGN</span>
-          </div>
           <h1 class="font-display font-bold text-4xl sm:text-5xl uppercase tracking-tight">Game Design &amp; Systems</h1>
           <p class="text-base text-muted leading-relaxed">
             Combat loops, player-facing mechanics, and live iteration. I use rapid prototyping to validate feel and rules early, then refine through structured playtesting and clear engineering specs.
@@ -675,10 +671,6 @@
     <section id="view-level-design" class="section-view hidden space-y-10">
       <div class="border-b-2 accent-border pb-8">
         <div class="max-w-3xl space-y-3">
-          <div class="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-widest accent-text">
-            <span>// 02</span>
-            <span>DISCIPLINE: LEVEL DESIGN</span>
-          </div>
           <h1 class="font-display font-bold text-4xl sm:text-5xl uppercase tracking-tight">Level Design &amp; Greyboxing</h1>
           <p class="text-base text-muted leading-relaxed">
             Spatial composition, combat pacing, and player flow. Solving behavioral bottlenecks with pure geometry, lighting contrast, and encounter triggers before relying on text or artificial blockers.
@@ -695,10 +687,6 @@
     <section id="view-ui-ux" class="section-view hidden space-y-10">
       <div class="border-b-2 accent-border pb-8">
         <div class="max-w-3xl space-y-3">
-          <div class="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-widest accent-text">
-            <span>// 03</span>
-            <span>DISCIPLINE: UI/UX DESIGN</span>
-          </div>
           <h1 class="font-display font-bold text-4xl sm:text-5xl uppercase tracking-tight">UI/UX &amp; Combat HUDs</h1>
           <p class="text-base text-muted leading-relaxed">
             End-to-end interface craft: from information architecture and paper sketches to custom vector assets, accessible feedback loops, and engine-ready Canvas/UI assembly for programmers.
@@ -719,7 +707,6 @@
         <div class="lg:col-span-8 space-y-6">
           <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div class="space-y-1.5">
-              <span class="font-mono text-xs uppercase tracking-widest text-muted">// 04 — PROFILE &amp; WORKFLOW</span>
               <h1 class="font-display font-bold text-4xl sm:text-5xl uppercase tracking-tight">ABOUT ME</h1>
               <p class="font-mono text-sm sm:text-base uppercase tracking-wider text-[var(--text-primary)] font-medium pt-0.5">
                 IVAN SALGADO <span class="text-muted">// SPAIN (CET)</span>
@@ -1271,15 +1258,26 @@
 
     function renderProjectCard(project) {
       const meta = DISCIPLINE_META[project.category] || DISCIPLINE_META['game-design'];
-      const galleryCount = Array.isArray(project.gallery) ? project.gallery.length : 0;
+      const gallerySlides = Array.isArray(project.gallery)
+        ? project.gallery.map(item => (typeof item === 'string' ? item : item && item.src)).filter(Boolean)
+        : [];
+      const galleryCount = gallerySlides.length;
       const galleryBadge = galleryCount > 1
-        ? `<span class="absolute top-3 right-3 px-2 py-0.5 bg-black/80 text-white font-mono text-[10px] uppercase tracking-wider border border-white/15">
+        ? `<span data-card-badge class="absolute top-3 right-3 px-2 py-0.5 bg-black/80 text-white font-mono text-[10px] uppercase tracking-wider border border-white/15">
              ${String(galleryCount).padStart(2, '0')} SLIDES
            </span>`
+        : '';
+      const galleryBars = galleryCount > 1
+        ? `<div data-card-bars class="absolute bottom-0 inset-x-0 flex gap-1 p-2 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none">
+             ${gallerySlides.map((_, idx) => `
+               <span data-bar-idx="${idx}" class="h-[3px] flex-1 transition-colors duration-200 ${idx === 0 ? 'bg-[var(--card-accent)]' : 'bg-white/30'}"></span>
+             `).join('')}
+           </div>`
         : '';
 
       return `
         <article onclick="openCaseStudy('${project.id}')"
+          data-project-id="${project.id}"
           style="--card-accent: ${meta.colorVar};"
           class="project-card cursor-pointer flex flex-col justify-between overflow-hidden group"
           tabindex="0"
@@ -1287,8 +1285,8 @@
           <div>
             <!-- Cover Media -->
             <div class="relative aspect-video w-full overflow-hidden border-b border-grid bg-[var(--bg-elevated)]">
-              <img src="${project.cover}" alt="${project.title}" loading="lazy"
-                class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+              <img data-card-img src="${project.cover}" alt="${project.title}" loading="lazy"
+                class="w-full h-full object-cover transition-all duration-300 group-hover:scale-[1.02]"
                 onerror="this.src='https://placehold.co/960x540/121216/9898A6?text=${encodeURIComponent(project.code)}'" />
               <div class="absolute top-3 left-3 flex items-center gap-2">
                 <span class="px-2 py-0.5 font-mono text-[11px] font-bold uppercase tracking-wider ${meta.badgeClass}">
@@ -1299,6 +1297,7 @@
                 </span>
               </div>
               ${galleryBadge}
+              ${galleryBars}
             </div>
 
             <!-- Card Body -->
@@ -1322,6 +1321,100 @@
           </div>
         </article>
       `;
+    }
+
+    // Auto-cycles gallery slides slowly when hovering over cards with multiple images
+    function bindCardHoverCarousels() {
+      const cards = document.querySelectorAll('.project-card[data-project-id]');
+      cards.forEach(card => {
+        const project = PROJECTS.find(p => p.id === card.getAttribute('data-project-id'));
+        if (!project || !Array.isArray(project.gallery)) return;
+
+        const slides = project.gallery
+          .map(item => (typeof item === 'string' ? item : item && item.src))
+          .filter(Boolean);
+        if (slides.length <= 1) return;
+
+        const imgEl = card.querySelector('[data-card-img]');
+        const badgeEl = card.querySelector('[data-card-badge]');
+        const bars = card.querySelectorAll('[data-bar-idx]');
+        if (!imgEl) return;
+
+        let initialTimer = null;
+        let cycleInterval = null;
+        let slideIdx = 0;
+
+        const showSlide = (idx) => {
+          slideIdx = idx % slides.length;
+          imgEl.style.opacity = '0.35';
+          setTimeout(() => {
+            imgEl.src = slides[slideIdx];
+            imgEl.style.opacity = '1';
+          }, 120);
+
+          if (badgeEl) {
+            badgeEl.textContent = `${String(slideIdx + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+          }
+          bars.forEach(bar => {
+            const isCurrent = Number(bar.getAttribute('data-bar-idx')) === slideIdx;
+            bar.classList.toggle('bg-[var(--card-accent)]', isCurrent);
+            bar.classList.toggle('bg-white/30', !isCurrent);
+          });
+        };
+
+        const stopCycle = () => {
+          clearTimeout(initialTimer);
+          clearInterval(cycleInterval);
+          initialTimer = null;
+          cycleInterval = null;
+          slideIdx = 0;
+          imgEl.style.opacity = '1';
+          imgEl.src = project.cover;
+          if (badgeEl) {
+            badgeEl.textContent = `${String(slides.length).padStart(2, '0')} SLIDES`;
+          }
+          bars.forEach((bar, i) => {
+            bar.classList.toggle('bg-[var(--card-accent)]', i === 0);
+            bar.classList.toggle('bg-white/30', i !== 0);
+          });
+        };
+
+        card.addEventListener('mouseenter', () => {
+          clearTimeout(initialTimer);
+          clearInterval(cycleInterval);
+          // First preview swap after 900ms, then calm 2.2s intervals
+          initialTimer = setTimeout(() => {
+            showSlide(1);
+            cycleInterval = setInterval(() => {
+              showSlide(slideIdx + 1);
+            }, 2200);
+          }, 900);
+        });
+
+        card.addEventListener('mouseleave', stopCycle);
+      });
+    }
+
+    function renderAllGrids() {
+      const featuredEl = document.getElementById('grid-featured');
+      const gdEl = document.getElementById('grid-game-design');
+      const ldEl = document.getElementById('grid-level-design');
+      const uiEl = document.getElementById('grid-ui-ux');
+
+      if (featuredEl) {
+        featuredEl.innerHTML = PROJECTS.filter(p => p.featured).map(renderProjectCard).join('');
+      }
+      if (gdEl) {
+        gdEl.innerHTML = PROJECTS.filter(p => p.category === 'game-design').map(renderProjectCard).join('');
+      }
+      if (ldEl) {
+        ldEl.innerHTML = PROJECTS.filter(p => p.category === 'level-design').map(renderProjectCard).join('');
+      }
+      if (uiEl) {
+        uiEl.innerHTML = PROJECTS.filter(p => p.category === 'ui-ux').map(renderProjectCard).join('');
+      }
+
+      bindCardHoverCarousels();
     }
 
     function renderAllGrids() {
@@ -1371,7 +1464,7 @@
       if (!grid) return;
 
       grid.innerHTML = Object.entries(TOOL_ICONS).map(([name, info]) => `
-        <div class="p-4 surface border border-grid flex items-center gap-3.5 hover:border-[var(--accent)] transition-colors">
+        <div class="p-4 surface border border-grid flex items-center gap-3.5 cursor-default select-none">
           <div class="w-10 h-10 border border-grid bg-[var(--bg-base)] flex items-center justify-center p-2 shrink-0">
             ${renderToolIcon(name, 'w-full h-full')}
           </div>
@@ -1482,7 +1575,7 @@
       grid.innerHTML = AWARDS.map(award => {
         const badgeStyle = AWARD_TIER_STYLES[award.tier] || AWARD_TIER_STYLES.mention;
         return `
-          <article class="p-5 surface border border-grid flex flex-col justify-between space-y-3 hover:border-[var(--accent)] transition-colors">
+          <article class="p-5 surface border border-grid flex flex-col justify-between space-y-3 cursor-default select-none">
             <div class="space-y-2">
               <div class="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-widest">
                 <span class="px-2 py-0.5 ${badgeStyle}">${award.badge}</span>
