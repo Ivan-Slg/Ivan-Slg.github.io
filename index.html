@@ -45,14 +45,14 @@
       --border-strong: #B4B4BC;
 
       /* Default Section Accent (Home & About in Light Mode: Pure Black) */
-      --accent: #0A0A0B;
-      --accent-text: #0A0A0B;
+      --accent: #0A0A0A;
+      --accent-text: #0A0A0A;
       --accent-contrast: #FFFFFF;
 
       /* Discipline Palette (Light Mode) */
-      --col-gd: #1B45F5;
-      --col-ld: #009E3E;
-      --col-ui: #D400BE;
+      --col-gd: #2962FF;
+      --col-ld: #00A854;
+      --col-ui: #D400A8;
     }
 
     html.dark {
@@ -71,9 +71,9 @@
       --accent-contrast: #0A0A0B;
 
       /* Discipline Palette (Dark Mode) */
-      --col-gd: #2D5BFF;
-      --col-ld: #26FF6A;
-      --col-ui: #FF00E5;
+      --col-gd: #2962FF;
+      --col-ld: #00E676;
+      --col-ui: #FF00C8;
     }
 
     /* =========================================================================
@@ -81,37 +81,37 @@
        ========================================================================= */
     /* Game Design — Electric Blue */
     body[data-section="game-design"] {
-      --accent: #1B45F5;
-      --accent-text: #1B45F5;
+      --accent: #2962FF;
+      --accent-text: #2962FF;
       --accent-contrast: #FFFFFF;
     }
     html.dark body[data-section="game-design"] {
-      --accent: #2D5BFF;
-      --accent-text: #2D5BFF;
+      --accent: #2962FF;
+      --accent-text: #2962FF;
       --accent-contrast: #FFFFFF;
     }
 
     /* Level Design — Acid Green */
     body[data-section="level-design"] {
-      --accent: #009E3E;
-      --accent-text: #009E3E;
+      --accent: #00A854;
+      --accent-text: #00A854;
       --accent-contrast: #FFFFFF;
     }
     html.dark body[data-section="level-design"] {
-      --accent: #26FF6A;
-      --accent-text: #26FF6A;
+      --accent: #00E676;
+      --accent-text: #00E676;
       --accent-contrast: #0A0A0B;
     }
 
     /* UI/UX — Electric Pink */
     body[data-section="ui-ux"] {
-      --accent: #D400BE;
-      --accent-text: #D400BE;
+      --accent: #D400A8;
+      --accent-text: #D400A8;
       --accent-contrast: #FFFFFF;
     }
     html.dark body[data-section="ui-ux"] {
-      --accent: #FF00E5;
-      --accent-text: #FF00E5;
+      --accent: #FF00C8;
+      --accent-text: #FF00C8;
       --accent-contrast: #0A0A0B;
     }
 
@@ -710,6 +710,31 @@
   <script>
     /**
      * =========================================================================
+     * 1. PROFILE CONFIGURATION (CONTACT, LINKS & CV)
+     * =========================================================================
+     */
+    const PROFILE = {
+      name: 'IVAN SLG',
+      email: 'ivan.salgado@outlook.es',
+      linkedin: 'https://www.linkedin.com/in/iv%C3%A1n-salgado-iglesias-359281440/',
+      artstation: 'https://www.artstation.com/ivanslg',
+      cvUrl: 'cv.pdf'
+    };
+
+    /**
+     * =========================================================================
+     * 2. HOME-ONLY ANIMATED NEWS TICKER ITEMS
+     * =========================================================================
+     */
+    const NEWS_ITEMS = [
+      'AVAILABLE FOR JUNIOR ROLES',
+      'UPCOMING STEAM RELEASE — SUMMER 2026',
+      'GAME DESIGN · LEVEL DESIGN · UI/UX',
+      'OPEN TO REMOTE, HYBRID & RELOCATION'
+    ];
+
+    /**
+     * =========================================================================
      * 3. OFFICIAL SOFTWARE TOOL LOGOS FROM GITHUB `Icons/` FOLDER (CASE-SENSITIVE)
      * =========================================================================
      */
@@ -774,7 +799,7 @@
         role: 'Game Designer (Combat & Systems)',
         tools: ['Unity', 'Notion', 'Miro'],
         year: '2025–2026',
-        thumbnail: 'https://placehold.co/960x540/121216/2D5BFF?text=GD-01+%2F%2F+COMBAT+%26+MEDICINE+MIXING',
+        thumbnail: 'https://placehold.co/960x540/121216/2962FF?text=GD-01+%2F%2F+COMBAT+%26+MEDICINE+MIXING',
         summary: 'Diagnosed why playtesters ignored core healing mechanics in a fast-paced Steam action shooter, then redesigned regen, effects, and mixing synergy.',
         youtubeId: '',
         mediaCaption: 'VIDEO SLOT // Before vs. After playtest footage showing medicine usage & mixing tank activation.',
@@ -790,14 +815,14 @@
       {
         id: 'combat-hud-mixing-tank',
         code: 'UI-01',
-        title: 'Combat HUD & Mixing Tank Feedback',
+        title: 'High-Intensity Combat HUD & Mixing Tank UI',
         tag: 'STEAM RELEASE // END-TO-END UI',
         primaryCategory: 'ui-ux',
         categories: ['ui-ux'],
         role: 'UI/UX Designer (End-to-End)',
         tools: ['Figma', 'Photoshop', 'Illustrator', 'Unity'],
         year: '2025–2026',
-        thumbnail: 'https://placehold.co/960x540/121216/FF00E5?text=UI-01+%2F%2F+COMBAT+HUD+%26+MIXING+TANK',
+        thumbnail: 'https://placehold.co/960x540/121216/FF00C8?text=UI-01+%2F%2F+COMBAT+HUD+%26+MIXING+TANK',
         summary: 'Designed and assembled a 3-slot combat HUD from wireframes to engine-ready Unity Canvas assets, built for split-second readability without text.',
         youtubeId: '',
         mediaCaption: 'VIDEO SLOT // Wireframe → Vector Assets → Engine-Ready Unity HUD animation & audio cue.',
@@ -807,21 +832,21 @@
           '<strong>Dual Color + Icon Encoding:</strong> Each of the 3 tank slots fills with both a distinct color and a high-contrast effect icon so states never rely on color alone.',
           '<strong>Rhythmic Synergy Pulse:</strong> When duplicate medicines are loaded, matching slots pulse rhythmically in unison—communicating combo amplification without cluttering the screen with numbers.',
           '<strong>Tactile Activation Cue:</strong> At 3/3 charge, the tank illuminates, surfaces a tight "PRESS [X]" prompt, and triggers a dry, snappy audio cue.',
-          '<strong>Engine-Ready Handoff:</strong> Built all 2D assets from scratch in Figma/Photoshop and assembled the full Canvas hierarchy inside Unity so programmers only had to bind data hooks.'
+          '<strong>Engine-Ready Handoff:</strong> Built all 2D assets from scratch in Figma/Photoshop/Illustrator and assembled the full Canvas hierarchy inside Unity so programmers only had to bind data hooks.'
         ],
         results: 'Playtesters read tank states and stacked synergies immediately on first contact without tutorial popups, and engineering integrated the Canvas cleanly with zero layout rework.'
       },
       {
         id: 'tps-greybox-arena',
         code: 'LD-01',
-        title: 'Third-Person Arena Greybox Study',
+        title: 'Third-Person Shooter Arena — Greybox Flow',
         tag: 'LEVEL DESIGN // SPATIAL FLOW',
         primaryCategory: 'level-design',
         categories: ['level-design'],
         role: 'Level Designer',
         tools: ['Unreal Engine', 'Miro'],
         year: '2026',
-        thumbnail: 'https://placehold.co/960x540/121216/26FF6A?text=LD-01+%2F%2F+TPS+GREYBOX+ARENA',
+        thumbnail: 'https://placehold.co/960x540/121216/00E676?text=LD-01+%2F%2F+TPS+GREYBOX+ARENA',
         summary: 'Solved "doorway camping" purely through spatial design, sightlines, lighting contrast, and delayed encounter triggers—no invisible walls.',
         youtubeId: '',
         mediaCaption: 'VIDEO SLOT // Top-Down 2D Layout with sightlines + 60-second greybox arena walkthrough.',
@@ -837,14 +862,14 @@
       {
         id: 'roblox-live-experiences',
         code: 'GD-02',
-        title: 'Live-Published Roblox Experiences (2018–Present)',
+        title: 'Published Roblox Experiences (2018–Present)',
         tag: 'ROBLOX STUDIO // LIVE OPS',
         primaryCategory: 'game-design',
         categories: ['game-design', 'level-design'],
         role: 'Game & Level Designer',
-        tools: ['Roblox Studio', 'Notion', 'Figma'],
+        tools: ['Roblox Studio', 'Notion'],
         year: '2018–Present',
-        thumbnail: 'https://placehold.co/960x540/121216/2D5BFF?text=GD-02+%2F%2F+ROBLOX+LIVE+EXPERIENCES',
+        thumbnail: 'https://placehold.co/960x540/121216/2962FF?text=GD-02+%2F%2F+ROBLOX+LIVE+EXPERIENCES',
         summary: 'Years of shipping, testing, and iterating on live player-facing games in Roblox Studio—covering spatial onboarding, combat prototypes, and UI clarity.',
         youtubeId: '',
         mediaCaption: 'VIDEO SLOT // Lobby onboarding redesign & rapid combat prototype clips in Roblox Studio.',
@@ -860,14 +885,21 @@
 
     // Discipline Badge Colors (adapts cleanly in Dark/Light mode)
     const DISCIPLINE_BADGES = {
-      'game-design': { lightBg: '#1B45F5', lightText: '#FFFFFF', darkBg: '#2D5BFF', darkText: '#FFFFFF' },
-      'level-design': { lightBg: '#009E3E', lightText: '#FFFFFF', darkBg: '#26FF6A', darkText: '#0A0A0B' },
-      'ui-ux': { lightBg: '#D400BE', lightText: '#FFFFFF', darkBg: '#FF00E5', darkText: '#0A0A0B' }
+      'game-design': { lightBg: '#2962FF', lightText: '#FFFFFF', darkBg: '#2962FF', darkText: '#FFFFFF' },
+      'level-design': { lightBg: '#00A854', lightText: '#FFFFFF', darkBg: '#00E676', darkText: '#0A0A0B' },
+      'ui-ux': { lightBg: '#D400A8', lightText: '#FFFFFF', darkBg: '#FF00C8', darkText: '#0A0A0B' }
     };
 
     // =========================================================================
-    // 5. RENDER SOFTWARE TOOL ICONS & CHIPS (REAL `Icons/` IMAGES + FALLBACK)
+    // 5. RENDER SOFTWARE TOOL ICONS & CHIPS (SAFE FALLBACK HELPER)
     // =========================================================================
+    function handleIconError(imgEl) {
+      if (!imgEl) return;
+      imgEl.style.display = 'none';
+      const fallback = imgEl.nextElementSibling;
+      if (fallback) fallback.classList.remove('hidden');
+    }
+
     function renderToolIcon(toolName, sizeClass = 'w-4 h-4') {
       const iconData = TOOL_ICONS[toolName];
       if (!iconData) return '';
@@ -878,7 +910,7 @@
             alt="${toolName} logo"
             loading="lazy"
             class="w-full h-full object-contain"
-            onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+            onerror="handleIconError(this)"
           />
           <span class="hidden font-mono text-[9px] font-bold tracking-tight text-muted select-none">${iconData.mono}</span>
         </span>
@@ -886,27 +918,26 @@
     }
 
     function renderToolChips(toolsArray) {
-      return toolsArray.map(toolName => {
-        return `
-          <span class="tool-chip" title="${toolName}">
-            ${renderToolIcon(toolName, 'w-4 h-4')}
-            <span>${toolName}</span>
-          </span>
-        `;
-      }).join('');
+      return toolsArray.map(toolName => `
+        <span class="tool-chip" title="${toolName}">
+          ${renderToolIcon(toolName, 'w-4 h-4')}
+          <span>${toolName}</span>
+        </span>
+      `).join('');
     }
 
     function renderAboutToolkit() {
-      const container = document.getElementById('aboutToolkitGrid');
-      if (!container) return;
-      container.innerHTML = Object.entries(TOOL_ICONS).map(([name, data]) => `
-        <div class="p-4 surface border border-grid hover:border-[var(--accent)] transition-colors flex items-center gap-3">
-          <div class="w-9 h-9 p-1.5 flex items-center justify-center border border-grid bg-[var(--bg-base)] shrink-0">
+      const grid = document.getElementById('aboutToolkitGrid');
+      if (!grid) return;
+
+      grid.innerHTML = Object.entries(TOOL_ICONS).map(([name, info]) => `
+        <div class="p-4 surface border border-grid flex items-center gap-3.5 hover:border-[var(--accent)] transition-colors">
+          <div class="w-10 h-10 border border-grid bg-[var(--bg-base)] flex items-center justify-center p-2 shrink-0">
             ${renderToolIcon(name, 'w-full h-full')}
           </div>
           <div class="min-w-0">
             <div class="font-mono text-xs font-bold uppercase tracking-wider truncate">${name}</div>
-            <div class="font-mono text-[10px] text-muted uppercase tracking-wider truncate">${data.category}</div>
+            <div class="font-mono text-[10px] text-muted uppercase tracking-wider truncate mt-0.5">${info.category}</div>
           </div>
         </div>
       `).join('');
@@ -984,10 +1015,14 @@
     }
 
     function renderAllGrids() {
-      document.getElementById('grid-featured').innerHTML = PROJECTS.map(createProjectCard).join('');
-      document.getElementById('grid-game-design').innerHTML = PROJECTS.filter(p => p.categories.includes('game-design')).map(createProjectCard).join('');
-      document.getElementById('grid-level-design').innerHTML = PROJECTS.filter(p => p.categories.includes('level-design')).map(createProjectCard).join('');
-      document.getElementById('grid-ui-ux').innerHTML = PROJECTS.filter(p => p.categories.includes('ui-ux')).map(createProjectCard).join('');
+      const setHtml = (id, html) => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = html;
+      };
+      setHtml('grid-featured', PROJECTS.map(createProjectCard).join(''));
+      setHtml('grid-game-design', PROJECTS.filter(p => p.categories.includes('game-design')).map(createProjectCard).join(''));
+      setHtml('grid-level-design', PROJECTS.filter(p => p.categories.includes('level-design')).map(createProjectCard).join(''));
+      setHtml('grid-ui-ux', PROJECTS.filter(p => p.categories.includes('ui-ux')).map(createProjectCard).join(''));
     }
 
     // =========================================================================
@@ -1042,7 +1077,8 @@
       requestAnimationFrame(updateNavSlider);
 
       // 6. Close mobile menu & reset scroll
-      document.getElementById('mobileMenu').classList.add('hidden');
+      const mobileMenu = document.getElementById('mobileMenu');
+      if (mobileMenu) mobileMenu.classList.add('hidden');
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
@@ -1128,14 +1164,18 @@
     }
 
     function closeCaseStudy() {
+      if (!modal) return;
       modal.classList.add('hidden');
       modal.classList.remove('flex');
       document.body.style.overflow = '';
     }
 
-    document.getElementById('closeModalBtn').addEventListener('click', closeCaseStudy);
-    modal.addEventListener('click', (e) => { if (e.target === modal) closeCaseStudy(); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeCaseStudy(); });
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    if (closeModalBtn) closeModalBtn.addEventListener('click', closeCaseStudy);
+    if (modal) modal.addEventListener('click', (e) => { if (e.target === modal) closeCaseStudy(); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) closeCaseStudy();
+    });
 
     // =========================================================================
     // 10. UTILITIES: COPY LINK, TOAST, THEME TOGGLE, CV, PROFILE HYDRATION
@@ -1143,6 +1183,7 @@
     let toastTimer;
     function showToast(msg) {
       const toast = document.getElementById('toast');
+      if (!toast) return;
       toast.textContent = msg;
       toast.classList.remove('translate-y-12', 'opacity-0');
       clearTimeout(toastTimer);
@@ -1176,16 +1217,23 @@
     }
 
     // Mobile Menu Toggle
-    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
-      document.getElementById('mobileMenu').classList.toggle('hidden');
-    });
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    if (mobileMenuBtn) {
+      mobileMenuBtn.addEventListener('click', () => {
+        const mobileMenu = document.getElementById('mobileMenu');
+        if (mobileMenu) mobileMenu.classList.toggle('hidden');
+      });
+    }
 
     // Dark / Light Theme Persistence
-    document.getElementById('themeToggleBtn').addEventListener('click', () => {
-      const isDark = document.documentElement.classList.toggle('dark');
-      try { localStorage.setItem('ivan-slg-theme', isDark ? 'dark' : 'light'); } catch (e) {}
-      renderAllGrids();
-    });
+    const themeToggleBtn = document.getElementById('themeToggleBtn');
+    if (themeToggleBtn) {
+      themeToggleBtn.addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        try { localStorage.setItem('ivan-slg-theme', isDark ? 'dark' : 'light'); } catch (e) {}
+        renderAllGrids();
+      });
+    }
 
     // Hydrate Profile Links
     function hydrateProfile() {
@@ -1200,14 +1248,16 @@
       if (emailEl) emailEl.textContent = PROFILE.email;
     }
 
-    // Initialize App
-    window.addEventListener('DOMContentLoaded', () => {
+    // Initialize App Safely (runs immediately if DOM is already ready)
+    function initPortfolio() {
       try {
         const saved = localStorage.getItem('ivan-slg-theme');
         if (saved === 'light') document.documentElement.classList.remove('dark');
       } catch (e) {}
 
-      document.getElementById('currentYear').textContent = new Date().getFullYear();
+      const yearEl = document.getElementById('currentYear');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
       hydrateProfile();
       renderNewsTicker();
       renderAboutToolkit();
@@ -1218,7 +1268,13 @@
       if (document.fonts && document.fonts.ready) {
         document.fonts.ready.then(() => requestAnimationFrame(updateNavSlider));
       }
-    });
+    }
+
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', initPortfolio);
+    } else {
+      initPortfolio();
+    }
   </script>
 </body>
 </html>
