@@ -5,17 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ivan Salgado — Game, Level &amp; UI/UX Designer</title>
 
-  <!-- OpenGraph & Twitter Preview Metadata (Save as a 1200x630 PNG in your repo for LinkedIn/Discord once ready) -->
+  <!-- OpenGraph & Twitter Preview Metadata (Upload your 1200x630 PNG as og-banner.png in the repo root) -->
   <meta property="og:title" content="Ivan Salgado — Game, Level & UI/UX Designer" />
   <meta property="og:description" content="Game Design, Level Design & UI/UX Portfolio. Combat systems, greybox arenas, and end-to-end HUDs." />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='630' viewBox='0 0 1200 630'%3E%3Crect width='1200' height='630' fill='%230A0A0C'/%3E%3Crect width='400' height='8' x='0' y='0' fill='%232B59FF'/%3E%3Crect width='400' height='8' x='400' y='0' fill='%231BFF5E'/%3E%3Crect width='400' height='8' x='800' y='0' fill='%23FF00E5'/%3E%3Ctext x='600' y='285' text-anchor='middle' font-family='Arial Black,Impact,sans-serif' font-weight='900' font-size='64' letter-spacing='2' fill='%23F4F4F6'%3EIVAN SALGADO%3C/text%3E%3Ctext x='600' y='360' text-anchor='middle' font-family='monospace' font-weight='700' font-size='34' letter-spacing='4'%3E%3Ctspan fill='%232B59FF'%3EGAME%3C/tspan%3E%3Ctspan fill='%23848494'%3E %C2%B7 %3C/tspan%3E%3Ctspan fill='%231BFF5E'%3ELEVEL%3C/tspan%3E%3Ctspan fill='%23848494'%3E %C2%B7 %3C/tspan%3E%3Ctspan fill='%23FF00E5'%3EUI/UX%3C/tspan%3E%3C/text%3E%3C/svg%3E" />
+  <meta property="og:image" content="https://ivan-slg.github.io/og-banner.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Ivan Salgado — Game, Level & UI/UX Designer" />
   <meta name="twitter:description" content="Game Design, Level Design & UI/UX Portfolio. Combat systems, greybox arenas, and end-to-end HUDs." />
-  <meta name="twitter:image" content="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='630' viewBox='0 0 1200 630'%3E%3Crect width='1200' height='630' fill='%230A0A0C'/%3E%3Crect width='400' height='8' x='0' y='0' fill='%232B59FF'/%3E%3Crect width='400' height='8' x='400' y='0' fill='%231BFF5E'/%3E%3Crect width='400' height='8' x='800' y='0' fill='%23FF00E5'/%3E%3Ctext x='600' y='285' text-anchor='middle' font-family='Arial Black,Impact,sans-serif' font-weight='900' font-size='64' letter-spacing='2' fill='%23F4F4F6'%3EIVAN SALGADO%3C/text%3E%3Ctext x='600' y='360' text-anchor='middle' font-family='monospace' font-weight='700' font-size='34' letter-spacing='4'%3E%3Ctspan fill='%232B59FF'%3EGAME%3C/tspan%3E%3Ctspan fill='%23848494'%3E %C2%B7 %3C/tspan%3E%3Ctspan fill='%231BFF5E'%3ELEVEL%3C/tspan%3E%3Ctspan fill='%23848494'%3E %C2%B7 %3C/tspan%3E%3Ctspan fill='%23FF00E5'%3EUI/UX%3C/tspan%3E%3C/text%3E%3C/svg%3E" />
+  <meta name="twitter:image" content="https://ivan-slg.github.io/og-banner.png" />
 
   <!-- Inline SVG Favicon (Marathon-style IS Monogram, no extra file required) -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230A0A0C'/%3E%3Crect width='64' height='5' fill='%23FFFFFF'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Arial Black,sans-serif' font-weight='900' font-size='30' letter-spacing='-1' fill='%23FFFFFF'%3EIS%3C/text%3E%3C/svg%3E" />
@@ -47,12 +47,12 @@
        1. THEME & DYNAMIC SECTION ACCENT VARIABLES (MARATHON GRAPHIC-REALISM)
        ========================================================================= */
     :root {
-      /* Light Mode Base */
-      --bg-base: #F5F5F2;
-      --bg-surface: #FFFFFF;
-      --bg-elevated: #ECECE8;
-      --border-color: #DCDCD6;
-      --border-strong: #B8B8B0;
+      /* Light Mode Base (Soft Warm Paper to prevent harsh white glare) */
+      --bg-base: #EFEFEB;
+      --bg-surface: #F7F7F4;
+      --bg-elevated: #E5E5DF;
+      --border-color: #D6D6CE;
+      --border-strong: #B0B0A6;
       --text-primary: #0A0A0B;
       --text-secondary: #3E3E46;
       --text-muted: #6C6C76;
@@ -147,6 +147,19 @@
     html::-webkit-scrollbar,
     body::-webkit-scrollbar {
       display: none;
+    }
+
+    /* Smooth, gentle theme transition applied only while toggling Dark <-> Light */
+    html.theme-transitioning,
+    html.theme-transitioning *,
+    html.theme-transitioning *::before,
+    html.theme-transitioning *::after {
+      transition:
+        background-color 520ms cubic-bezier(0.4, 0, 0.2, 1),
+        color 460ms cubic-bezier(0.4, 0, 0.2, 1),
+        border-color 460ms cubic-bezier(0.4, 0, 0.2, 1),
+        fill 460ms cubic-bezier(0.4, 0, 0.2, 1),
+        box-shadow 460ms cubic-bezier(0.4, 0, 0.2, 1) !important;
     }
 
     .surface {
@@ -1436,30 +1449,26 @@
     }
 
     function refreshAllThemedIcons() {
-      const modeKey = isDarkMode() ? 'dark' : 'bright';
+      const mode = isDarkMode() ? 'dark' : 'bright';
 
-      // Refresh software tool icons
       document.querySelectorAll('img[data-tool-icon]').forEach(img => {
-        const name = img.getAttribute('data-tool-icon');
-        const entry = TOOL_ICONS[name];
-        if (!entry) return;
+        const toolName = img.getAttribute('data-tool-icon');
+        const nextSrc = getToolIconSrc(toolName);
+        if (!nextSrc) return;
         img.style.display = '';
-        if (img.nextElementSibling && img.nextElementSibling.tagName === 'SPAN' && img.nextElementSibling.textContent.trim() === entry.abbr) {
-          img.nextElementSibling.style.display = 'none';
-        }
-        img.src = entry[modeKey];
+        if (img.nextElementSibling) img.nextElementSibling.style.display = 'none';
+        img.src = nextSrc;
       });
 
-      // Refresh LinkedIn & ArtStation icons
       document.querySelectorAll('img[data-social-icon]').forEach(img => {
         const key = img.getAttribute('data-social-icon');
         const entry = SOCIAL_ICONS[key];
         if (!entry) return;
         img.style.display = '';
-        if (img.nextElementSibling && img.nextElementSibling.tagName === 'SVG') {
+        if (img.nextElementSibling && img.nextElementSibling.tagName === 'svg') {
           img.nextElementSibling.style.display = 'none';
         }
-        img.src = entry[modeKey];
+        img.src = entry[mode];
       });
     }
 
@@ -2503,7 +2512,17 @@
       mobileMenuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
     }
 
-    function applyTheme(dark) {
+    let themeTransitionTimer = null;
+
+    function applyTheme(dark, animate = false) {
+      if (animate) {
+        document.documentElement.classList.add('theme-transitioning');
+        clearTimeout(themeTransitionTimer);
+        themeTransitionTimer = setTimeout(() => {
+          document.documentElement.classList.remove('theme-transitioning');
+        }, 560);
+      }
+
       document.documentElement.classList.toggle('dark', dark);
       const sunIcon = document.getElementById('sunIcon');
       const moonIcon = document.getElementById('moonIcon');
@@ -2519,7 +2538,7 @@
 
     if (themeToggleBtn) {
       themeToggleBtn.addEventListener('click', () => {
-        applyTheme(!isDarkMode());
+        applyTheme(!isDarkMode(), true);
       });
     }
 
