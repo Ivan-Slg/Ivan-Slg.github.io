@@ -489,21 +489,6 @@
       animation: caseLinkTap 320ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* Experience Timeline Active Tab */
-    .exp-tab {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-color);
-      transition: background-color 160ms ease, border-color 160ms ease;
-    }
-    .exp-tab:hover:not(.exp-tab-active) {
-      border-color: var(--border-strong);
-    }
-    .exp-tab-active {
-      background-color: var(--bg-elevated);
-      border-color: var(--border-strong);
-      border-left: 3px solid var(--accent);
-    }
-
     /* Horizontal Playable Game Jams Strip */
     .jams-scroll {
       scrollbar-width: none;
@@ -601,7 +586,14 @@
       transition: opacity 200ms ease;
     }
     #caseDrawer {
-      transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+      max-width: 48rem;
+      transition:
+        transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+        max-width 340ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #caseDrawer.drawer-full {
+      max-width: 100vw;
+      border-left-width: 0px;
     }
     .modal-hidden {
       opacity: 0;
@@ -961,16 +953,13 @@
         </aside>
       </div>
 
-      <!-- Interactive Experience & Trajectory -->
+      <!-- Editorial Experience & Trajectory (Open Hairline Layout) -->
       <div class="space-y-4">
         <div class="flex items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-widest text-muted">
           <span>// EXPERIENCE &amp; TRAJECTORY</span>
-          <span class="hidden sm:inline">SELECT AN ENTRY TO INSPECT</span>
+          <span class="hidden sm:inline">CHRONOLOGICAL OVERVIEW</span>
         </div>
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-          <div id="experienceTabs" class="lg:col-span-5 flex flex-col gap-3"></div>
-          <div id="experienceDetail" class="lg:col-span-7 border border-grid surface p-6 sm:p-7 flex flex-col justify-between"></div>
-        </div>
+        <div id="experienceList" class="border-t border-b border-grid divide-y divide-[var(--border-color)]"></div>
       </div>
 
       <!-- Honors, Awards & Game Jams -->
@@ -983,7 +972,7 @@
       </div>
 
       <!-- Game Jam Releases (Horizontal Scrollable Row) -->
-      <div class="space-y-4">
+      <div id="gameJamsSection" class="space-y-4 scroll-mt-24">
         <div class="flex items-center justify-between gap-4">
           <p class="font-mono text-[11px] uppercase tracking-widest text-muted">// GAME JAM RELEASES</p>
           <div class="flex items-center gap-2">
@@ -999,10 +988,10 @@
         <div id="gameJamsRow" class="jams-scroll flex gap-4 overflow-x-auto pb-2 pt-1 pl-1"></div>
       </div>
 
-      <!-- Software Toolkit -->
-      <div class="space-y-4">
+      <!-- Software Toolkit (2-Tier Proficiency Breakdown) -->
+      <div class="space-y-6">
         <p class="font-mono text-[11px] uppercase tracking-widest text-muted">// SOFTWARE TOOLKIT</p>
-        <div id="aboutToolkitGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
+        <div id="aboutToolkitGrid" class="space-y-7"></div>
       </div>
     </section>
   </main>
@@ -1030,21 +1019,32 @@
   </footer>
 
   <!-- ===================================================================== -->
-  <!-- CASE STUDY SLIDE-OVER DRAWER                                          -->
+  <!-- CASE STUDY SLIDE-OVER DRAWER (OUTLINE & FULLSCREEN MODES)             -->
   <!-- ===================================================================== -->
   <div id="caseModal" class="fixed inset-0 z-50 modal-hidden" role="dialog" aria-modal="true" aria-hidden="true">
     <!-- Backdrop -->
     <div id="modalBackdrop" class="absolute inset-0 bg-black/75 backdrop-blur-[2px]"></div>
 
-    <!-- Right Drawer -->
-    <div id="caseDrawer" class="absolute inset-y-0 right-0 w-full max-w-3xl surface border-l border-grid flex flex-col shadow-2xl">
+    <!-- Right Drawer (Expands smoothly to fullscreen in FULL mode) -->
+    <div id="caseDrawer" class="absolute inset-y-0 right-0 w-full surface border-l border-grid flex flex-col shadow-2xl">
       <!-- Top 3px accent strip inside drawer -->
       <div id="drawerAccentBar" class="w-full h-[3px] accent-bg shrink-0"></div>
 
-      <!-- Sticky Drawer Header (Left: Section Case Study Switcher | Right: Share & Close) -->
-      <div class="flex items-center justify-between gap-2 sm:gap-3 px-4 sm:px-8 py-3.5 border-b border-grid surface shrink-0">
+      <!-- Sticky Drawer Header (Left: Section Switcher | Right: Outline/Full Toggle, Share & Close) -->
+      <div class="flex flex-wrap items-center justify-between gap-2 sm:gap-3 px-4 sm:px-8 py-3.5 border-b border-grid surface shrink-0">
         <div id="modalProjectNav" class="flex items-center gap-1.5 sm:gap-2 shrink-0"></div>
-        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0 ml-auto">
+          <!-- Case Study Depth Toggle (Shown only when project includes fullBreakdown) -->
+          <div id="modalModeToggle" class="hidden inline-flex border border-grid surface h-8" role="group" aria-label="Case study detail level">
+            <button id="caseOutlineBtn" type="button" onclick="setCaseStudyMode('outline')"
+              class="px-2.5 sm:px-3 h-full font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-wider transition-colors whitespace-nowrap">
+              OUTLINE
+            </button>
+            <button id="caseFullBtn" type="button" onclick="setCaseStudyMode('full')"
+              class="px-2.5 sm:px-3 h-full font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-wider transition-colors whitespace-nowrap">
+              FULL
+            </button>
+          </div>
           <button id="copyCaseLinkBtn" type="button" onclick="copyCaseStudyLink()"
             class="h-8 px-2.5 sm:px-3.5 btn-primary font-mono text-[11px] sm:text-xs font-bold uppercase tracking-wider whitespace-nowrap"
             aria-label="Copy direct link to this case study" title="Copy direct link">
@@ -1059,7 +1059,7 @@
       </div>
 
       <!-- Scrollable Drawer Content -->
-      <div id="modalBody" class="flex-1 overflow-y-auto px-5 sm:px-8 py-6 sm:py-8 space-y-8"></div>
+      <div id="modalBody" class="flex-1 overflow-y-auto px-5 sm:px-8 py-6 sm:py-8"></div>
     </div>
   </div>
 
@@ -1155,175 +1155,179 @@
     };
 
     // Exact case-sensitive paths matching your Icons/DarkMode and Icons/BrightMode folders
+    // tier: 'core' (daily drivers) | 'working' (working knowledge / secondary tools)
     const TOOL_ICONS = {
       'Unity': {
         dark: 'Icons/DarkMode/Unity.png',
         bright: 'Icons/BrightMode/Unity.webp',
         role: 'GAME ENGINE · VERSION CONTROL',
         abbr: 'UN',
-      },
-      'Unreal Engine': {
-        dark: 'Icons/DarkMode/UnrealEngine5.png',
-        bright: 'Icons/BrightMode/UnrealEngine5.png',
-        role: 'GAME ENGINE',
-        abbr: 'UE',
+        tier: 'core',
       },
       'Roblox Studio': {
         dark: 'Icons/DarkMode/RobloxStudio.webp',
         bright: 'Icons/BrightMode/RobloxStudio.webp',
         role: 'GAME ENGINE',
         abbr: 'RB',
+        tier: 'core',
       },
       'Figma': {
         dark: 'Icons/DarkMode/Figma.png',
         bright: 'Icons/BrightMode/Figma.png',
         role: 'UI/UX DESIGN',
         abbr: 'FG',
-      },
-      'Adobe XD': {
-        dark: 'Icons/DarkMode/AdobeXD.webp',
-        bright: 'Icons/BrightMode/AdobeXD.webp',
-        role: 'UI/UX PROTOTYPING',
-        abbr: 'XD',
+        tier: 'core',
       },
       'Photoshop': {
         dark: 'Icons/DarkMode/Photoshop.png',
         bright: 'Icons/BrightMode/Photoshop.png',
         role: '2D ASSETS & UI',
         abbr: 'PS',
+        tier: 'core',
       },
       'Illustrator': {
         dark: 'Icons/DarkMode/Illustrator.webp',
         bright: 'Icons/BrightMode/Illustrator.webp',
         role: 'VECTOR & ICONS',
         abbr: 'AI',
+        tier: 'core',
       },
       'Blender': {
         dark: 'Icons/DarkMode/Blender.webp',
         bright: 'Icons/BrightMode/Blender.webp',
         role: '3D & ENVIRONMENTS',
         abbr: 'BL',
-      },
-      'Maya': {
-        dark: 'Icons/DarkMode/Maya.png',
-        bright: 'Icons/BrightMode/Maya.png',
-        role: '3D MODELING',
-        abbr: 'MY',
-      },
-      'Jira': {
-        dark: 'Icons/DarkMode/Jira.png',
-        bright: 'Icons/BrightMode/Jira.png',
-        role: 'PROJECT MANAGEMENT',
-        abbr: 'JR',
-      },
-      'GitHub': {
-        dark: 'Icons/DarkMode/Github.png',
-        bright: 'Icons/BrightMode/Github.png',
-        role: 'VERSION CONTROL',
-        abbr: 'GH',
+        tier: 'core',
       },
       'Notion': {
         dark: 'Icons/DarkMode/Notion.png',
         bright: 'Icons/BrightMode/Notion.webp',
         role: 'DOCUMENTATION',
         abbr: 'NT',
+        tier: 'core',
       },
       'Miro': {
         dark: 'Icons/DarkMode/miro.png',
         bright: 'Icons/BrightMode/miro.png',
         role: 'SYSTEMS & FLOW',
         abbr: 'MR',
+        tier: 'core',
+      },
+      'Unreal Engine': {
+        dark: 'Icons/DarkMode/UnrealEngine5.png',
+        bright: 'Icons/BrightMode/UnrealEngine5.png',
+        role: 'GAME ENGINE',
+        abbr: 'UE',
+        tier: 'working',
+      },
+      'Adobe XD': {
+        dark: 'Icons/DarkMode/AdobeXD.webp',
+        bright: 'Icons/BrightMode/AdobeXD.webp',
+        role: 'UI/UX PROTOTYPING',
+        abbr: 'XD',
+        tier: 'working',
+      },
+      'Maya': {
+        dark: 'Icons/DarkMode/Maya.png',
+        bright: 'Icons/BrightMode/Maya.png',
+        role: '3D MODELING',
+        abbr: 'MY',
+        tier: 'working',
+      },
+      'Jira': {
+        dark: 'Icons/DarkMode/Jira.png',
+        bright: 'Icons/BrightMode/Jira.png',
+        role: 'PROJECT MANAGEMENT',
+        abbr: 'JR',
+        tier: 'working',
+      },
+      'GitHub': {
+        dark: 'Icons/DarkMode/Github.png',
+        bright: 'Icons/BrightMode/Github.png',
+        role: 'VERSION CONTROL',
+        abbr: 'GH',
+        tier: 'working',
       },
     };
 
     const EXPERIENCE = [
       {
         id: 'overdose',
-        period: '2025 - 2027',
-        org: 'STEAM RELEASE // 6-PERSON TEAM',
+        period: '2025 — 2027',
+        org: 'STEAM RELEASE · 6-PERSON TEAM',
         title: 'OVERDOSE — STEAM RELEASE',
-        subtitle: 'Game Designer & UI/UX Designer',
         roles: ['GAME DESIGNER', 'UI/UX DESIGNER'],
-        summary:
-          'Co-developing Overdose, an upcoming Steam action title launching in Summer 2027 with a multidisciplinary 6-person team.',
         highlights: [
-          'Designed and iterated on the core combat and order-free chemical medicine-mixing system to reward aggressive play.',
-          'Created the complete combat HUD from wireframes and vector iconography through in-engine Unity implementation.',
-          'Ran structured playtesting sessions and maintained living design specs to keep engineering and art aligned.',
+          'Designed and iterated on the core combat and order-free chemical medicine-mixing loop to reward aggressive play.',
+          'Built the complete combat HUD end-to-end from Figma wireframes and vector icons to Unity Canvas prefabs.',
+          'Ran structured playtest sessions and maintained living design specs to keep engineering and art aligned.',
         ],
       },
       {
         id: 'utad',
-        period: '2023 - 2027',
-        org: 'U-TAD // UNIVERSITY DEGREE',
+        period: '2023 — 2027',
+        org: 'U-TAD · UNIVERSITY DEGREE',
         title: 'INTERACTIVE PRODUCTS DESIGN',
-        subtitle: 'Game Design',
         roles: ['GAME DESIGNER', 'LEVEL DESIGNER', 'UI/UX DESIGNER'],
-        summary:
-          'Undergraduate degree focused on end-to-end game production, rapid prototyping, spatial level design, and user-centered interface design.',
         highlights: [
           'Completed multi-discipline team productions simulating studio pipelines across Unity and Unreal Engine 5.',
-          'Built greybox combat arenas, systemic prototypes, and UI case studies validated through peer and external playtests.',
+          'Built greybox combat arenas, unit balance prototypes, and UI case studies validated through playtesting.',
         ],
       },
       {
         id: 'roblox',
-        period: '2018 - PRESENT',
-        org: 'ROBLOX STUDIO // LIVE EXPERIENCES',
+        period: '2018 — PRESENT',
+        org: 'ROBLOX STUDIO · LIVE EXPERIENCES',
         title: 'INDEPENDENT ROBLOX DEVELOPER',
-        subtitle: 'UI/UX · 3D & Environment Artist · Playtester & QA',
         roles: ['UI/UX DESIGNER', '3D & ENVIRONMENT ARTIST', 'BUILDER', 'PLAYTESTER & QA'],
-        summary:
-          'Hands-on game development in Roblox Studio since 2018 across long-term indie productions, contracted UI work, rapid Game Jams, and live community playtesting.',
         highlights: [
-          'Contributed full-time to a shipped independent Roblox title as 3D/Environment Artist and UI Designer, collaborating on gameplay ideas and iterating from live player feedback.',
-          'Delivered contracted UI/UX work for external shipped Roblox projects, adapting visual hierarchy and responsive layouts to client briefs.',
-          'Shipped multiple playable Game Jam entries (48h to 10-day jams), earning Top 10 / 3,000+ in Roblox Developer Dream Jam and an Honorable Mention in the Holiday Developer Challenge.',
-          'Conducted structured playtest audits for external dev teams, translating player friction into actionable design presentations.',
+          'Contributed full-time to a shipped indie Roblox title (3D/Environments & UI) and delivered contracted UI work for external releases.',
+          'Shipped multiple 48h–10-day Game Jam entries, earning Top 10 / 3,000+ (Dream Jam) and an Honorable Mention (Holiday Challenge).',
+          'Conducted structured Game Design playtest audits for external dev teams, translating player friction into actionable fixes.',
         ],
+        scrollAction: {
+          label: 'VIEW GAME JAM RELEASES',
+          targetId: 'gameJamsSection',
+        },
       },
     ];
 
     const AWARDS = [
       {
-        tier: 'gold',
         badge: '1ST PLACE',
+        tier: 'gold',
         date: 'OCT 2024',
         title: 'ROBLOX ENSEÑA 2024 — UI/UX DESIGN',
-        issuer: 'ROBLOX CORPORATION · DEVELOPER EDUCATION',
+        issuer: 'ROBLOX CORPORATION · COMMUNITY TUTORIAL CONTEST',
         description:
-          'Authored a comprehensive game UI/UX tutorial deconstructing AAA UI patterns (Forza Horizon 4, Need for Speed Heat) to teach spatial layouts, screen safe zones, visual hierarchy, color consistency, and interactive feedback states for vehicle shop interfaces.',
+          'Awarded 1st Place for an in-depth UI/UX architecture guide breaking down screen safe zones, visual hierarchy, and AAA-inspired vehicle shop interfaces for Roblox Studio.',
       },
       {
-        tier: 'outline',
         badge: 'HONORABLE MENTION',
+        tier: 'bronze',
         date: 'DEC 2023',
         title: 'ROBLOX HOLIDAY DEVELOPER CHALLENGE 2023',
         issuer: 'ROBLOX CORPORATION · MULTIPLAYER GAME JAM',
         description:
-          'Co-developed "The Perfect Gift," a co-op puzzle adventure game. Designed the atmospheric winter factory level layout, cooperative puzzle mechanics, and interactive HUD elements.',
+          'Co-developed "The Perfect Gift," a co-op puzzle adventure built in 3 days. Contributed atmospheric winter factory environments, cooperative puzzle flow, and interactive HUD elements.',
       },
       {
-        tier: 'gold',
         badge: '1ST PLACE',
+        tier: 'gold',
         date: 'DEC 2022',
         title: 'ROBLOX ENSEÑA 2022 — UI/UX DESIGN',
-        issuer: 'ROBLOX CORPORATION · DEVELOPER EDUCATION',
+        issuer: 'ROBLOX CORPORATION · COMMUNITY TUTORIAL CONTEST',
         description:
-          'Authored a step-by-step UI/UX tutorial on modular In-Game Trading & Inventory Systems, breaking down UI architecture, UIGridLayouts, scrolling frames, visual hierarchy, and trade feedback states.',
+          'Awarded 1st Place for a modular UI/UX design guide covering responsive trading and inventory grids, contrast systems, and cross-device feedback states.',
       },
       {
-        tier: 'primary',
         badge: 'TOP 10 / 3,000+',
-        date: 'APR 2022',
+        tier: 'primary',
+        date: '2022',
         title: 'ROBLOX DEVELOPER DREAM JAM — SEMIFINALIST',
         issuer: 'ROBLOX CORPORATION · GLOBAL COMMUNITY VOTE',
         description:
-          'Selected as a Top 10 Semifinalist out of 3,000+ international game submissions for "Triple Cast" by 4 Tristes Tigres. Contributed 3D environment modeling, Game Design, and UI Design.',
-        link: {
-          label: 'VIEW DEVFORUM POST',
-          url: 'https://devforum.roblox.com/t/roblox-developer-dream-jam-follow-up-community-voting/1739637',
-        },
+          'Placed Top 10 out of 3,000+ international entries with "Triple Cast," a 10-day Game Jam release. Contributed 3D environment modeling and UI/UX Design.',
       },
     ];
 
@@ -1426,6 +1430,32 @@
           'Prototyped an order-free reagent tank in Unity where any two chemicals combine automatically into predictable effects, then tuned cooldowns, toxicity thresholds, and enemy pressure across iterative playtests.',
         outcome:
           'Players integrated healing and buffs directly into active combat loops instead of retreating, cutting menu hesitation and reinforcing the game’s aggressive pacing.',
+        // Optional deep-dive content shown when switching to FULL mode (fullscreen article view)
+        fullBreakdown: {
+          metrics: [
+            { label: 'TEAM SIZE', value: '6 DEVELOPERS' },
+            { label: 'TARGET PLATFORM', value: 'PC / STEAM (2027)' },
+            { label: 'ENGINE', value: 'UNITY' },
+          ],
+          sections: [
+            {
+              heading: '01 // CONTEXT & EARLY PLAYTEST FRICTION',
+              body: 'In early combat builds, healing relied on sequential potion recipes. Under high enemy pressure, playtesters either ignored the mechanic completely or died trying to remember the correct input order—breaking the aggressive rhythm the game was built around.',
+            },
+            {
+              heading: '02 // ORDER-FREE MIXING ARCHITECTURE',
+              body: 'I redesigned the system into a 2-slot chemical tank where reagent order no longer matters (A + B always produces the same predictable output as B + A). Each chemical carries a clear color silhouette and risk/reward toxicity cost so players can improvise mixes mid-dodge.',
+              image: {
+                src: 'https://placehold.co/1200x600/101320/5C80FF?text=DEEP+DIVE+%2F%2F+REAGENT+MATRIX+%26+FLOW',
+                caption: 'Annotated reagent matrix and toxicity threshold curve (click to zoom).',
+              },
+            },
+            {
+              heading: '03 // ITERATION, TUNING & VALIDATION',
+              body: 'Across subsequent playtests, we tightened mixing animation windows, added peripheral HUD warnings before overdose thresholds, and verified that players naturally wove chemical buffs into aggressive combat loops rather than retreating to safety.',
+            },
+          ],
+        },
         tools: ['Unity', 'Miro', 'Notion', 'Jira'],
         links: [
           { label: 'STEAM PAGE', url: '' },
@@ -1540,6 +1570,32 @@
           'Audited the v1 greybox metrics, then executed a targeted v2 iteration—reworking cover angles, tightening traversal distances, and adding lighting/architectural leading lines without relying on UI markers.',
         outcome:
           '[Fill in: Summarize how the v2 pass improved navigation clarity, encounter flow, and first-time player readability.]',
+        // Optional deep-dive content shown when switching to FULL mode
+        fullBreakdown: {
+          metrics: [
+            { label: 'ITERATION PASS', value: 'V1 → V2 AUDIT' },
+            { label: 'SCOPE', value: 'GREYBOX LEVEL' },
+            { label: 'ENGINE', value: 'UNREAL ENGINE 5' },
+          ],
+          sections: [
+            {
+              heading: '01 // V1 CRITICAL AUDIT',
+              body: '[Fill in: List the 2–3 key spatial weaknesses spotted when reviewing your original university build—e.g. overly long sightlines, ambiguous player framing, or uneven cover spacing.]',
+            },
+            {
+              heading: '02 // V2 SPATIAL & SIGHTLINE REWORK',
+              body: '[Fill in: Explain the concrete layout changes made in v2—tightening traversal metrics, breaking dominant lanes, and introducing non-verbal leading lines through architecture and lighting.]',
+              image: {
+                src: 'https://placehold.co/1200x600/101914/1BFF5E?text=DEEP+DIVE+%2F%2F+V1+VS+V2+TOP-DOWN+MAP',
+                caption: 'Annotated v1 vs v2 top-down layout comparison (click to zoom).',
+              },
+            },
+            {
+              heading: '03 // PLAYTEST RESULTS & TAKEAWAYS',
+              body: '[Fill in: Document how the v2 pass improved first-time player navigation, combat pacing, and key lessons you now apply from blockout day one.]',
+            },
+          ],
+        },
         tools: ['Unreal Engine', 'Blender', 'Miro'],
         links: [
           { label: 'PLAYABLE BUILD', url: '' },
@@ -2058,79 +2114,69 @@
       return `<span class="px-2.5 py-1 border border-grid bg-[var(--bg-base)] font-mono text-[10px] font-bold uppercase tracking-wider text-secondary">${role}</span>`;
     }
 
-    function renderExperience(activeIndex = 0) {
-      const tabsEl = document.getElementById('experienceTabs');
-      const detailEl = document.getElementById('experienceDetail');
-      if (!tabsEl || !detailEl || !EXPERIENCE.length) return;
+    function scrollToAboutSection(targetId) {
+      const target = document.getElementById(targetId);
+      if (!target) return;
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
 
-      const idx = Math.max(0, Math.min(activeIndex, EXPERIENCE.length - 1));
-      const current = EXPERIENCE[idx];
+    function renderExperience() {
+      const listEl = document.getElementById('experienceList');
+      if (!listEl || !EXPERIENCE.length) return;
 
-      tabsEl.innerHTML = EXPERIENCE.map((exp, i) => `
-        <button type="button" onclick="renderExperience(${i})"
-          class="exp-tab ${i === idx ? 'exp-tab-active' : ''} w-full text-left p-5 space-y-1.5 cursor-pointer">
-          <div class="flex items-start justify-between gap-3">
-            <h3 class="font-display font-bold text-base sm:text-lg uppercase tracking-tight text-[var(--text-primary)]">
-              ${exp.title}
-            </h3>
-            <span class="font-mono text-[10px] uppercase tracking-widest text-muted shrink-0 pt-1">
-              ${exp.period}
-            </span>
-          </div>
-          <p class="font-mono text-xs text-muted">${exp.subtitle}</p>
-        </button>
-      `).join('');
+      listEl.innerHTML = EXPERIENCE.map(exp => {
+        const rolesHtml = (exp.roles || []).map(getRoleTagHtml).join('');
+        const highlightsHtml = (exp.highlights || []).map(item => `
+          <li class="flex items-start gap-2.5 text-sm text-secondary leading-relaxed">
+            <span class="mt-2 w-1.5 h-1.5 bg-[var(--text-primary)] shrink-0"></span>
+            <span>${item}</span>
+          </li>
+        `).join('');
 
-      const rolesHtml = (current.roles || []).map(getRoleTagHtml).join('');
-      const highlightsHtml = (current.highlights || []).map(item => `
-        <li class="flex items-start gap-2.5 text-sm text-secondary leading-relaxed">
-          <span class="mt-2 w-1.5 h-1.5 bg-[var(--text-primary)] shrink-0"></span>
-          <span>${item}</span>
-        </li>
-      `).join('');
-
-      const gamesHtml = Array.isArray(current.games) && current.games.length
-        ? `
-          <div class="pt-5 mt-5 border-t border-grid space-y-3">
-            <p class="font-mono text-[11px] uppercase tracking-widest text-muted">// PUBLISHED GAMES</p>
-            <div class="flex flex-wrap gap-2.5">
-              ${current.games.map(g => `
-                <a href="${g.url}" target="_blank" rel="noopener noreferrer"
-                  class="inline-flex items-center gap-2 px-4 py-2 accent-bg btn-primary font-mono text-[11px] font-bold uppercase tracking-wider">
-                  <span>${g.label}</span>
-                  <span>↗</span>
-                </a>
-              `).join('')}
+        const scrollBtnHtml = exp.scrollAction
+          ? `
+            <div class="pt-2">
+              <button type="button" onclick="scrollToAboutSection('${exp.scrollAction.targetId}')"
+                class="inline-flex items-center gap-2 px-3.5 py-2 border border-grid btn-outline font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--text-primary)]">
+                <span>${exp.scrollAction.label}</span>
+                <span>↓</span>
+              </button>
             </div>
-          </div>
-        `
-        : '';
+          `
+          : '';
 
-      detailEl.innerHTML = `
-        <div class="space-y-5">
-          <div class="flex flex-wrap items-start justify-between gap-3">
-            <h3 class="font-display font-bold text-xl sm:text-2xl uppercase tracking-tight text-[var(--text-primary)]">
-              ${current.title}
-            </h3>
-            <span class="px-2.5 py-1 accent-bg font-mono text-[11px] font-bold uppercase tracking-wider shrink-0">
-              ${current.period}
-            </span>
-          </div>
+        return `
+          <article class="py-7 sm:py-8 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-start">
+            <!-- Left Editorial Column: Period & Organization -->
+            <div class="md:col-span-3 space-y-1 md:pt-1">
+              <p class="font-mono text-xs sm:text-sm font-bold uppercase tracking-widest text-[var(--text-primary)]">
+                ${exp.period}
+              </p>
+              <p class="font-mono text-[10px] uppercase tracking-widest text-muted leading-snug">
+                ${exp.org}
+              </p>
+            </div>
 
-          <div class="flex flex-wrap gap-2">
-            ${rolesHtml}
-          </div>
+            <!-- Right Editorial Column: Title, Roles, Concise Bullets & Optional Scroll Action -->
+            <div class="md:col-span-9 space-y-3.5">
+              <div class="space-y-2.5">
+                <h3 class="font-display font-bold text-xl sm:text-2xl uppercase tracking-tight text-[var(--text-primary)]">
+                  ${exp.title}
+                </h3>
+                <div class="flex flex-wrap gap-2">
+                  ${rolesHtml}
+                </div>
+              </div>
 
-          <p class="text-sm sm:text-[15px] text-secondary leading-relaxed">
-            ${current.summary}
-          </p>
+              <ul class="space-y-2">
+                ${highlightsHtml}
+              </ul>
 
-          <ul class="space-y-2.5">
-            ${highlightsHtml}
-          </ul>
-        </div>
-        ${gamesHtml}
-      `;
+              ${scrollBtnHtml}
+            </div>
+          </article>
+        `;
+      }).join('');
     }
 
     function renderAwards() {
@@ -2255,26 +2301,50 @@
     }
 
     function renderAboutToolkit() {
-      const grid = document.getElementById('aboutToolkitGrid');
-      if (!grid) return;
+      const container = document.getElementById('aboutToolkitGrid');
+      if (!container) return;
 
-      grid.innerHTML = Object.entries(TOOL_ICONS).map(([name, info]) => {
-        const src = isDarkMode() ? info.dark : info.bright;
-        return `
-          <div class="border border-grid surface p-4 flex items-center gap-3.5 cursor-default select-none">
-            <div class="w-10 h-10 border border-grid bg-[var(--bg-base)] flex items-center justify-center shrink-0">
-              <img data-tool-icon="${name}" src="${src}" alt="${name}" loading="lazy"
-                class="w-6 h-6 object-contain"
-                onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';" />
-              <span style="display:none;" class="w-6 h-6 items-center justify-center font-mono text-[11px] font-bold text-muted">${info.abbr}</span>
-            </div>
-            <div class="min-w-0">
-              <p class="font-display font-bold text-sm uppercase tracking-tight text-[var(--text-primary)] truncate">${name}</p>
-              <p class="font-mono text-[10px] uppercase tracking-widest text-muted leading-tight">${info.role}</p>
-            </div>
+      const entries = Object.entries(TOOL_ICONS);
+      const tiers = [
+        {
+          code: '01 // CORE TOOLS',
+          subtitle: 'DAILY PRODUCTION WORKFLOW',
+          items: entries.filter(([, info]) => info.tier === 'core'),
+        },
+        {
+          code: '02 // WORKING KNOWLEDGE',
+          subtitle: 'PROTOTYPING & PIPELINE COLLABORATION',
+          items: entries.filter(([, info]) => info.tier !== 'core'),
+        },
+      ];
+
+      container.innerHTML = tiers.map(group => `
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-widest">
+            <span class="font-bold text-[var(--text-primary)]">${group.code}</span>
+            <span class="text-muted">${group.subtitle}</span>
           </div>
-        `;
-      }).join('');
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-grid">
+            ${group.items.map(([name, info]) => {
+              const src = isDarkMode() ? info.dark : info.bright;
+              return `
+                <div class="border-r border-b border-grid surface p-4 flex items-center gap-3.5 cursor-default select-none">
+                  <div class="w-9 h-9 border border-grid bg-[var(--bg-base)] flex items-center justify-center shrink-0">
+                    <img data-tool-icon="${name}" src="${src}" alt="${name}" loading="lazy"
+                      class="w-5 h-5 object-contain"
+                      onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';" />
+                    <span style="display:none;" class="w-5 h-5 items-center justify-center font-mono text-[10px] font-bold text-muted">${info.abbr}</span>
+                  </div>
+                  <div class="min-w-0">
+                    <p class="font-display font-bold text-sm uppercase tracking-tight text-[var(--text-primary)] truncate">${name}</p>
+                    <p class="font-mono text-[10px] uppercase tracking-widest text-muted leading-tight">${info.role}</p>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `).join('');
     }
 
     /**
@@ -2283,6 +2353,8 @@
      * =========================================================================
      */
     let activeProjectId = null;
+    let activeCaseMode = 'outline';
+    let activeCaseMeta = null;
     let activeModalSlides = [];
     let activeModalSlideIdx = 0;
     let sectionBeforeModal = 'home';
@@ -2416,14 +2488,104 @@
       `;
     }
 
+    function renderFullBreakdownHtml(fullBreakdown, meta) {
+      if (!fullBreakdown) return '';
+      const accentColor = meta ? meta.colorVar : 'var(--accent)';
+
+      const metricsHtml = Array.isArray(fullBreakdown.metrics) && fullBreakdown.metrics.length
+        ? `
+          <div class="grid grid-cols-1 sm:grid-cols-3 border-t border-l border-grid">
+            ${fullBreakdown.metrics.map(m => `
+              <div class="p-4 border-r border-b border-grid bg-[var(--bg-base)] space-y-1">
+                <p class="font-mono text-[10px] uppercase tracking-widest text-muted">${m.label}</p>
+                <p class="font-mono text-xs font-bold uppercase text-[var(--text-primary)]">${m.value}</p>
+              </div>
+            `).join('')}
+          </div>
+        `
+        : '';
+
+      const sectionsHtml = (fullBreakdown.sections || []).map(sec => {
+        const safeCaption = (sec.image && sec.image.caption ? sec.image.caption : '').replace(/'/g, "\\'");
+        const figHtml = sec.image && sec.image.src
+          ? `
+            <figure class="border border-grid overflow-hidden bg-[var(--bg-elevated)]">
+              <div onclick="openLightboxSingle('${sec.image.src}', '${safeCaption}')"
+                class="relative w-full overflow-hidden cursor-zoom-in group/zoom">
+                <img src="${sec.image.src}" alt="${sec.heading}" loading="lazy"
+                  class="w-full h-auto object-cover transition-transform duration-300 group-hover/zoom:scale-[1.01]" />
+                <span class="absolute bottom-3 right-3 px-2 py-0.5 bg-black/80 text-white font-mono text-[9px] uppercase tracking-wider border border-white/20 opacity-0 group-hover/zoom:opacity-100 transition-opacity pointer-events-none">
+                  ZOOM ⤢
+                </span>
+              </div>
+              ${sec.image.caption ? `<figcaption class="px-4 py-2.5 border-t border-grid surface font-mono text-[11px] text-secondary">${sec.image.caption}</figcaption>` : ''}
+            </figure>
+          `
+          : '';
+
+        return `
+          <div class="space-y-4">
+            <h3 class="font-mono text-xs sm:text-sm font-bold uppercase tracking-widest" style="color: ${accentColor};">${sec.heading}</h3>
+            <p class="text-sm sm:text-base text-secondary leading-relaxed">${sec.body}</p>
+            ${figHtml}
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div class="space-y-8">
+          ${metricsHtml}
+          <div class="space-y-8">
+            ${sectionsHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function setCaseStudyMode(mode) {
+      const nextMode = mode === 'full' ? 'full' : 'outline';
+      activeCaseMode = nextMode;
+
+      const drawer = document.getElementById('caseDrawer');
+      const innerWrap = document.getElementById('modalInnerWrap');
+      const outlineView = document.getElementById('modalOutlineView');
+      const fullView = document.getElementById('modalFullView');
+      const outlineBtn = document.getElementById('caseOutlineBtn');
+      const fullBtn = document.getElementById('caseFullBtn');
+      const isFull = nextMode === 'full';
+
+      if (drawer) drawer.classList.toggle('drawer-full', isFull);
+
+      if (innerWrap) {
+        innerWrap.className = isFull
+          ? 'max-w-4xl mx-auto w-full space-y-10'
+          : 'w-full space-y-8';
+      }
+
+      if (outlineView) outlineView.classList.toggle('hidden', isFull);
+      if (fullView) fullView.classList.toggle('hidden', !isFull);
+
+      const accentBg = activeCaseMeta ? activeCaseMeta.colorVar : 'var(--accent)';
+      const accentText = activeCaseMeta ? activeCaseMeta.contrastColor : 'var(--accent-contrast)';
+
+      if (outlineBtn && fullBtn) {
+        outlineBtn.style.backgroundColor = !isFull ? accentBg : '';
+        outlineBtn.style.color = !isFull ? accentText : 'var(--text-muted)';
+        fullBtn.style.backgroundColor = isFull ? accentBg : '';
+        fullBtn.style.color = isFull ? accentText : 'var(--text-muted)';
+      }
+    }
+
     function openCaseStudy(projectId, opts = {}) {
       const project = PROJECTS.find(p => p.id === projectId);
       if (!project) return;
 
       const modal = document.getElementById('caseModal');
+      const drawer = document.getElementById('caseDrawer');
       const modalBody = document.getElementById('modalBody');
       const drawerAccentBar = document.getElementById('drawerAccentBar');
       const modalProjectNav = document.getElementById('modalProjectNav');
+      const modalModeToggle = document.getElementById('modalModeToggle');
       const copyCaseLinkBtn = document.getElementById('copyCaseLinkBtn');
       const meta = DISCIPLINE_META[project.category] || DISCIPLINE_META['game-design'];
 
@@ -2435,6 +2597,15 @@
       }
 
       activeProjectId = project.id;
+      activeCaseMeta = meta;
+      activeCaseMode = 'outline';
+      if (drawer) drawer.classList.remove('drawer-full');
+
+      // Show OUTLINE / FULL toggle only if this project has deep-dive content
+      const hasFullMode = Boolean(project.fullBreakdown && Array.isArray(project.fullBreakdown.sections) && project.fullBreakdown.sections.length);
+      if (modalModeToggle) {
+        modalModeToggle.classList.toggle('hidden', !hasFullMode);
+      }
 
       // Update shareable URL hash (#project/ID) without triggering hashchange loop
       if (!opts.skipHashUpdate) {
@@ -2527,59 +2698,68 @@
 
         modalBody.style.setProperty('--modal-accent', meta.colorVar);
         modalBody.innerHTML = `
-          <!-- Header Block: Top Row (High-Contrast Solo/Team Badge Left + Date Right), Title, Role Tags -->
-          <div class="space-y-3.5">
-            <div class="flex items-center justify-between gap-3">
-              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[var(--text-primary)] text-[var(--bg-base)] font-mono text-[10px] font-bold uppercase tracking-widest">
-                ${teamBadgeIcon}
-                <span>${teamBadgeText}</span>
-              </span>
-              <span class="font-mono text-xs sm:text-sm uppercase tracking-widest text-muted shrink-0">${project.year}</span>
-            </div>
-
-            <h2 class="font-display font-bold text-2xl sm:text-4xl uppercase tracking-tight text-[var(--text-primary)]">${project.title}</h2>
-
-            ${projectRolesHtml ? `<div class="flex flex-wrap gap-2">${projectRolesHtml}</div>` : ''}
-          </div>
-
-          <!-- Media Carousel (Images, GIFs, MP4/WebM & YouTube | Desktop Side Arrows, Mobile Swipe) -->
-          <div id="modalCarouselWrap" class="border border-grid overflow-hidden bg-[var(--bg-elevated)]">
-            <div class="relative aspect-video w-full overflow-hidden">
-              <div id="modalCarouselTrack" class="carousel-track">
-                ${activeModalSlides.map((slide, idx) => renderModalSlideItem(slide, idx, project.title, meta.label)).join('')}
+          <div id="modalInnerWrap" class="w-full space-y-8">
+            <!-- Header Block: Top Row (High-Contrast Solo/Team Badge Left + Date Right), Title, Role Tags -->
+            <div class="space-y-3.5">
+              <div class="flex items-center justify-between gap-3">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[var(--text-primary)] text-[var(--bg-base)] font-mono text-[10px] font-bold uppercase tracking-widest">
+                  ${teamBadgeIcon}
+                  <span>${teamBadgeText}</span>
+                </span>
+                <span class="font-mono text-xs sm:text-sm uppercase tracking-widest text-muted shrink-0">${project.year}</span>
               </div>
-              ${sideArrowsHtml}
-            </div>
-            ${carouselFooterHtml}
-          </div>
 
-          <!-- Breakdown Sections -->
-          <div class="space-y-6">
-            <div class="space-y-2">
-              <h3 class="font-mono text-xs font-bold uppercase tracking-widest" style="color: ${meta.colorVar};">01 // THE CHALLENGE</h3>
-              <p class="text-sm sm:text-[15px] text-secondary leading-relaxed">${project.problem}</p>
-            </div>
-            <div class="space-y-2">
-              <h3 class="font-mono text-xs font-bold uppercase tracking-widest" style="color: ${meta.colorVar};">02 // DESIGN &amp; ITERATION</h3>
-              <p class="text-sm sm:text-[15px] text-secondary leading-relaxed">${project.process}</p>
-            </div>
-            <div class="space-y-2">
-              <h3 class="font-mono text-xs font-bold uppercase tracking-widest" style="color: ${meta.colorVar};">03 // OUTCOME &amp; VALIDATION</h3>
-              <p class="text-sm sm:text-[15px] text-secondary leading-relaxed">${project.outcome}</p>
-            </div>
-          </div>
+              <h2 class="font-display font-bold text-2xl sm:text-4xl uppercase tracking-tight text-[var(--text-primary)]">${project.title}</h2>
 
-          <!-- Action Links / Artifacts -->
-          ${renderProjectLinks(project.links, meta)}
+              ${projectRolesHtml ? `<div class="flex flex-wrap gap-2">${projectRolesHtml}</div>` : ''}
+            </div>
 
-          <!-- Tools Used -->
-          <div class="pt-5 border-t border-grid space-y-3">
-            <p class="font-mono text-[11px] uppercase tracking-widest text-muted">// SOFTWARE USED</p>
-            <div class="flex flex-wrap gap-2">
-              ${(project.tools || []).map(renderToolChip).join('')}
+            <!-- Media Carousel (Images, GIFs, MP4/WebM & YouTube | Desktop Side Arrows, Mobile Swipe) -->
+            <div id="modalCarouselWrap" class="border border-grid overflow-hidden bg-[var(--bg-elevated)]">
+              <div class="relative aspect-video w-full overflow-hidden">
+                <div id="modalCarouselTrack" class="carousel-track">
+                  ${activeModalSlides.map((slide, idx) => renderModalSlideItem(slide, idx, project.title, meta.label)).join('')}
+                </div>
+                ${sideArrowsHtml}
+              </div>
+              ${carouselFooterHtml}
+            </div>
+
+            <!-- OUTLINE Breakdown Sections (Default Concise View) -->
+            <div id="modalOutlineView" class="space-y-6">
+              <div class="space-y-2">
+                <h3 class="font-mono text-xs font-bold uppercase tracking-widest" style="color: ${meta.colorVar};">01 // THE CHALLENGE</h3>
+                <p class="text-sm sm:text-[15px] text-secondary leading-relaxed">${project.problem}</p>
+              </div>
+              <div class="space-y-2">
+                <h3 class="font-mono text-xs font-bold uppercase tracking-widest" style="color: ${meta.colorVar};">02 // DESIGN &amp; ITERATION</h3>
+                <p class="text-sm sm:text-[15px] text-secondary leading-relaxed">${project.process}</p>
+              </div>
+              <div class="space-y-2">
+                <h3 class="font-mono text-xs font-bold uppercase tracking-widest" style="color: ${meta.colorVar};">03 // OUTCOME &amp; VALIDATION</h3>
+                <p class="text-sm sm:text-[15px] text-secondary leading-relaxed">${project.outcome}</p>
+              </div>
+            </div>
+
+            <!-- FULL Breakdown Sections (Expanded Fullscreen Editorial View) -->
+            ${hasFullMode ? `<div id="modalFullView" class="hidden">${renderFullBreakdownHtml(project.fullBreakdown, meta)}</div>` : ''}
+
+            <!-- Action Links -->
+            ${renderProjectLinks(project.links, meta)}
+
+            <!-- Tools Used -->
+            <div class="pt-5 border-t border-grid space-y-3">
+              <p class="font-mono text-[11px] uppercase tracking-widest text-muted">// SOFTWARE USED</p>
+              <div class="flex flex-wrap gap-2">
+                ${(project.tools || []).map(renderToolChip).join('')}
+              </div>
             </div>
           </div>
         `;
+
+        if (hasFullMode) {
+          setCaseStudyMode('outline');
+        }
 
         // Enable touch swipe inside modal carousel
         const wrap = document.getElementById('modalCarouselWrap');
@@ -2614,12 +2794,15 @@
       if (isLightboxOpen) closeLightbox();
 
       const modal = document.getElementById('caseModal');
+      const drawer = document.getElementById('caseDrawer');
       if (!modal) return;
       modal.classList.remove('modal-visible');
       modal.classList.add('modal-hidden');
       modal.setAttribute('aria-hidden', 'true');
+      if (drawer) drawer.classList.remove('drawer-full');
       document.body.style.overflow = '';
       activeProjectId = null;
+      activeCaseMode = 'outline';
 
       if (!opts.skipHashRestore && window.location.hash.startsWith('#project/')) {
         const restoreHash = `#${sectionBeforeModal || 'home'}`;
@@ -2637,6 +2820,27 @@
     }
 
     /* Fullscreen Lightbox Controls */
+    function openLightboxSingle(src, caption = '') {
+      if (!src) return;
+      lightboxSlides = [{ type: 'image', src, caption }];
+      activeLightboxIdx = 0;
+      isLightboxOpen = true;
+
+      const lb = document.getElementById('imageLightbox');
+      const prevBtn = document.getElementById('lightboxPrevBtn');
+      const nextBtn = document.getElementById('lightboxNextBtn');
+      if (prevBtn) prevBtn.classList.remove('sm:flex');
+      if (nextBtn) nextBtn.classList.remove('sm:flex');
+
+      updateLightbox(0);
+
+      if (lb) {
+        lb.classList.remove('lightbox-hidden');
+        lb.classList.add('lightbox-visible');
+        lb.setAttribute('aria-hidden', 'false');
+      }
+    }
+
     function openLightboxBySlideIndex(slideIdx) {
       const imageSlides = activeModalSlides.filter(s => s.type === 'image');
       if (!imageSlides.length) return;
@@ -2925,7 +3129,7 @@
       renderNewsTicker();
       setupHeroWordInteractions();
       renderAllGrids();
-      renderExperience(0);
+      renderExperience();
       renderAwards();
       renderGameJams();
       renderAboutToolkit();
