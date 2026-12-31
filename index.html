@@ -905,7 +905,7 @@
           <!-- FULL Bio -->
           <div id="bioFull" class="space-y-4 text-sm sm:text-[15px] text-secondary leading-relaxed">
             <p>
-              I am an <strong class="text-[var(--text-primary)] font-semibold">Interactive Products Design</strong> student at <strong class="text-[var(--text-primary)] font-semibold">U-Tad (2023–2027)</strong>, based in Spain and specializing in Game Design, Level Design, and UI/UX. Since <strong class="text-[var(--text-primary)] font-semibold">2018</strong>, I have been developing and shipping independent games in <strong class="text-[var(--text-primary)] font-semibold">Roblox Studio</strong>—managing full production cycles from initial design and 3D environment prototyping to UI implementation, designer-led QA testing, and live community analytics.
+              I am an <strong class="text-[var(--text-primary)] font-semibold">Interactive Products Design</strong> student at <strong class="text-[var(--text-primary)] font-semibold">U-Tad (2023–2027)</strong>, based in Spain and specializing in Game Design, Level Design, and UI/UX. Since <strong class="text-[var(--text-primary)] font-semibold">2018</strong>, I have been developing and shipping independent games in <strong class="text-[var(--text-primary)] font-semibold">Roblox Studio</strong>—contributing across 3D environments, UI/UX design, contracted UI work, rapid Game Jams, and structured playtest audits.
             </p>
             <p>
               I am currently co-developing <strong class="text-[var(--text-primary)] font-semibold">Overdose</strong> in a 6-person team (releasing on Steam in Summer 2027), where I designed the combat/medicine-mixing loop and built the HUD end-to-end. Along the way, my work has been recognized by <strong class="text-[var(--text-primary)] font-semibold">Roblox Corporation</strong> with two 1st Place UI/UX awards (Roblox Enseña 2022 &amp; 2024) and a Top 10 Semifinalist placement out of 3,000+ international entries.
@@ -924,7 +924,7 @@
             </div>
             <div class="p-3.5 sm:px-4 flex items-baseline gap-3">
               <span class="font-mono text-[11px] font-bold text-[var(--text-primary)] shrink-0">03</span>
-              <p><strong class="text-[var(--text-primary)] font-semibold">Live Experience (2018–Present):</strong> Independent Roblox developer handling full cycles, 3D spaces (Blender), UI, QA testing, and analytics.</p>
+              <p><strong class="text-[var(--text-primary)] font-semibold">Live Experience (2018–Present):</strong> Independent Roblox developer across shipped indie titles, contracted UI work, 3D environments (Blender), Game Jams, and playtest audits.</p>
             </div>
             <div class="p-3.5 sm:px-4 flex items-baseline gap-3">
               <span class="font-mono text-[11px] font-bold text-[var(--text-primary)] shrink-0">04</span>
@@ -1202,7 +1202,7 @@
       'Unity': {
         dark: 'Icons/DarkMode/Unity.png',
         bright: 'Icons/BrightMode/Unity.webp',
-        role: 'GAME ENGINE · VERSION CONTROL',
+        role: 'GAME ENGINE',
         abbr: 'UN',
         tier: 'core',
       },
@@ -1439,147 +1439,7 @@
 
     const PROJECTS = [
       // =======================================================================
-      // GAME DESIGN CASE STUDIES (3 ENTRIES)
-      // =======================================================================
-      {
-        id: 'gd-overdose-medicine',
-        category: 'game-design',
-        featured: true,
-        title: 'OVERDOSE — COMBAT & MEDICINE MIXING SYSTEM',
-        year: '2025 - 2027',
-        teamBadge: 'TEAM · 6',
-        roles: ['GAME DESIGNER', 'SYSTEMS & PLAYTESTING'],
-        summary:
-          'Redesigned an underused consumable healing loop into an order-free chemical mixing tank that rewards aggressive combat positioning.',
-        cover: 'https://placehold.co/960x540/0E1018/2B59FF?text=GD-01+%2F%2F+MEDICINE+SYSTEM',
-        gallery: [
-          {
-            src: 'https://placehold.co/960x540/0E1018/2B59FF?text=GD-01+%2F%2F+MEDICINE+SYSTEM',
-            caption: '01 — Core combat-to-mixing loop diagram and risk/reward cadence.',
-          },
-          {
-            src: 'https://placehold.co/960x540/101320/5C80FF?text=GD-01+%2F%2F+ORDER-FREE+RECIPES',
-            caption: '02 — Order-free chemical reagent combinations designed for split-second readability.',
-          },
-          {
-            src: 'https://placehold.co/960x540/0D111A/2B59FF?text=GD-01+%2F%2F+PLAYTEST+ITERATION',
-            caption: '03 — Playtest telemetry showing increased mid-fight healing engagement.',
-          },
-        ],
-        problem:
-          'Early playtests of Overdose showed players hoarding healing items or dying while fumbling through strict recipe orders under heavy combat pressure.',
-        process:
-          'Prototyped an order-free reagent tank in Unity where any two chemicals combine automatically into predictable effects, then tuned cooldowns, toxicity thresholds, and enemy pressure across iterative playtests.',
-        outcome:
-          'Players integrated healing and buffs directly into active combat loops instead of retreating, cutting menu hesitation and reinforcing the game’s aggressive pacing.',
-        // Optional deep-dive content shown when switching to FULL mode (fullscreen article view)
-        fullBreakdown: {
-          metrics: [
-            { label: 'TEAM SIZE', value: '6 DEVELOPERS' },
-            { label: 'TARGET PLATFORM', value: 'PC / STEAM (2027)' },
-            { label: 'ENGINE', value: 'UNITY' },
-          ],
-          sections: [
-            {
-              heading: '01 // CONTEXT & EARLY PLAYTEST FRICTION',
-              body: 'In early combat builds, healing relied on sequential potion recipes. Under high enemy pressure, playtesters either ignored the mechanic completely or died trying to remember the correct input order—breaking the aggressive rhythm the game was built around.',
-            },
-            {
-              heading: '02 // ORDER-FREE MIXING ARCHITECTURE',
-              body: 'I redesigned the system into a 2-slot chemical tank where reagent order no longer matters (A + B always produces the same predictable output as B + A). Each chemical carries a clear color silhouette and risk/reward toxicity cost so players can improvise mixes mid-dodge.',
-              image: {
-                src: 'https://placehold.co/1200x600/101320/5C80FF?text=DEEP+DIVE+%2F%2F+REAGENT+MATRIX+%26+FLOW',
-                caption: 'Annotated reagent matrix and toxicity threshold curve (click to zoom).',
-              },
-            },
-            {
-              heading: '03 // ITERATION, TUNING & VALIDATION',
-              body: 'Across subsequent playtests, we tightened mixing animation windows, added peripheral HUD warnings before overdose thresholds, and verified that players naturally wove chemical buffs into aggressive combat loops rather than retreating to safety.',
-            },
-          ],
-        },
-        tools: ['Unity', 'Miro', 'Notion', 'Jira'],
-        links: [
-          { label: 'STEAM PAGE', url: '' },
-          { label: 'DESIGN SPEC (PDF)', url: '' },
-        ],
-      },
-      {
-        id: 'gd-combat-balance',
-        category: 'game-design',
-        featured: false,
-        title: 'COMBAT & UNIT BALANCE PROTOTYPE',
-        year: '2025',
-        teamBadge: 'SOLO',
-        roles: ['GAME DESIGNER', 'COMBAT & BALANCING'],
-        summary:
-          'Playable combat balancing prototype designed to test unit archetypes, rock-paper-scissors counters, and cost-to-value curves.',
-        cover: 'https://placehold.co/960x540/0E1018/2B59FF?text=GD-02+%2F%2F+UNIT+BALANCE+PROTOTYPE',
-        gallery: [
-          {
-            src: 'https://placehold.co/960x540/0E1018/2B59FF?text=GD-02+%2F%2F+UNIT+BALANCE+PROTOTYPE',
-            caption: '01 — [Replace with gameplay screenshot or short GIF showing unit encounters].',
-          },
-          {
-            src: 'https://placehold.co/960x540/101320/5C80FF?text=GD-02+%2F%2F+STATS+%26+COUNTER+MATRIX',
-            caption: '02 — [Replace with unit stats spreadsheet, DPS/HP ratios, and counter matrix].',
-          },
-          {
-            src: 'https://placehold.co/960x540/0D111A/2B59FF?text=GD-02+%2F%2F+ITERATION+TUNING',
-            caption: '03 — [Replace with before/after tuning notes from match testing].',
-          },
-        ],
-        problem:
-          '[Fill in: What balance issue or dominant strategy were you trying to solve—e.g. cheap spam units overpowering high-tier units, or unclear counter roles?]',
-        process:
-          'Owned all unit rules, stat curves, and matchup design. Built a rapid playable prototype (using AI-assisted scaffolding for temp code and placeholder UI) to validate DPS, TTK, and counter interactions in real matches.',
-        outcome:
-          '[Fill in: What changed after testing—e.g. adjusted unit costs/cooldowns to eliminate dominant strategies and create distinct tactical roles.]',
-        tools: ['Unity', 'Miro', 'Notion'],
-        links: [
-          { label: 'PLAYABLE PROTOTYPE', url: '' },
-          { label: 'BALANCE SHEET (PDF)', url: '' },
-        ],
-      },
-      {
-        id: 'gd-playtest-audit',
-        category: 'game-design',
-        featured: false,
-        title: 'PLAYTEST & GAME DESIGN AUDIT',
-        year: '2026',
-        teamBadge: 'SOLO',
-        roles: ['GAME DESIGNER', 'PLAYTESTER & QA'],
-        summary:
-          'Structured player-experience and systems audit delivered to an external Roblox dev team, turning gameplay friction into actionable design fixes.',
-        cover: 'https://placehold.co/960x540/0E1018/2B59FF?text=GD-03+%2F%2F+DESIGN+%26+PLAYTEST+AUDIT',
-        gallery: [
-          {
-            src: 'https://placehold.co/960x540/0E1018/2B59FF?text=GD-03+%2F%2F+DESIGN+%26+PLAYTEST+AUDIT',
-            caption: '01 — [Replace with cover slide or executive summary of your playtest presentation].',
-          },
-          {
-            src: 'https://placehold.co/960x540/101320/5C80FF?text=GD-03+%2F%2F+FRICTION+BREAKDOWN',
-            caption: '02 — [Replace with annotated gameplay slide highlighting a core friction point].',
-          },
-          {
-            src: 'https://placehold.co/960x540/0D111A/2B59FF?text=GD-03+%2F%2F+PROPOSED+SOLUTIONS',
-            caption: '03 — [Replace with concrete low-scope design solutions proposed to the team].',
-          },
-        ],
-        problem:
-          'Published with the development team’s permission. During hands-on playtesting of a live build, several pacing, onboarding, and feedback bottlenecks were hurting clarity beyond simple technical bugs.',
-        process:
-          'Evaluated the game from a Game Designer perspective—documenting each friction point with player-impact analysis and prioritized, low-scope solutions packaged into a structured slide deck.',
-        outcome:
-          'Presented the audit directly to the dev team; they validated the findings and are actively implementing the proposed design adjustments for an upcoming update.',
-        tools: ['Roblox Studio', 'Miro', 'Notion'],
-        links: [
-          { label: 'AUDIT PRESENTATION (PDF)', url: '' },
-        ],
-      },
-
-      // =======================================================================
-      // LEVEL DESIGN CASE STUDIES (1 MAIN ENTRY — v1 -> v2 ITERATION)
+      // LEVEL DESIGN CASE STUDIES (2 ENTRIES)
       // =======================================================================
       {
         id: 'ld-vertical-arena',
@@ -1642,6 +1502,68 @@
         links: [
           { label: 'PLAYABLE BUILD', url: '' },
           { label: 'LEVEL BREAKDOWN (PDF)', url: '' },
+        ],
+      },
+      {
+        id: 'ld-overdose-tfg',
+        category: 'level-design',
+        featured: false,
+        title: 'OVERDOSE — COMBAT LEVEL (BACHELOR THESIS / TFG)',
+        year: '2026 - 2027',
+        teamBadge: 'SOLO · TFG',
+        roles: ['LEVEL DESIGNER'],
+        summary:
+          'Production-ready combat level designed for Overdose as my U-Tad Bachelor Thesis, using spatial layout, cover pacing, and sightlines to reinforce mid-fight medicine mixing.',
+        cover: 'https://placehold.co/960x540/0D1410/1BFF5E?text=LD-02+%2F%2F+OVERDOSE+LEVEL+(TFG)',
+        gallery: [
+          {
+            src: 'https://placehold.co/960x540/0D1410/1BFF5E?text=LD-02+%2F%2F+2D+TOP-DOWN+BLUEPRINT',
+            caption: '01 — [Replace with annotated 2D top-down map: golden path, encounter zones, and sightlines].',
+          },
+          {
+            src: 'https://placehold.co/960x540/101914/1BFF5E?text=LD-02+%2F%2F+UNITY+BLOCKOUT+%26+PACING',
+            caption: '02 — [Replace with Unity greybox/blockout screenshots showing cover spacing and framing].',
+          },
+          {
+            src: 'https://placehold.co/960x540/0B120E/1BFF5E?text=LD-02+%2F%2F+PLAYTEST+HEATMAP+%26+ITERATION',
+            caption: '03 — [Replace with playtest iteration notes, death/mixing hotspots, or short walkthrough clip].',
+          },
+        ],
+        problem:
+          '[Fill in: Core TFG design hypothesis—e.g. how to structure arena geometry, sightlines, and cover pressure so players naturally mix medicines mid-combat without breaking flow.]',
+        process:
+          '[Fill in: Documented player metrics and combat beats, iterated from 2D paper layout to Unity greybox, and ran structured playtests to tune encounter pacing, flanking routes, and non-verbal guidance.]',
+        outcome:
+          '[Fill in: Summarize validated playtest results and how the level integrated into Overdose’s production pipeline.]',
+        fullBreakdown: {
+          metrics: [
+            { label: 'PROJECT TYPE', value: 'BACHELOR THESIS (TFG)' },
+            { label: 'GAME', value: 'OVERDOSE (STEAM 2027)' },
+            { label: 'ENGINE', value: 'UNITY' },
+          ],
+          sections: [
+            {
+              heading: '01 // DESIGN HYPOTHESIS & PLAYER METRICS',
+              body: '[Fill in: Define the exact spatial problem your TFG solves, player movement metrics, and how the level supports Overdose’s combat & chemical mixing loop.]',
+            },
+            {
+              heading: '02 // 2D LAYOUT, PACING & BLOCKOUT ITERATIONS',
+              body: '[Fill in: Break down your encounter beats, cover rhythm, flanking loops, and how lighting/architecture guide the player without HUD markers.]',
+              image: {
+                src: 'https://placehold.co/1200x600/101914/1BFF5E?text=DEEP+DIVE+%2F%2F+ANNOTATED+LEVEL+FLOW',
+                caption: 'Annotated encounter pacing and sightline breakdown (click to zoom).',
+              },
+            },
+            {
+              heading: '03 // PLAYTEST VALIDATION & FINAL TAKEAWAYS',
+              body: '[Fill in: Share playtest findings, layout adjustments made between iterations, and final validation against your TFG hypothesis.]',
+            },
+          ],
+        },
+        tools: ['Unity', 'Blender', 'Miro', 'Notion'],
+        links: [
+          { label: 'THESIS BREAKDOWN (PDF)', url: '' },
+          { label: 'WALKTHROUGH VIDEO', url: '' },
         ],
       },
 
