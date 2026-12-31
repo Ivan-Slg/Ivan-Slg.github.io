@@ -932,25 +932,25 @@
             </div>
           </div>
 
-          <!-- 4 Info Cards Grid (2x2 for balanced legibility) -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-            <div class="p-4 border border-grid surface space-y-1">
-              <p class="font-mono text-[10px] uppercase tracking-widest text-muted">LOCATION</p>
-              <p class="font-mono text-xs font-bold uppercase text-[var(--text-primary)]">SPAIN (CET)</p>
+          <!-- Technical Profile Spec Sheet (Open Hairline Rows) -->
+          <dl class="border-t border-b border-grid divide-y divide-[var(--border-color)] pt-0">
+            <div class="py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4">
+              <dt class="font-mono text-[10px] uppercase tracking-widest text-muted shrink-0">LOCATION</dt>
+              <dd class="font-mono text-xs font-bold uppercase text-[var(--text-primary)] sm:text-right">SPAIN (CET)</dd>
             </div>
-            <div class="p-4 border border-grid surface space-y-1">
-              <p class="font-mono text-[10px] uppercase tracking-widest text-muted">LANGUAGES</p>
-              <p class="font-mono text-xs font-bold uppercase text-[var(--text-primary)]">SPANISH (NATIVE) · ENGLISH (C1) · FRENCH (B2/C1)</p>
+            <div class="py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4">
+              <dt class="font-mono text-[10px] uppercase tracking-widest text-muted shrink-0">LANGUAGES</dt>
+              <dd class="font-mono text-xs font-bold uppercase text-[var(--text-primary)] sm:text-right">SPANISH (NATIVE) · ENGLISH (C1) · FRENCH (B2/C1)</dd>
             </div>
-            <div class="p-4 border border-grid surface space-y-1">
-              <p class="font-mono text-[10px] uppercase tracking-widest text-muted">WORK FORMAT</p>
-              <p class="font-mono text-xs font-bold uppercase text-[var(--text-primary)]">REMOTE · HYBRID · RELOCATION</p>
+            <div class="py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4">
+              <dt class="font-mono text-[10px] uppercase tracking-widest text-muted shrink-0">WORK FORMAT</dt>
+              <dd class="font-mono text-xs font-bold uppercase text-[var(--text-primary)] sm:text-right">REMOTE · HYBRID · RELOCATION</dd>
             </div>
-            <div class="p-4 border border-grid surface space-y-1">
-              <p class="font-mono text-[10px] uppercase tracking-widest text-muted">DEGREE</p>
-              <p class="font-mono text-xs font-bold uppercase text-[var(--text-primary)]">INTERACTIVE PRODUCTS DESIGN</p>
+            <div class="py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4">
+              <dt class="font-mono text-[10px] uppercase tracking-widest text-muted shrink-0">DEGREE</dt>
+              <dd class="font-mono text-xs font-bold uppercase text-[var(--text-primary)] sm:text-right">INTERACTIVE PRODUCTS DESIGN</dd>
             </div>
-          </div>
+          </dl>
         </div>
 
         <!-- Right Column: Direct Contact Card -->
@@ -1272,7 +1272,7 @@
       'Maya': {
         dark: 'Icons/DarkMode/Maya.png',
         bright: 'Icons/BrightMode/Maya.png',
-        role: '3D MODELING',
+        role: '3D ANIMATION',
         abbr: 'MY',
         tier: 'working',
       },
@@ -2403,12 +2403,12 @@
       const tiers = [
         {
           code: '01 // CORE TOOLS',
-          subtitle: 'DAILY PRODUCTION WORKFLOW',
+          subtitle: 'HIGH PROFICIENCY',
           items: entries.filter(([, info]) => info.tier === 'core'),
         },
         {
           code: '02 // WORKING KNOWLEDGE',
-          subtitle: 'PROTOTYPING & PIPELINE COLLABORATION',
+          subtitle: 'INTERMEDIATE EXPERIENCE',
           items: entries.filter(([, info]) => info.tier !== 'core'),
         },
       ];
