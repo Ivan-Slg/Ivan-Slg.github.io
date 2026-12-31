@@ -959,38 +959,47 @@
       user-select: none;
       will-change: transform, opacity;
     }
+    .case-swipe-old.is-under {
+      z-index: 1;
+    }
     .case-swipe-new {
       position: relative;
       z-index: 1;
+      background-color: var(--bg-surface);
       will-change: transform, opacity;
     }
+    .case-swipe-new.is-over {
+      z-index: 2;
+    }
+    /* Right arrow (->): old sheet swipes off to the right, revealing next underneath */
     .case-swipe-out-right {
       animation: caseSwipeOutRight 380ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
-    .case-swipe-out-left {
-      animation: caseSwipeOutLeft 380ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    .case-swipe-reveal-under {
+      animation: caseSwipeRevealUnder 380ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
-    .case-swipe-in-from-left {
-      animation: caseSwipeInFromLeft 380ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    /* Left arrow (<-): previous sheet slides back in from right to left on top */
+    .case-swipe-return-from-right {
+      animation: caseSwipeReturnFromRight 380ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
-    .case-swipe-in-from-right {
-      animation: caseSwipeInFromRight 380ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    .case-swipe-recede-under {
+      animation: caseSwipeRecedeUnder 380ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
     @keyframes caseSwipeOutRight {
       0% { transform: translateX(0); opacity: 1; }
       100% { transform: translateX(104%); opacity: 0.25; }
     }
-    @keyframes caseSwipeOutLeft {
-      0% { transform: translateX(0); opacity: 1; }
-      100% { transform: translateX(-104%); opacity: 0.25; }
+    @keyframes caseSwipeRevealUnder {
+      0% { transform: scale(0.985); opacity: 0.45; }
+      100% { transform: scale(1); opacity: 1; }
     }
-    @keyframes caseSwipeInFromLeft {
-      0% { transform: translateX(-28px) scale(0.985); opacity: 0.4; }
-      100% { transform: translateX(0) scale(1); opacity: 1; }
+    @keyframes caseSwipeReturnFromRight {
+      0% { transform: translateX(104%); opacity: 0.85; }
+      100% { transform: translateX(0); opacity: 1; }
     }
-    @keyframes caseSwipeInFromRight {
-      0% { transform: translateX(28px) scale(0.985); opacity: 0.4; }
-      100% { transform: translateX(0) scale(1); opacity: 1; }
+    @keyframes caseSwipeRecedeUnder {
+      0% { transform: scale(1); opacity: 1; }
+      100% { transform: scale(0.985); opacity: 0.35; }
     }
 
     /* Fullscreen Image Lightbox */
@@ -1528,79 +1537,79 @@
 
     const TOOL_ICONS = {
       'Unity': {
-        files: ['Unity.png', 'unity.png', 'Unity.svg'],
+        bases: ['Unity', 'unity'],
         abbr: 'UN',
         role: 'GAME ENGINE',
         tier: 'core',
       },
       'Roblox Studio': {
-        files: ['Roblox Studio.png', 'Roblox.png', 'RobloxStudio.png', 'Robloxstudio.png', 'Roblox_Studio.png', 'Roblox Studio.svg', 'RobloxStudio.svg', 'Roblox.svg'],
+        bases: ['Roblox Studio', 'RobloxStudio', 'Roblox', 'Roblox_Studio', 'Roblox-Studio', 'roblox-studio', 'robloxstudio', 'roblox'],
         abbr: 'RB',
         role: 'GAME ENGINE',
         tier: 'core',
       },
       'Figma': {
-        files: ['Figma.png', 'figma.png', 'Figma.svg'],
+        bases: ['Figma', 'figma'],
         abbr: 'FG',
         role: 'UI/UX DESIGN',
         tier: 'core',
       },
       'Photoshop': {
-        files: ['Photoshop.png', 'Adobe Photoshop.png', 'AdobePhotoshop.png', 'PS.png', 'Photoshop.svg'],
+        bases: ['Photoshop', 'Adobe Photoshop', 'AdobePhotoshop', 'PS', 'photoshop'],
         abbr: 'PS',
         role: '2D ASSETS & UI',
         tier: 'core',
       },
       'Illustrator': {
-        files: ['Adobe Illustrator.png', 'AdobeIllustrator.png', 'Illustrator.png', 'illustrator.png', 'AI.png', 'Illustrator.svg', 'Adobe Illustrator.svg'],
+        bases: ['Illustrator', 'Adobe Illustrator', 'AdobeIllustrator', 'Adobe_Illustrator', 'Adobe-Illustrator', 'Ilustrator', 'AI', 'Ai', 'illustrator'],
         abbr: 'AI',
         role: 'VECTOR & ICONS',
         tier: 'core',
       },
       'Blender': {
-        files: ['Blender.png', 'blender.png', 'Blender.svg', 'blender.svg', 'Blender.webp'],
+        bases: ['Blender', 'blender'],
         abbr: 'BL',
         role: '3D & ENVIRONMENTS',
         tier: 'core',
       },
       'Notion': {
-        files: ['Notion.png', 'notion.png', 'Notion.svg'],
+        bases: ['Notion', 'notion'],
         abbr: 'NO',
         role: 'DOCUMENTATION',
         tier: 'core',
       },
       'Miro': {
-        files: ['Miro.png', 'miro.png', 'Miro.svg', 'miro.svg', 'Miro.webp'],
+        bases: ['Miro', 'miro'],
         abbr: 'MI',
         role: 'SYSTEMS & FLOW',
         tier: 'core',
       },
       'Unreal Engine': {
-        files: ['Unreal Engine.png', 'Unreal.png', 'UnrealEngine.png', 'Unrealengine.png', 'Unreal_Engine.png', 'UE.png', 'UE5.png', 'Unreal Engine.svg', 'UnrealEngine.svg', 'Unreal.svg'],
+        bases: ['Unreal Engine', 'UnrealEngine', 'Unreal', 'Unreal_Engine', 'Unreal-Engine', 'UE', 'UE5', 'unreal-engine', 'unrealengine', 'unreal'],
         abbr: 'UE',
         role: 'GAME ENGINE',
         tier: 'working',
       },
       'Adobe XD': {
-        files: ['Adobe XD.png', 'XD.png', 'AdobeXD.png', 'AdobeXd.png', 'Adobexd.png', 'Adobe_XD.png', 'Adobe XD.svg', 'AdobeXD.svg', 'XD.svg'],
+        bases: ['Adobe XD', 'AdobeXD', 'AdobeXd', 'XD', 'Xd', 'Adobe_XD', 'Adobe-XD', 'adobe-xd', 'adobexd', 'xd'],
         abbr: 'XD',
         role: 'UI/UX PROTOTYPING',
         tier: 'working',
       },
       'Maya': {
-        files: ['Maya.png', 'maya.png', 'Autodesk Maya.png', 'Maya.svg'],
+        bases: ['Maya', 'Autodesk Maya', 'maya'],
         abbr: 'MY',
         role: '3D ANIMATION',
         tier: 'working',
       },
       'Jira': {
-        files: ['Jira.png', 'jira.png', 'Jira.svg'],
+        bases: ['Jira', 'jira'],
         abbr: 'JR',
         role: 'PROJECT MANAGEMENT',
         tier: 'working',
       },
       'GitHub': {
-        files: ['Github.png', 'GitHub.png', 'github.png', 'Github.svg', 'GitHub.svg'],
+        bases: ['Github', 'GitHub', 'github'],
         abbr: 'GH',
         role: 'VERSION CONTROL',
         tier: 'working',
@@ -2024,6 +2033,7 @@
         duration: '10 DAYS',
         teamBadge: 'TEAM · 3',
         roles: ['GAME DESIGNER', 'UI/UX DESIGNER', '3D ENVIRONMENT'],
+        description: 'Top 10 Semifinalist out of 3,000+ international entries in the Roblox Developer Dream Jam.',
         cover: 'https://placehold.co/640x360/121216/9898A6?text=TRIPLE+CAST',
         url: '',
         linkLabel: 'PLAY ON ROBLOX',
@@ -2034,7 +2044,52 @@
         duration: '7 DAYS',
         teamBadge: 'TEAM',
         roles: ['UI/UX DESIGNER', '3D ENVIRONMENT'],
+        description: 'Honorable Mention entry built under a 7-day holiday jam constraint.',
         cover: 'https://placehold.co/640x360/121216/9898A6?text=HOLIDAY+ENTRY',
+        url: '',
+        linkLabel: 'PLAY ON ROBLOX',
+      },
+      {
+        title: 'DISCONNECTED',
+        jam: 'ROBLOX GAME JAM',
+        duration: 'GAME JAM',
+        teamBadge: 'TEAM',
+        roles: ['UI/UX DESIGNER', 'ENVIRONMENT ARTIST'],
+        description: 'Infiltrate a corporate facility, solve security puzzles without triggering lethal defenses, and blow up the servers.',
+        cover: 'https://placehold.co/640x360/121216/9898A6?text=DISCONNECTED',
+        url: '',
+        linkLabel: 'PLAY ON ROBLOX',
+      },
+      {
+        title: 'SNOW SURFERS',
+        jam: 'ROBLOX GAME JAM',
+        duration: 'GAME JAM',
+        teamBadge: 'TEAM',
+        roles: ['UI/UX DESIGNER'],
+        description: 'Fast-paced endless snowboarding runner inspired by Subway Surfers—carve down snowy slopes while dodging obstacles.',
+        cover: 'https://placehold.co/640x360/121216/9898A6?text=SNOW+SURFERS',
+        url: '',
+        linkLabel: 'PLAY ON ROBLOX',
+      },
+      {
+        title: 'WINTER SLASHERS',
+        jam: 'ROBLOX GAME JAM',
+        duration: 'GAME JAM',
+        teamBadge: 'TEAM',
+        roles: ['GAME DESIGNER', 'UI/UX DESIGNER'],
+        description: 'Defend your castle against relentless waves of enemies trying to breach the fortress.',
+        cover: 'https://placehold.co/640x360/121216/9898A6?text=WINTER+SLASHERS',
+        url: '',
+        linkLabel: 'PLAY ON ROBLOX',
+      },
+      {
+        title: 'DING REACTION',
+        jam: 'ROBLOX GAME JAM',
+        duration: 'GAME JAM',
+        teamBadge: 'TEAM',
+        roles: ['GAME DESIGNER', 'UI/UX DESIGNER'],
+        description: 'Puzzle obby where players wire and connect electrical circuits to power up and restore facility systems.',
+        cover: 'https://placehold.co/640x360/121216/9898A6?text=DING+REACTION',
         url: '',
         linkLabel: 'PLAY ON ROBLOX',
       },
@@ -2051,13 +2106,19 @@
 
     function getToolIconCandidates(name) {
       const info = TOOL_ICONS[name];
-      if (!info || !Array.isArray(info.files) || !info.files.length) return [];
+      if (!info || !Array.isArray(info.bases) || !info.bases.length) return [];
       const primaryFolder = isDarkMode() ? 'Icons/DarkMode' : 'Icons/BrightMode';
       const fallbackFolder = isDarkMode() ? 'Icons/BrightMode' : 'Icons/DarkMode';
-      return [
-        ...info.files.map(f => `${primaryFolder}/${f}`),
-        ...info.files.map(f => `${fallbackFolder}/${f}`),
-      ];
+      const exts = ['png', 'webp', 'svg'];
+      const list = [];
+      for (const folder of [primaryFolder, fallbackFolder]) {
+        for (const ext of exts) {
+          for (const base of info.bases) {
+            list.push(`${folder}/${base}.${ext}`);
+          }
+        }
+      }
+      return list;
     }
 
     function handleToolIconError(img) {
@@ -2835,13 +2896,13 @@
                   ${jam.duration}
                 </span>
               </div>
-
-              <!-- Compact Metadata & Roles -->
+              <!-- Compact Metadata, Description & Roles -->
               <div class="p-4 space-y-2.5">
                 <div class="space-y-0.5">
                   <p class="font-mono text-[9px] uppercase tracking-widest text-muted truncate">${jam.jam}</p>
                   <h3 class="font-display font-bold text-base uppercase tracking-tight text-[var(--text-primary)] truncate">${jam.title}</h3>
                 </div>
+                ${jam.description ? `<p class="text-xs text-secondary leading-relaxed">${jam.description}</p>` : ''}
                 <div class="flex flex-wrap gap-1.5">
                   ${rolesHtml}
                 </div>
@@ -3426,20 +3487,22 @@
         `;
 
         if (previousSheetHtml) {
-          const outClass = opts.switchDir > 0 ? 'case-swipe-out-right' : 'case-swipe-out-left';
-          const inClass = opts.switchDir > 0 ? 'case-swipe-in-from-left' : 'case-swipe-in-from-right';
+          const isNext = opts.switchDir > 0;
+          const oldClass = isNext ? 'case-swipe-out-right' : 'is-under case-swipe-recede-under';
+          const newClass = isNext ? 'case-swipe-reveal-under' : 'is-over case-swipe-return-from-right';
           modalBody.innerHTML = `
             <div id="caseSwipeStage" class="case-swipe-stage">
-              <div id="caseSwipeNew" class="case-swipe-new ${inClass}">${freshSheetHtml}</div>
-              <div id="caseSwipeOld" class="case-swipe-old ${outClass}" aria-hidden="true">${previousSheetHtml}</div>
+              <div id="caseSwipeNew" class="case-swipe-new ${newClass}">${freshSheetHtml}</div>
+              <div id="caseSwipeOld" class="case-swipe-old ${oldClass}" aria-hidden="true">${previousSheetHtml}</div>
             </div>
           `;
           const oldEl = document.getElementById('caseSwipeOld');
           const newEl = document.getElementById('caseSwipeNew');
-          if (oldEl) {
-            oldEl.addEventListener('animationend', () => {
-              oldEl.remove();
-              if (newEl) newEl.classList.remove(inClass);
+          const driverEl = isNext ? oldEl : newEl;
+          if (driverEl) {
+            driverEl.addEventListener('animationend', () => {
+              if (oldEl) oldEl.remove();
+              if (newEl) newEl.classList.remove('is-over', 'case-swipe-reveal-under', 'case-swipe-return-from-right');
             }, { once: true });
           }
         } else {
