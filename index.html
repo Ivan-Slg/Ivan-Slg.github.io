@@ -365,21 +365,21 @@
       color: var(--text-primary);
       opacity: 0;
       will-change: transform, opacity;
-      animation: featuredSparklePop 620ms cubic-bezier(0.22, 1, 0.36, 1) var(--sp-delay, 0ms) forwards;
+      animation: featuredSparklePop 820ms cubic-bezier(0.22, 1, 0.36, 1) var(--sp-delay, 0ms) forwards;
     }
 
     @keyframes featuredSparklePop {
       0% {
         opacity: 0;
-        transform: translate(0, 4px) scale(0.25) rotate(0deg);
+        transform: translate(-3px, 2px) scale(0.25) rotate(0deg);
       }
       38% {
-        opacity: 0.95;
-        transform: translate(var(--sp-dx, 0px), var(--sp-dy, -8px)) scale(1.1) rotate(45deg);
+        opacity: 0.9;
+        transform: translate(var(--sp-dx, 6px), var(--sp-dy, -2px)) scale(1.05) rotate(45deg);
       }
       100% {
         opacity: 0;
-        transform: translate(var(--sp-dx-end, 0px), var(--sp-dy-end, -16px)) scale(0.45) rotate(90deg);
+        transform: translate(var(--sp-dx-end, 12px), var(--sp-dy-end, -4px)) scale(0.4) rotate(90deg);
       }
     }
 
@@ -390,105 +390,134 @@
       user-select: none;
     }
 
-    /* Game Design: System Decode subtle electric blue flash */
-    @keyframes gdDecodePulse {
-      0% { color: var(--col-gd-text); }
-      75% { color: var(--col-gd-text); }
-      100% { color: var(--text-primary); }
+    /* Game Design: Modular pieces gently separate and lock together into a unified whole */
+    .gd-piece {
+      display: inline-block;
+      will-change: transform, color;
     }
-    .discipline-title.anim-gd-decode .gd-accent-flash {
-      animation: gdDecodePulse 480ms ease forwards;
+    @keyframes gdPieceOne {
+      0% { transform: translate(0, 0); color: var(--text-primary); box-shadow: inset 0 0 0 transparent; }
+      26% { transform: translate(-7px, -4px); color: var(--text-primary); box-shadow: inset 0 -2px 0 var(--col-gd); }
+      62% { transform: translate(0, 0); color: var(--col-gd-text); box-shadow: inset 0 -2px 0 var(--col-gd); }
+      100% { transform: translate(0, 0); color: var(--text-primary); box-shadow: inset 0 0 0 transparent; }
     }
+    @keyframes gdPieceTwo {
+      0% { transform: translate(0, 0); color: var(--text-primary); box-shadow: inset 0 0 0 transparent; }
+      28% { transform: translate(0, 5px); color: var(--text-primary); box-shadow: inset 0 -2px 0 var(--col-gd); }
+      64% { transform: translate(0, 0); color: var(--col-gd-text); box-shadow: inset 0 -2px 0 var(--col-gd); }
+      100% { transform: translate(0, 0); color: var(--text-primary); box-shadow: inset 0 0 0 transparent; }
+    }
+    @keyframes gdPieceThree {
+      0% { transform: translate(0, 0); color: var(--text-primary); box-shadow: inset 0 0 0 transparent; }
+      30% { transform: translate(8px, -3px); color: var(--text-primary); box-shadow: inset 0 -2px 0 var(--col-gd); }
+      66% { transform: translate(0, 0); color: var(--col-gd-text); box-shadow: inset 0 -2px 0 var(--col-gd); }
+      100% { transform: translate(0, 0); color: var(--text-primary); box-shadow: inset 0 0 0 transparent; }
+    }
+    .discipline-title-gd.anim-gd-assemble .gd-piece-1 { animation: gdPieceOne 1050ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .discipline-title-gd.anim-gd-assemble .gd-piece-2 { animation: gdPieceTwo 1050ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .discipline-title-gd.anim-gd-assemble .gd-piece-3 { animation: gdPieceThree 1050ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
 
-    /* Level Design: Blueprint Scanline + Grid Snap tracking */
+    /* Level Design: Architectural measurement rule & effortless spatial alignment */
     .discipline-title-ld {
       overflow: visible;
     }
-    .discipline-title-ld::after {
+    .ld-measure-line {
+      position: absolute;
+      left: 0;
+      bottom: -8px;
+      height: 1px;
+      width: 100%;
+      background-color: var(--col-ld);
+      opacity: 0;
+      transform: scaleX(0);
+      transform-origin: left center;
+      pointer-events: none;
+    }
+    .ld-measure-line::before,
+    .ld-measure-line::after {
       content: '';
       position: absolute;
-      top: -6px;
-      bottom: -6px;
-      left: 0;
-      width: 2px;
+      top: -3px;
+      width: 1px;
+      height: 7px;
       background-color: var(--col-ld);
-      box-shadow: 0 0 12px var(--col-ld);
-      opacity: 0;
-      pointer-events: none;
-      transform: translateX(0);
     }
-    @keyframes ldGridSnap {
-      0% { letter-spacing: 0.04em; color: var(--col-ld-text); }
-      55% { letter-spacing: 0.025em; color: var(--col-ld-text); }
+    .ld-measure-line::before { left: 0; }
+    .ld-measure-line::after { right: 0; }
+
+    @keyframes ldSpatialControl {
+      0% { letter-spacing: -0.025em; color: var(--text-primary); }
+      28% { letter-spacing: 0.035em; color: var(--col-ld-text); }
+      72% { letter-spacing: -0.025em; color: var(--col-ld-text); }
       100% { letter-spacing: -0.025em; color: var(--text-primary); }
     }
-    @keyframes ldScanSweep {
-      0% { left: 0%; opacity: 0; }
-      15% { opacity: 1; }
-      85% { opacity: 1; }
-      100% { left: 100%; opacity: 0; }
+    @keyframes ldMeasureRule {
+      0% { opacity: 0; transform: scaleX(0); }
+      18% { opacity: 0.9; transform: scaleX(0.35); }
+      58% { opacity: 0.95; transform: scaleX(1); }
+      82% { opacity: 0.85; transform: scaleX(1); }
+      100% { opacity: 0; transform: scaleX(1); }
     }
-    .discipline-title-ld.anim-ld-scan {
-      animation: ldGridSnap 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    .discipline-title-ld.anim-ld-measure {
+      animation: ldSpatialControl 1180ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
-    .discipline-title-ld.anim-ld-scan::after {
-      animation: ldScanSweep 500ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    .discipline-title-ld.anim-ld-measure .ld-measure-line {
+      animation: ldMeasureRule 1180ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    /* UI/UX: Figma / HUD Lock-On corner brackets */
+    /* UI/UX: Creative typographic & visual style exploration (Wireframe -> Editorial -> Final) */
     .discipline-title-ui {
-      padding: 2px 0;
+      display: inline-block;
+      will-change: color, letter-spacing;
     }
-    .ui-bracket {
-      position: absolute;
-      width: 12px;
-      height: 12px;
-      border-color: var(--col-ui);
-      opacity: 0;
-      pointer-events: none;
-      will-change: transform, opacity;
+    @keyframes uiStyleMorph {
+      0%, 6% {
+        color: var(--text-primary);
+        -webkit-text-stroke: 0px transparent;
+        font-style: normal;
+        background-color: transparent;
+        box-shadow: none;
+        letter-spacing: -0.025em;
+      }
+      16%, 36% {
+        /* Pass 1: Wireframe outline */
+        color: transparent;
+        -webkit-text-stroke: 1.5px var(--col-ui-text);
+        font-style: normal;
+        background-color: transparent;
+        box-shadow: none;
+        letter-spacing: 0.01em;
+      }
+      48%, 68% {
+        /* Pass 2: Bold creative inverted highlight */
+        color: #FFFFFF;
+        -webkit-text-stroke: 0px transparent;
+        font-style: italic;
+        background-color: var(--col-ui);
+        box-shadow: 6px 0 0 var(--col-ui), -6px 0 0 var(--col-ui);
+        letter-spacing: -0.01em;
+      }
+      78%, 88% {
+        /* Pass 3: Clean magenta accent settle */
+        color: var(--col-ui-text);
+        -webkit-text-stroke: 0px transparent;
+        font-style: normal;
+        background-color: transparent;
+        box-shadow: none;
+        letter-spacing: -0.025em;
+      }
+      100% {
+        color: var(--text-primary);
+        -webkit-text-stroke: 0px transparent;
+        font-style: normal;
+        background-color: transparent;
+        box-shadow: none;
+        letter-spacing: -0.025em;
+      }
     }
-    .ui-bracket-tl { top: -8px; left: -12px; border-top: 2px solid var(--col-ui); border-left: 2px solid var(--col-ui); }
-    .ui-bracket-tr { top: -8px; right: -12px; border-top: 2px solid var(--col-ui); border-right: 2px solid var(--col-ui); }
-    .ui-bracket-bl { bottom: -8px; left: -12px; border-bottom: 2px solid var(--col-ui); border-left: 2px solid var(--col-ui); }
-    .ui-bracket-br { bottom: -8px; right: -12px; border-bottom: 2px solid var(--col-ui); border-right: 2px solid var(--col-ui); }
-
-    @keyframes uiLockTL {
-      0% { opacity: 0; transform: translate(-10px, -10px); }
-      35% { opacity: 1; transform: translate(0, 0); }
-      75% { opacity: 1; transform: translate(0, 0); }
-      100% { opacity: 0; transform: translate(2px, 2px); }
+    .discipline-title-ui.anim-ui-morph {
+      animation: uiStyleMorph 1450ms ease-in-out forwards;
     }
-    @keyframes uiLockTR {
-      0% { opacity: 0; transform: translate(10px, -10px); }
-      35% { opacity: 1; transform: translate(0, 0); }
-      75% { opacity: 1; transform: translate(0, 0); }
-      100% { opacity: 0; transform: translate(-2px, 2px); }
-    }
-    @keyframes uiLockBL {
-      0% { opacity: 0; transform: translate(-10px, 10px); }
-      35% { opacity: 1; transform: translate(0, 0); }
-      75% { opacity: 1; transform: translate(0, 0); }
-      100% { opacity: 0; transform: translate(2px, -2px); }
-    }
-    @keyframes uiLockBR {
-      0% { opacity: 0; transform: translate(10px, 10px); }
-      35% { opacity: 1; transform: translate(0, 0); }
-      75% { opacity: 1; transform: translate(0, 0); }
-      100% { opacity: 0; transform: translate(-2px, -2px); }
-    }
-    @keyframes uiTitleLockPulse {
-      0% { color: var(--text-primary); }
-      40% { color: var(--col-ui-text); }
-      100% { color: var(--text-primary); }
-    }
-    .discipline-title-ui.anim-ui-lock {
-      animation: uiTitleLockPulse 620ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-    .discipline-title-ui.anim-ui-lock .ui-bracket-tl { animation: uiLockTL 620ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-    .discipline-title-ui.anim-ui-lock .ui-bracket-tr { animation: uiLockTR 620ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-    .discipline-title-ui.anim-ui-lock .ui-bracket-bl { animation: uiLockBL 620ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-    .discipline-title-ui.anim-ui-lock .ui-bracket-br { animation: uiLockBR 620ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
 
     /* =========================================================================
        6. INTERACTIVE CARDS (SEAMLESS EXTRUDED SHADOW & RIBBON CAROUSEL)
@@ -981,7 +1010,11 @@
     <!-- ======================= 01: GAME DESIGN VIEW ======================= -->
     <section id="sec-game-design" class="hidden space-y-10">
       <div class="space-y-4 pb-6 border-b-2 accent-border">
-        <h1 id="title-game-design" data-discipline-title="game-design" aria-label="GAME DESIGN &amp; SYSTEMS" class="discipline-title font-display font-bold text-4xl sm:text-5xl uppercase tracking-tight text-[var(--text-primary)]">GAME DESIGN &amp; SYSTEMS</h1>
+        <h1 id="title-game-design" data-discipline-title="game-design" aria-label="GAME DESIGN &amp; SYSTEMS" class="discipline-title discipline-title-gd font-display font-bold text-4xl sm:text-5xl uppercase tracking-tight text-[var(--text-primary)]">
+          <span class="gd-piece gd-piece-1">GAME</span>
+          <span class="gd-piece gd-piece-2">DESIGN</span>
+          <span class="gd-piece gd-piece-3">&amp; SYSTEMS</span>
+        </h1>
         <p class="text-base text-secondary max-w-2xl leading-relaxed">
           Combat loops, player-facing mechanics, and live iteration. I use rapid prototyping to validate feel and rules early, then refine through structured playtesting and clear engineering specs.
         </p>
@@ -992,7 +1025,10 @@
     <!-- ======================= 02: LEVEL DESIGN VIEW ======================= -->
     <section id="sec-level-design" class="hidden space-y-10">
       <div class="space-y-4 pb-6 border-b-2 accent-border">
-        <h1 id="title-level-design" data-discipline-title="level-design" class="discipline-title discipline-title-ld font-display font-bold text-4xl sm:text-5xl uppercase tracking-tight text-[var(--text-primary)]">LEVEL DESIGN &amp; SPACES</h1>
+        <h1 id="title-level-design" data-discipline-title="level-design" class="discipline-title discipline-title-ld font-display font-bold text-4xl sm:text-5xl uppercase tracking-tight text-[var(--text-primary)]">
+          <span>LEVEL DESIGN &amp; SPACES</span>
+          <span class="ld-measure-line" aria-hidden="true"></span>
+        </h1>
         <p class="text-base text-secondary max-w-2xl leading-relaxed">
           Encounter arenas, spatial flow, and greybox prototyping. Focused on sightlines, verticality, cover pacing, and non-verbal environmental guidance.
         </p>
@@ -1003,13 +1039,7 @@
     <!-- ======================= 03: UI/UX DESIGN VIEW ======================= -->
     <section id="sec-ui-ux" class="hidden space-y-10">
       <div class="space-y-4 pb-6 border-b-2 accent-border">
-        <h1 id="title-ui-ux" data-discipline-title="ui-ux" class="discipline-title discipline-title-ui font-display font-bold text-4xl sm:text-5xl uppercase tracking-tight text-[var(--text-primary)]">
-          <span>UI/UX &amp; HUD DESIGN</span>
-          <span class="ui-bracket ui-bracket-tl" aria-hidden="true"></span>
-          <span class="ui-bracket ui-bracket-tr" aria-hidden="true"></span>
-          <span class="ui-bracket ui-bracket-bl" aria-hidden="true"></span>
-          <span class="ui-bracket ui-bracket-br" aria-hidden="true"></span>
-        </h1>
+        <h1 id="title-ui-ux" data-discipline-title="ui-ux" class="discipline-title discipline-title-ui font-display font-bold text-4xl sm:text-5xl uppercase tracking-tight text-[var(--text-primary)]">UI/UX &amp; HUD DESIGN</h1>
         <p class="text-base text-secondary max-w-2xl leading-relaxed">
           End-to-end game interfaces—from Figma wireframes and custom vector iconography to responsive in-engine implementation built for instant combat readability.
         </p>
@@ -1288,7 +1318,7 @@
   <script>
     /**
      * =========================================================================
-     * 1. CENTRALIZED PROFILE, NEWS, TOOLS, EXPERIENCE, AWARDS & PROJECTS DATA
+     * 1. PROFILE, NEWS TICKER, SOCIALS & SOFTWARE TOOLKIT DATA
      * =========================================================================
      */
     const PROFILE = {
@@ -1296,34 +1326,17 @@
       email: 'ivan.salgado@outlook.es',
       linkedin: 'https://www.linkedin.com/in/iv%C3%A1n-salgado-iglesias-359281440/',
       artstation: 'https://www.artstation.com/ivanslg',
-      cvUrl: '', // Set to 'CV_Ivan_Salgado.pdf' once uploaded to your repository
+      cvUrl: '', // Add your PDF path here when ready, e.g. 'Docs/Ivan_Salgado_CV.pdf'
     };
 
-    const NEWS_ITEMS = ['WORK IN PROGRESS'];
-
-    const DISCIPLINE_META = {
-      'game-design': {
-        label: 'GAME DESIGN',
-        code: 'GD',
-        colorVar: 'var(--col-gd)',
-        contrastColor: '#FFFFFF',
-        badgeClass: 'bg-[var(--col-gd)] text-white',
-      },
-      'level-design': {
-        label: 'LEVEL DESIGN',
-        code: 'LD',
-        colorVar: 'var(--col-ld)',
-        contrastColor: '#0A0A0C',
-        badgeClass: 'bg-[var(--col-ld)] text-[#0A0A0C]',
-      },
-      'ui-ux': {
-        label: 'UI/UX DESIGN',
-        code: 'UI',
-        colorVar: 'var(--col-ui)',
-        contrastColor: '#FFFFFF',
-        badgeClass: 'bg-[var(--col-ui)] text-white',
-      },
-    };
+    const NEWS_ITEMS = [
+      'WORK IN PROGRESS',
+      'PORTFOLIO UNDER ACTIVE DEVELOPMENT',
+      'CO-DEVELOPING OVERDOSE (STEAM · SUMMER 2027)',
+      'GAME DESIGN · LEVEL DESIGN · UI/UX',
+      '2× 1ST PLACE ROBLOX ENSEÑA UI/UX WINNER',
+      'SPAIN (CET) · REMOTE / HYBRID / RELOCATION',
+    ];
 
     const SOCIAL_ICONS = {
       linkedin: {
@@ -1336,136 +1349,463 @@
       },
     };
 
-    // Exact case-sensitive paths matching your Icons/DarkMode and Icons/BrightMode folders
-    // tier: 'core' (daily drivers) | 'working' (working knowledge / secondary tools)
     const TOOL_ICONS = {
       'Unity': {
         dark: 'Icons/DarkMode/Unity.png',
-        bright: 'Icons/BrightMode/Unity.webp',
-        role: 'GAME ENGINE',
+        bright: 'Icons/BrightMode/Unity.png',
         abbr: 'UN',
+        role: 'GAME ENGINE',
         tier: 'core',
       },
       'Roblox Studio': {
-        dark: 'Icons/DarkMode/RobloxStudio.webp',
-        bright: 'Icons/BrightMode/RobloxStudio.webp',
-        role: 'GAME ENGINE',
+        dark: 'Icons/DarkMode/RobloxStudio.png',
+        bright: 'Icons/BrightMode/RobloxStudio.png',
         abbr: 'RB',
+        role: 'GAME ENGINE',
         tier: 'core',
       },
       'Figma': {
         dark: 'Icons/DarkMode/Figma.png',
         bright: 'Icons/BrightMode/Figma.png',
-        role: 'UI/UX DESIGN',
         abbr: 'FG',
+        role: 'UI/UX DESIGN',
         tier: 'core',
       },
       'Photoshop': {
         dark: 'Icons/DarkMode/Photoshop.png',
         bright: 'Icons/BrightMode/Photoshop.png',
-        role: '2D ASSETS & UI',
         abbr: 'PS',
+        role: '2D ASSETS & UI',
         tier: 'core',
       },
       'Illustrator': {
-        dark: 'Icons/DarkMode/Illustrator.webp',
-        bright: 'Icons/BrightMode/Illustrator.webp',
-        role: 'VECTOR & ICONS',
+        dark: 'Icons/DarkMode/Illustrator.png',
+        bright: 'Icons/BrightMode/Illustrator.png',
         abbr: 'AI',
+        role: 'VECTOR & ICONS',
         tier: 'core',
       },
       'Blender': {
-        dark: 'Icons/DarkMode/Blender.webp',
-        bright: 'Icons/BrightMode/Blender.webp',
-        role: '3D & ENVIRONMENTS',
+        dark: 'Icons/DarkMode/Blender.png',
+        bright: 'Icons/BrightMode/Blender.png',
         abbr: 'BL',
+        role: '3D & ENVIRONMENTS',
         tier: 'core',
       },
       'Notion': {
         dark: 'Icons/DarkMode/Notion.png',
-        bright: 'Icons/BrightMode/Notion.webp',
+        bright: 'Icons/BrightMode/Notion.png',
+        abbr: 'NO',
         role: 'DOCUMENTATION',
-        abbr: 'NT',
         tier: 'core',
       },
       'Miro': {
-        dark: 'Icons/DarkMode/miro.png',
-        bright: 'Icons/BrightMode/miro.png',
+        dark: 'Icons/DarkMode/Miro.png',
+        bright: 'Icons/BrightMode/Miro.png',
+        abbr: 'MI',
         role: 'SYSTEMS & FLOW',
-        abbr: 'MR',
         tier: 'core',
       },
       'Unreal Engine': {
-        dark: 'Icons/DarkMode/UnrealEngine5.png',
-        bright: 'Icons/BrightMode/UnrealEngine5.png',
-        role: 'GAME ENGINE',
+        dark: 'Icons/DarkMode/UnrealEngine.png',
+        bright: 'Icons/BrightMode/UnrealEngine.png',
         abbr: 'UE',
+        role: 'GAME ENGINE',
         tier: 'working',
       },
       'Adobe XD': {
-        dark: 'Icons/DarkMode/AdobeXD.webp',
-        bright: 'Icons/BrightMode/AdobeXD.webp',
-        role: 'UI/UX PROTOTYPING',
+        dark: 'Icons/DarkMode/AdobeXD.png',
+        bright: 'Icons/BrightMode/AdobeXD.png',
         abbr: 'XD',
+        role: 'UI/UX PROTOTYPING',
         tier: 'working',
       },
       'Maya': {
         dark: 'Icons/DarkMode/Maya.png',
         bright: 'Icons/BrightMode/Maya.png',
-        role: '3D ANIMATION',
         abbr: 'MY',
+        role: '3D ANIMATION',
         tier: 'working',
       },
       'Jira': {
         dark: 'Icons/DarkMode/Jira.png',
         bright: 'Icons/BrightMode/Jira.png',
-        role: 'PROJECT MANAGEMENT',
         abbr: 'JR',
+        role: 'PROJECT MANAGEMENT',
         tier: 'working',
       },
       'GitHub': {
-        dark: 'Icons/DarkMode/Github.png',
-        bright: 'Icons/BrightMode/Github.png',
-        role: 'VERSION CONTROL',
+        dark: 'Icons/DarkMode/GitHub.png',
+        bright: 'Icons/BrightMode/GitHub.png',
         abbr: 'GH',
+        role: 'VERSION CONTROL',
         tier: 'working',
       },
     };
 
+    const DISCIPLINE_META = {
+      'game-design': {
+        label: 'GAME DESIGN',
+        colorVar: 'var(--col-gd)',
+        contrastColor: '#FFFFFF',
+        badgeClass: 'bg-[var(--col-gd)] text-white',
+      },
+      'level-design': {
+        label: 'LEVEL DESIGN',
+        colorVar: 'var(--col-ld)',
+        contrastColor: '#0A0A0C',
+        badgeClass: 'bg-[var(--col-ld)] text-[#0A0A0C]',
+      },
+      'ui-ux': {
+        label: 'UI/UX DESIGN',
+        colorVar: 'var(--col-ui)',
+        contrastColor: '#FFFFFF',
+        badgeClass: 'bg-[var(--col-ui)] text-white',
+      },
+    };
+
+    /**
+     * =========================================================================
+     * 2. PROJECTS, EXPERIENCE, AWARDS & GAME JAMS DATA
+     * =========================================================================
+     */
+    const PROJECTS = [
+      // ===================== GAME DESIGN (3 ENTRIES) =====================
+      {
+        id: 'overdose-combat-systems',
+        category: 'game-design',
+        featured: true,
+        title: 'OVERDOSE — COMBAT & MEDICINE MIXING SYSTEM',
+        year: '2025 - 2027',
+        teamBadge: 'TEAM · 6',
+        roles: ['GAME DESIGNER', 'UI/UX DESIGNER'],
+        summary: 'Risk-reward combat loop where players mix chemical compounds mid-fight while managing escalating overdose thresholds.',
+        cover: 'https://placehold.co/960x540/0D1226/5C80FF?text=GD-01+%2F%2F+OVERDOSE+COMBAT+SYSTEMS',
+        gallery: [
+          {
+            type: 'image',
+            src: 'https://placehold.co/960x540/0D1226/5C80FF?text=GD-01+%2F%2F+COMBAT+%26+MIXING+LOOP',
+            caption: '01 — Core combat loop balancing compound mixing, aggression, and overdose risk.',
+          },
+          {
+            type: 'image',
+            src: 'https://placehold.co/960x540/0D1226/5C80FF?text=GD-01+%2F%2F+SYSTEM+FLOW+DIAGRAM',
+            caption: '02 — [Replace with Miro/Notion system diagram and state transitions.]',
+          },
+          {
+            type: 'image',
+            src: 'https://placehold.co/960x540/0D1226/5C80FF?text=GD-01+%2F%2F+PLAYTEST+TUNING',
+            caption: '03 — [Replace with gameplay GIF/clip showing mid-combat mixing.]',
+          },
+        ],
+        problem: 'Standard healing mechanics often slow down fast-paced combat. We needed a core loop that forced meaningful risk-reward decisions under pressure without interrupting combat flow.',
+        process: 'Designed a modular compound-mixing matrix in Miro and Unity, defining clear synergies, trade-offs, and an escalating Overdose threshold. Iterated on timings and enemy punish windows across internal playtests.',
+        outcome: 'Delivered a readable, high-tension combat loop that serves as Overdose’s core hook for its upcoming Summer 2027 Steam release.',
+        fullBreakdown: {
+          metrics: [
+            { label: 'SCOPE', value: 'CORE COMBAT LOOP' },
+            { label: 'ENGINE', value: 'UNITY (C# COLLAB)' },
+            { label: 'STATUS', value: 'IN PRODUCTION (STEAM 2027)' },
+          ],
+          sections: [
+            {
+              heading: '01 // DESIGN PILLARS & PLAYER FANTASY',
+              body: '[Fill in: Explain the 2–3 core pillars driving Overdose’s combat and how the medicine-mixing mechanic reinforces constant push-and-pull risk.]',
+              image: {
+                src: 'https://placehold.co/1200x640/0D1226/5C80FF?text=FULL+VIEW+%2F%2F+CORE+LOOP+DIAGRAM',
+                caption: 'Core combat loop & risk-reward feedback diagram.',
+              },
+            },
+            {
+              heading: '02 // MIXING MATRIX & OVERDOSE THRESHOLD',
+              body: '[Fill in: Detail how base compounds combine, how overdose penalties escalate, and what counterplay options exist when the player pushes too far.]',
+            },
+            {
+              heading: '03 // PLAYTEST ITERATION & ENGINEERING HANDOFF',
+              body: '[Fill in: Highlight 1–2 concrete changes made after playtesting (e.g., mix cast time, visual telegraphing) and how you documented specs for programmers.]',
+            },
+          ],
+        },
+        links: [
+          { label: 'DESIGN DOC', url: '' },
+          { label: 'STEAM PAGE', url: '' },
+        ],
+        tools: ['Unity', 'Miro', 'Notion', 'Jira'],
+      },
+      {
+        id: 'combat-unit-balance-prototype',
+        category: 'game-design',
+        featured: false,
+        title: 'COMBAT & UNIT BALANCE PROTOTYPE',
+        year: '2025 - 2026',
+        teamBadge: 'SOLO',
+        roles: ['GAME DESIGNER', 'SYSTEMS DESIGNER'],
+        summary: 'Rapidly prototyped tactical combat sandbox focused on unit roles, cost-efficiency curves, and rock-paper-scissors counterplay.',
+        cover: 'https://placehold.co/960x540/0D1226/5C80FF?text=GD-02+%2F%2F+UNIT+BALANCE+PROTOTYPE',
+        gallery: [
+          {
+            type: 'image',
+            src: 'https://placehold.co/960x540/0D1226/5C80FF?text=GD-02+%2F%2F+COMBAT+SANDBOX',
+            caption: '01 — [Replace with gameplay screenshot or short GIF of unit matchups.]',
+          },
+          {
+            type: 'image',
+            src: 'https://placehold.co/960x540/0D1226/5C80FF?text=GD-02+%2F%2F+BALANCE+SPREADSHEET',
+            caption: '02 — [Replace with unit stats table, DPS/cost curves, and counter matrix.]',
+          },
+        ],
+        problem: '[Fill in: What combat or unit-balance problem were you testing? e.g., Preventing dominant single-unit strategies while keeping roles immediately readable.]',
+        process: 'Designed all unit archetypes, stat curves, and counter relationships from scratch. Built a rapid playable sandbox (using AI-assisted scripting/placeholder UI under my design direction) to test matchups and tune numbers quickly.',
+        outcome: '[Fill in: Summarize 2–3 key balancing discoveries and how stat adjustments shifted matchup outcomes during testing.]',
+        links: [
+          { label: 'BALANCE SHEET', url: '' },
+          { label: 'PLAYABLE BUILD', url: '' },
+        ],
+        tools: ['Unity', 'Miro', 'Notion'],
+      },
+      {
+        id: 'playtest-design-audit',
+        category: 'game-design',
+        featured: false,
+        title: 'PLAYTEST & GAME DESIGN AUDIT',
+        year: '2025 - 2026',
+        teamBadge: 'EXTERNAL AUDIT',
+        roles: ['GAME DESIGNER', 'PLAYTESTER & QA'],
+        summary: 'Structured player-experience audit for an external development team, translating onboarding and gameplay friction into prioritized fixes.',
+        cover: 'https://placehold.co/960x540/0D1226/5C80FF?text=GD-03+%2F%2F+PLAYTEST+%26+DESIGN+AUDIT',
+        gallery: [
+          {
+            type: 'image',
+            src: 'https://placehold.co/960x540/0D1226/5C80FF?text=GD-03+%2F%2F+AUDIT+DECK+OVERVIEW',
+            caption: '01 — [Replace with slide excerpts from your audit presentation.]',
+          },
+          {
+            type: 'image',
+            src: 'https://placehold.co/960x540/0D1226/5C80FF?text=GD-03+%2F%2F+FRICTION+BREAKDOWN',
+            caption: '02 — [Replace with annotated before/after or prioritized recommendation matrix.]',
+          },
+        ],
+        problem: '[Fill in: What core friction points did the external title have in onboarding, combat readability, or progression?]',
+        process: 'Conducted multi-session playtests, categorized issues by player impact vs. implementation cost, and delivered a visual design deck with concrete, low-risk proposals (shared with the dev team’s permission).',
+        outcome: 'Several high-priority proposals were accepted by the development team and are actively being implemented into upcoming builds.',
+        links: [
+          { label: 'VIEW AUDIT PDF', url: '' },
+        ],
+        tools: ['Figma', 'Miro', 'Notion'],
+      },
+
+      // ===================== LEVEL DESIGN (2 ENTRIES) =====================
+      {
+        id: 'greybox-level-iteration',
+        category: 'level-design',
+        featured: true,
+        title: 'GREYBOX LEVEL — V1 TO V2 ITERATION',
+        year: '2024 - 2026',
+        teamBadge: 'SOLO',
+        roles: ['LEVEL DESIGNER'],
+        summary: 'Critical redesign of a university greybox level: diagnosing sightline breaks, pacing bottlenecks, and guidance gaps from v1 to v2.',
+        cover: 'https://placehold.co/960x540/081F11/1BFF5E?text=LD-01+%2F%2F+GREYBOX+V1+TO+V2',
+        gallery: [
+          {
+            type: 'image',
+            src: 'https://placehold.co/960x540/081F11/1BFF5E?text=LD-01+%2F%2F+TOP-DOWN+V1+VS+V2',
+            caption: '01 — [Replace with annotated top-down map comparing v1 vs v2 layout.]',
+          },
+          {
+            type: 'image',
+            src: 'https://placehold.co/960x540/081F11/1BFF5E?text=LD-01+%2F%2F+SIGHTLINES+%26+LANDMARKS',
+            caption: '02 — [Replace with first-person greybox view showing updated framing and sightlines.]',
+          },
+          {
+            type: 'image',
+            src: 'https://placehold.co/960x540/081F11/1BFF5E?text=LD-01+%2F%2F+WALKTHROUGH+CLIP',
+            caption: '03 — [Replace with short walkthrough video or GIF of the v2 build.]',
+          },
+        ],
+        problem: 'Revisiting my original U-Tad greybox (v1) with fresh eyes revealed unclear focal landmarks, awkward choke points, and sections where player navigation relied on trial and error.',
+        process: 'Audited the original layout with top-down flow diagrams, then executed a targeted v2 blockout pass: opening key sightlines, rebalancing cover rhythm, and reinforcing non-verbal guidance.',
+        outcome: 'Transformed a functional student blockout into a cleaner, better-paced space with clear v1-to-v2 before/after rationale.',
+        fullBreakdown: {
+          metrics: [
+            { label: 'FOCUS', value: 'V1 → V2 CRITICAL PASS' },
+            { label: 'ENGINE', value: 'UNREAL ENGINE / UNITY' },
+            { label: 'DELIVERABLE', value: 'PLAYABLE GREYBOX' },
+          ],
+          sections: [
+            {
+              heading: '01 // DIAGNOSING V1 FRICTION',
+              body: '[Fill in: List the 2–3 concrete spatial flaws you spotted when revisiting v1 (e.g., dead-end confusion, flat verticality, weak framing).]',
+              image: {
+                src: 'https://placehold.co/1200x640/081F11/1BFF5E?text=FULL+VIEW+%2F%2F+V1+FRICTION+MAP',
+                caption: 'Annotated v1 top-down map highlighting navigation and pacing issues.',
+              },
+            },
+            {
+              heading: '02 // V2 SPATIAL SOLUTIONS',
+              body: '[Fill in: Explain each geometry, landmark, or cover adjustment made in v2 and how it directly resolved the v1 problem.]',
+              image: {
+                src: 'https://placehold.co/1200x640/081F11/1BFF5E?text=FULL+VIEW+%2F%2F+V2+UPDATED+FLOW',
+                caption: 'Updated v2 layout with clearer golden path, flanking loops, and landmarks.',
+              },
+            },
+          ],
+        },
+        links: [
+          { label: 'WALKTHROUGH VIDEO', url: '' },
+          { label: 'DESIGN BREAKDOWN', url: '' },
+        ],
+        tools: ['Unreal Engine', 'Miro', 'Notion'],
+      },
+      {
+        id: 'overdose-tfg-level',
+        category: 'level-design',
+        featured: false,
+        title: 'OVERDOSE — COMBAT LEVEL (BACHELOR THESIS / TFG)',
+        year: '2026 - 2027',
+        teamBadge: 'SOLO · THESIS',
+        roles: ['LEVEL DESIGNER', 'GAME DESIGNER'],
+        summary: 'Upcoming U-Tad Bachelor Thesis level designed specifically around Overdose’s combat pacing, cover rhythm, and mid-fight medicine mixing.',
+        cover: 'https://placehold.co/960x540/081F11/1BFF5E?text=LD-02+%2F%2F+OVERDOSE+TFG+LEVEL',
+        gallery: [
+          {
+            type: 'image',
+            src: 'https://placehold.co/960x540/081F11/1BFF5E?text=LD-02+%2F%2F+ENCOUNTER+BLOCKOUT',
+            caption: '01 — [Replace with top-down encounter pacing map and player metrics.]',
+          },
+          {
+            type: 'image',
+            src: 'https://placehold.co/960x540/081F11/1BFF5E?text=LD-02+%2F%2F+UNITY+GREYBOX',
+            caption: '02 — [Replace with in-engine Unity greybox screenshot of key combat arena.]',
+          },
+        ],
+        problem: '[Fill in: Thesis hypothesis — e.g., Designing arena sightlines and temporary safe pockets that encourage tactical medicine mixing without breaking combat momentum.]',
+        process: '[Fill in: Document player metrics, 2D bubble/pacing charts, Unity greybox passes, and playtest heatmaps/iteration logs built for the thesis.]',
+        outcome: '[Fill in: Playtest validation results and integration into Overdose’s production pipeline for Steam.]',
+        fullBreakdown: {
+          metrics: [
+            { label: 'SCOPE', value: 'U-TAD BACHELOR THESIS' },
+            { label: 'ENGINE', value: 'UNITY' },
+            { label: 'STATUS', value: 'PLANNED / IN PROGRESS' },
+          ],
+          sections: [
+            {
+              heading: '01 // THESIS HYPOTHESIS & METRICS',
+              body: '[Fill in: Define the player metrics (movement speed, dash distance, enemy aggro range, mix cast window) and spatial thesis goal.]',
+            },
+            {
+              heading: '02 // PACING CHART & GREYBOX ITERATIONS',
+              body: '[Fill in: Add your encounter intensity curve and before/after greybox screenshots validated through structured playtests.]',
+            },
+          ],
+        },
+        links: [
+          { label: 'THESIS DOC', url: '' },
+        ],
+        tools: ['Unity', 'Miro', 'Notion', 'Blender'],
+      },
+
+      // ===================== UI/UX DESIGN (2 ENTRIES) =====================
+      {
+        id: 'overdose-combat-hud',
+        category: 'ui-ux',
+        featured: true,
+        title: 'OVERDOSE — COMBAT HUD & MIXING TANK UI',
+        year: '2025 - 2027',
+        teamBadge: 'TEAM · 6',
+        roles: ['UI/UX DESIGNER'],
+        summary: 'End-to-end combat HUD designed for instant peripheral readability—from Figma wireframes and vector icons to Unity UI prefabs.',
+        cover: 'https://placehold.co/960x540/21081F/FF3BEB?text=UI-01+%2F%2F+OVERDOSE+COMBAT+HUD',
+        gallery: [
+          {
+            type: 'image',
+            src: 'https://placehold.co/960x540/21081F/FF3BEB?text=UI-01+%2F%2F+COMBAT+HUD',
+            caption: '01 — Final peripheral HUD layout optimized for instant combat readability.',
+          },
+          {
+            type: 'image',
+            src: 'https://placehold.co/960x540/21081F/FF3BEB?text=UI-01+%2F%2F+WIREFRAMES+TO+FINAL',
+            caption: '02 — [Replace with Figma wireframe-to-final progression sheet.]',
+          },
+          {
+            type: 'image',
+            src: 'https://placehold.co/960x540/21081F/FF3BEB?text=UI-01+%2F%2F+ICONOGRAPHY+%26+STATES',
+            caption: '03 — [Replace with Illustrator icon kit & overdose warning states.]',
+          },
+        ],
+        problem: 'Players needed to track health, chemical mixtures, and overdose risk simultaneously without pulling their eyes away from fast-moving enemies.',
+        process: 'Iterated from low-fidelity Figma wireframes to custom Illustrator iconography and Unity UI prefabs, pairing distinct silhouettes with color-blind-safe state transitions.',
+        outcome: 'Reduced glance time during playtests and gave the engineering team a clean, modular prefab library ready for live HUD tuning.',
+        links: [
+          { label: 'FIGMA PROTOTYPE', url: '' },
+          { label: 'STEAM PAGE', url: '' },
+        ],
+        tools: ['Figma', 'Photoshop', 'Illustrator', 'Unity'],
+      },
+      {
+        id: 'roblox-ensena-ui-systems',
+        category: 'ui-ux',
+        featured: true,
+        title: 'ROBLOX ENSEÑA 2022 & 2024 — MODULAR UI/UX SYSTEMS',
+        year: '2022 & 2024',
+        teamBadge: 'SOLO · 2× 1ST PLACE',
+        roles: ['UI/UX DESIGNER'],
+        summary: 'Two 1st Place UI/UX winning entries recognized by Roblox Corporation, breaking down responsive layouts, hierarchy, and polish.',
+        cover: 'https://placehold.co/960x540/21081F/FF3BEB?text=UI-02+%2F%2F+ROBLOX+ENSE%C3%91A+UI+SYSTEMS',
+        gallery: [
+          {
+            type: 'image',
+            src: 'https://placehold.co/960x540/21081F/FF3BEB?text=UI-02+%2F%2F+ROBLOX+ENSE%C3%91A+2024',
+            caption: '01 — [Replace with 2024 1st Place UI/UX tutorial showcase.]',
+          },
+          {
+            type: 'image',
+            src: 'https://placehold.co/960x540/21081F/FF3BEB?text=UI-02+%2F%2F+ROBLOX+ENSE%C3%91A+2022',
+            caption: '02 — [Replace with 2022 1st Place UI/UX tutorial showcase.]',
+          },
+        ],
+        problem: 'Many beginner and intermediate creators struggle with scaling UI cleanly across mobile, tablet, and desktop screens while preserving visual hierarchy.',
+        process: 'Designed and built complete, production-ready UI kits in Figma, Photoshop, and Roblox Studio, paired with step-by-step educational breakdowns covering layout constraints and motion feedback.',
+        outcome: 'Awarded 1st Place in the UI/UX category twice by Roblox Corporation (2022 and 2024 editions) and used by Spanish-speaking developers across the community.',
+        links: [
+          { label: '2024 TUTORIAL', url: '' },
+          { label: '2022 TUTORIAL', url: '' },
+        ],
+        tools: ['Roblox Studio', 'Figma', 'Photoshop', 'Illustrator'],
+      },
+    ];
+
     const EXPERIENCE = [
       {
-        id: 'overdose',
         period: '2025 — 2027',
-        org: 'STEAM RELEASE · 6-PERSON TEAM',
+        org: 'U-Tad · 6-Person Team',
         title: 'OVERDOSE — STEAM RELEASE',
         roles: ['GAME DESIGNER', 'UI/UX DESIGNER'],
         highlights: [
-          'Designed and iterated on the core combat and order-free chemical medicine-mixing loop to reward aggressive play.',
-          'Built the complete combat HUD end-to-end from Figma wireframes and vector icons to Unity Canvas prefabs.',
-          'Ran structured playtest sessions and maintained living design specs to keep engineering and art aligned.',
+          'Designed the core combat and chemical medicine-mixing loop, balancing risk-reward trade-offs across internal playtests.',
+          'Owned the combat HUD end-to-end—from Figma wireframes and Illustrator icons to modular Unity UI prefabs.',
+          'Collaborated daily with programmers and artists using Notion and Jira toward a Summer 2027 Steam launch.',
         ],
       },
       {
-        id: 'utad',
         period: '2023 — 2027',
-        org: 'U-TAD · UNIVERSITY DEGREE',
+        org: 'U-Tad · Bachelor’s Degree',
         title: 'INTERACTIVE PRODUCTS DESIGN',
         roles: ['GAME DESIGNER', 'LEVEL DESIGNER', 'UI/UX DESIGNER'],
         highlights: [
-          'Completed multi-discipline team productions simulating studio pipelines across Unity and Unreal Engine 5.',
-          'Built greybox combat arenas, unit balance prototypes, and UI case studies validated through playtesting.',
+          'Specialized in systems design, spatial level blockouts (Unreal Engine & Unity), usability, and rapid prototyping.',
+          'Completed multi-disciplinary team productions covering GDD documentation, playtest moderation, and 3D pipelines.',
         ],
       },
       {
-        id: 'roblox',
         period: '2018 — PRESENT',
-        org: 'ROBLOX STUDIO · LIVE EXPERIENCES',
+        org: 'Roblox Studio · Indie & Contract',
         title: 'INDEPENDENT ROBLOX DEVELOPER',
         roles: ['UI/UX DESIGNER', '3D & ENVIRONMENT ARTIST', 'BUILDER', 'PLAYTESTER & QA'],
         highlights: [
-          'Contributed full-time to a shipped indie Roblox title (3D/Environments & UI) and delivered contracted UI work for external releases.',
-          'Shipped multiple 48h–10-day Game Jam entries, earning Top 10 / 3,000+ (Dream Jam) and an Honorable Mention (Holiday Challenge).',
-          'Conducted structured Game Design playtest audits for external dev teams, translating player friction into actionable fixes.',
+          'Contributed full-time to a shipped independent Roblox title as 3D/Environment Artist and UI Designer, iterating from live player feedback.',
+          'Delivered contracted UI/UX work for external shipped Roblox projects, adapting visual hierarchy and responsive layouts to client briefs.',
+          'Shipped multiple playable Game Jam entries (48h to 10-day jams), earning Top 10 / 3,000+ in Roblox Developer Dream Jam and an Honorable Mention in the Holiday Developer Challenge.',
+          'Conducted structured playtest audits for external dev teams, translating player friction into actionable design presentations.',
         ],
         scrollAction: {
           label: 'VIEW GAME JAM RELEASES',
@@ -1476,557 +1816,164 @@
 
     const AWARDS = [
       {
-        badge: '1ST PLACE',
         tier: 'gold',
-        date: 'OCT 2024',
-        title: 'ROBLOX ENSEÑA 2024 — UI/UX DESIGN',
-        issuer: 'ROBLOX CORPORATION · COMMUNITY TUTORIAL CONTEST',
-        description:
-          'Awarded 1st Place for an in-depth UI/UX architecture guide breaking down screen safe zones, visual hierarchy, and AAA-inspired vehicle shop interfaces for Roblox Studio.',
+        badge: '1ST PLACE · UI/UX',
+        date: '2024',
+        title: 'ROBLOX ENSEÑA 2024',
+        issuer: 'ROBLOX CORPORATION',
+        description: 'Awarded 1st Place in the UI/UX category for creating an educational breakdown on modular interface design, visual hierarchy, and responsive engine implementation.',
+        link: { label: 'VIEW TUTORIAL', url: '' },
       },
       {
-        badge: 'HONORABLE MENTION',
-        tier: 'bronze',
-        date: 'DEC 2023',
-        title: 'ROBLOX HOLIDAY DEVELOPER CHALLENGE 2023',
-        issuer: 'ROBLOX CORPORATION · MULTIPLAYER GAME JAM',
-        description:
-          'Co-developed "The Perfect Gift," a co-op puzzle adventure built in 3 days. Contributed atmospheric winter factory environments, cooperative puzzle flow, and interactive HUD elements.',
-      },
-      {
-        badge: '1ST PLACE',
         tier: 'gold',
-        date: 'DEC 2022',
-        title: 'ROBLOX ENSEÑA 2022 — UI/UX DESIGN',
-        issuer: 'ROBLOX CORPORATION · COMMUNITY TUTORIAL CONTEST',
-        description:
-          'Awarded 1st Place for a modular UI/UX design guide covering responsive trading and inventory grids, contrast systems, and cross-device feedback states.',
-      },
-      {
-        badge: 'TOP 10 / 3,000+',
-        tier: 'primary',
+        badge: '1ST PLACE · UI/UX',
         date: '2022',
-        title: 'ROBLOX DEVELOPER DREAM JAM — SEMIFINALIST',
-        issuer: 'ROBLOX CORPORATION · GLOBAL COMMUNITY VOTE',
-        description:
-          'Placed Top 10 out of 3,000+ international entries with "Triple Cast," a 10-day Game Jam release. Contributed 3D environment modeling and UI/UX Design.',
+        title: 'ROBLOX ENSEÑA 2022',
+        issuer: 'ROBLOX CORPORATION',
+        description: 'Awarded 1st Place in the UI/UX category for teaching game UI fundamentals, readability principles, and clean Roblox Studio interface workflows.',
+        link: { label: 'VIEW TUTORIAL', url: '' },
+      },
+      {
+        tier: 'primary',
+        badge: 'TOP 10 / 3,000+',
+        date: '2023',
+        title: 'ROBLOX DEVELOPER DREAM JAM',
+        issuer: 'ROBLOX CORPORATION',
+        description: 'Reached Top 10 Semifinalist out of 3,000+ international entries with Triple Cast, contributing 3D environment modeling, Game Design, and UI Design.',
+        link: null,
+      },
+      {
+        tier: 'bronze',
+        badge: 'HONORABLE MENTION',
+        date: '2022',
+        title: 'HOLIDAY DEVELOPER CHALLENGE',
+        issuer: 'ROBLOX CORPORATION',
+        description: 'Recognized with an Honorable Mention for shipping a complete, polished holiday-themed playable experience under tight jam constraints.',
+        link: null,
       },
     ];
 
-    // Compact horizontal cards for playable Game Jam entries (easy to extend)
     const GAME_JAMS = [
       {
         title: 'TRIPLE CAST',
-        jam: 'ROBLOX DEVELOPER DREAM JAM · 2022',
-        duration: '10-DAY JAM',
-        teamBadge: 'TEAM · 4',
+        jam: 'ROBLOX DEVELOPER DREAM JAM · TOP 10',
+        duration: '10 DAYS',
+        teamBadge: 'TEAM · 3',
+        roles: ['UI/UX DESIGNER', '3D ENVIRONMENT', 'GAME DESIGNER'],
+        cover: 'https://placehold.co/640x360/121216/9898A6?text=TRIPLE+CAST',
+        url: '',
+        linkLabel: 'PLAY ON ROBLOX',
+      },
+      {
+        title: 'HOLIDAY CHALLENGE ENTRY',
+        jam: 'HOLIDAY DEVELOPER CHALLENGE · HON. MENTION',
+        duration: '7 DAYS',
+        teamBadge: 'TEAM',
         roles: ['UI/UX DESIGNER', '3D ENVIRONMENT'],
-        cover: 'https://placehold.co/640x360/121218/F4F4F6?text=TRIPLE+CAST+%2F%2F+10-DAY+JAM',
+        cover: 'https://placehold.co/640x360/121216/9898A6?text=HOLIDAY+ENTRY',
+        url: '',
         linkLabel: 'PLAY ON ROBLOX',
-        url: '', // Paste your Roblox game URL here when ready
       },
       {
-        title: 'THE PERFECT GIFT',
-        jam: 'HOLIDAY DEVELOPER CHALLENGE · 2023',
-        duration: '3-DAY JAM',
-        teamBadge: 'TEAM · 4',
-        roles: ['UI/UX DESIGNER', 'ENVIRONMENT & PUZZLES'],
-        cover: 'https://placehold.co/640x360/12151C/F4F4F6?text=THE+PERFECT+GIFT+%2F%2F+3-DAY+JAM',
-        linkLabel: 'PLAY ON ROBLOX',
-        url: '', // Paste your Roblox game URL here when ready
-      },
-      {
-        title: 'DISCONNECTED',
-        jam: 'PUZZLE GAME JAM',
-        duration: 'GAME JAM',
+        title: 'GAME JAM TITLE 03',
+        jam: 'ROBLOX GAME JAM',
+        duration: '48 HOURS',
         teamBadge: 'TEAM',
+        roles: ['GAME DESIGNER', 'UI/UX DESIGNER'],
+        cover: 'https://placehold.co/640x360/121216/9898A6?text=GAME+JAM+03',
+        url: '',
+        linkLabel: 'PLAY ON ROBLOX',
+      },
+      {
+        title: 'GAME JAM TITLE 04',
+        jam: 'ROBLOX GAME JAM',
+        duration: '72 HOURS',
+        teamBadge: 'SOLO',
         roles: ['UI/UX DESIGNER', 'BUILDER'],
-        cover: 'https://placehold.co/640x360/14121A/F4F4F6?text=DISCONNECTED+%2F%2F+PUZZLE+JAM',
+        cover: 'https://placehold.co/640x360/121216/9898A6?text=GAME+JAM+04',
+        url: '',
         linkLabel: 'PLAY ON ROBLOX',
-        url: '', // Paste your Roblox game URL here when ready
-      },
-      {
-        title: 'DING REACTION',
-        jam: 'PUZZLE GAME JAM',
-        duration: 'GAME JAM',
-        teamBadge: 'TEAM',
-        roles: ['UI/UX DESIGNER', 'PUZZLE DESIGN'],
-        cover: 'https://placehold.co/640x360/12161A/F4F4F6?text=DING+REACTION+%2F%2F+PUZZLE+JAM',
-        linkLabel: 'PLAY ON ROBLOX',
-        url: '', // Paste your Roblox game URL here when ready
-      },
-      {
-        title: 'SNOW SURFERS',
-        jam: 'GAME JAM',
-        duration: 'GAME JAM',
-        teamBadge: 'TEAM',
-        roles: ['UI/UX DESIGNER'],
-        cover: 'https://placehold.co/640x360/101820/F4F4F6?text=SNOW+SURFERS+%2F%2F+GAME+JAM',
-        linkLabel: 'PLAY ON ROBLOX',
-        url: '', // Paste your Roblox game URL here when ready
-      },
-      {
-        title: 'WINTER SLAYERS',
-        jam: 'GAME JAM',
-        duration: 'GAME JAM',
-        teamBadge: 'TEAM',
-        roles: ['GAME DESIGNER', 'UI/UX DESIGNER'],
-        cover: 'https://placehold.co/640x360/13141E/F4F4F6?text=WINTER+SLAYERS+%2F%2F+GAME+JAM',
-        linkLabel: 'PLAY ON ROBLOX',
-        url: '', // Paste your Roblox game URL here when ready
-      },
-    ];
-
-    const PROJECTS = [
-      // =======================================================================
-      // GAME DESIGN CASE STUDIES (3 ENTRIES)
-      // =======================================================================
-      {
-        id: 'gd-overdose-medicine',
-        category: 'game-design',
-        featured: true,
-        title: 'OVERDOSE — COMBAT & MEDICINE MIXING SYSTEM',
-        year: '2025 - 2027',
-        teamBadge: 'TEAM · 6',
-        roles: ['GAME DESIGNER', 'UI/UX DESIGNER'],
-        summary:
-          'Core combat and order-free chemical medicine-mixing loop engineered to reward aggressive decision-making under pressure.',
-        cover: 'https://placehold.co/960x540/0E1324/2B59FF?text=GD-01+%2F%2F+OVERDOSE+COMBAT+LOOP',
-        gallery: [
-          {
-            src: 'https://placehold.co/960x540/0E1324/2B59FF?text=GD-01+%2F%2F+OVERDOSE+COMBAT+LOOP',
-            caption: '01 — Core combat loop balancing aggressive chemical collection with overdose risk.',
-          },
-          {
-            src: 'https://placehold.co/960x540/10172E/5C80FF?text=GD-01+%2F%2F+MIXING+MATRIX',
-            caption: '02 — Order-free reagent combination matrix designed for instant mid-fight readability.',
-          },
-          {
-            src: 'https://placehold.co/960x540/0B1020/2B59FF?text=GD-01+%2F%2F+PLAYTEST+ITERATION',
-            caption: '03 — Playtest-driven pacing adjustments to prevent menu hesitation during combat.',
-          },
-        ],
-        problem:
-          'Early prototypes punished players who tried to mix healing or buff recipes mid-combat, creating friction between fast action and recipe memorization.',
-        process:
-          'Redesigned the mixing rules into an order-free reagent system with clear risk/reward thresholds, documented state transitions for engineering, and iterated through structured team playtests.',
-        outcome:
-          'Players shifted from defensive kiting to aggressive mid-fight mixing, cutting input hesitation and establishing Overdose’s signature combat identity for its Steam 2027 release.',
-        fullBreakdown: {
-          metrics: [
-            { label: 'TEAM SIZE', value: '6 DEVELOPERS' },
-            { label: 'RELEASE TARGET', value: 'STEAM · SUMMER 2027' },
-            { label: 'ENGINE', value: 'UNITY' },
-          ],
-          sections: [
-            {
-              heading: '01 // CORE LOOP & FRICTION DIAGNOSIS',
-              body: '[Fill in: Detail the exact friction observed in early playtests—why strict recipe ordering broke combat momentum and forced players into passive kiting.]',
-            },
-            {
-              heading: '02 // ORDER-FREE MIXING ARCHITECTURE',
-              body: '[Fill in: Break down how the order-free reagent matrix works, how overdose thresholds create risk/reward tension, and how you documented edge cases for programmers.]',
-              image: {
-                src: 'https://placehold.co/1200x600/10172E/5C80FF?text=DEEP+DIVE+%2F%2F+REAGENT+SYSTEM+FLOWCHART',
-                caption: 'System flowchart & reagent combination matrix (click to zoom).',
-              },
-            },
-            {
-              heading: '03 // PLAYTEST VALIDATION & LIVE TUNING',
-              body: '[Fill in: Share specific parameter changes made after playtests (cooldowns, overdose decay, reagent drop rates) and how player behavior improved.]',
-            },
-          ],
-        },
-        tools: ['Unity', 'Miro', 'Notion', 'Figma'],
-        links: [
-          { label: 'STEAM PAGE', url: '' },
-          { label: 'SYSTEM SPEC (PDF)', url: '' },
-        ],
-      },
-      {
-        id: 'gd-combat-balance',
-        category: 'game-design',
-        featured: false,
-        title: 'COMBAT & UNIT BALANCE PROTOTYPE',
-        year: '2025',
-        teamBadge: 'SOLO',
-        roles: ['GAME DESIGNER'],
-        summary:
-          'Rapidly prototyped tactical combat sandbox focused on unit roles, cost-to-value spreadsheets, hard/soft counters, and iterative balance tuning.',
-        cover: 'https://placehold.co/960x540/0E1324/2B59FF?text=GD-02+%2F%2F+COMBAT+BALANCE+PROTOTYPE',
-        gallery: [
-          {
-            src: 'https://placehold.co/960x540/0E1324/2B59FF?text=GD-02+%2F%2F+UNIT+ROLES+%26+COUNTERS',
-            caption: '01 — [Replace with counter triangle / unit role breakdown diagram].',
-          },
-          {
-            src: 'https://placehold.co/960x540/10172E/5C80FF?text=GD-02+%2F%2F+BALANCE+SPREADSHEET',
-            caption: '02 — [Replace with unit stats spreadsheet: HP, DPS, cost, range, and TTK formulas].',
-          },
-          {
-            src: 'https://placehold.co/960x540/0B1020/2B59FF?text=GD-02+%2F%2F+PROTOTYPE+SIMULATION',
-            caption: '03 — [Replace with short gameplay clip showing unit interactions and counterplay].',
-          },
-        ],
-        problem:
-          '[Fill in: Define the combat balance challenge—e.g. preventing dominant unit spam while ensuring every unit archetype has a clear tactical niche and counterplay.]',
-        process:
-          'Authored the complete unit roster, stat formulas, and counter matrix, then used an AI-assisted code/UI testbed under my design direction to rapidly simulate matchups and iterate on edge cases.',
-        outcome:
-          '[Fill in: Highlight 2–3 concrete balance adjustments discovered during testing—e.g. tuning attack speed, cost, or AoE radius to eliminate dominant strategies.]',
-        tools: ['Unity', 'Miro', 'Notion'],
-        links: [
-          { label: 'BALANCE SHEET', url: '' },
-          { label: 'PLAYABLE PROTOTYPE', url: '' },
-        ],
-      },
-      {
-        id: 'gd-playtest-audit',
-        category: 'game-design',
-        featured: false,
-        title: 'PLAYTEST & GAME DESIGN AUDIT',
-        year: '2025 - 2026',
-        teamBadge: 'EXTERNAL AUDIT',
-        roles: ['GAME DESIGNER', 'PLAYTESTER & QA'],
-        summary:
-          'Structured Game Design and UX audit delivered for an external development team (shared with permission), translating player friction into actionable fixes currently in implementation.',
-        cover: 'https://placehold.co/960x540/0E1324/2B59FF?text=GD-03+%2F%2F+PLAYTEST+%26+DESIGN+AUDIT',
-        gallery: [
-          {
-            src: 'https://placehold.co/960x540/0E1324/2B59FF?text=GD-03+%2F%2F+FRICTION+BREAKDOWN',
-            caption: '01 — [Replace with annotated slide summarizing top player friction points].',
-          },
-          {
-            src: 'https://placehold.co/960x540/10172E/5C80FF?text=GD-03+%2F%2F+PROPOSED+SOLUTIONS',
-            caption: '02 — [Replace with before/after design proposal slide from your presentation].',
-          },
-        ],
-        problem:
-          '[Fill in: Describe the live/in-development game’s key onboarding, pacing, or feedback bottlenecks identified during blind playtesting.]',
-        process:
-          'Conducted structured playtest sessions, categorized usability and loop issues by player impact vs. dev effort, and presented prioritized, actionable redesign proposals directly to the dev team.',
-        outcome:
-          'Shared with the studio’s permission; multiple core recommendations from the audit were approved by the team and are actively being implemented into the live game.',
-        tools: ['Notion', 'Miro', 'Figma'],
-        links: [
-          { label: 'AUDIT PRESENTATION (PDF)', url: '' },
-        ],
-      },
-
-      // =======================================================================
-      // LEVEL DESIGN CASE STUDIES (2 ENTRIES)
-      // =======================================================================
-      {
-        id: 'ld-vertical-arena',
-        category: 'level-design',
-        featured: true,
-        title: 'GREYBOX LEVEL — V1 TO V2 ITERATION',
-        year: '2025',
-        teamBadge: 'SOLO',
-        roles: ['LEVEL DESIGNER'],
-        summary:
-          'Playable university greybox refined through a critical v1 → v2 design pass to tighten sightlines, pacing, cover spacing, and non-verbal guidance.',
-        cover: 'https://placehold.co/960x540/0D1410/1BFF5E?text=LD-01+%2F%2F+GREYBOX+V1+TO+V2',
-        gallery: [
-          {
-            src: 'https://placehold.co/960x540/0D1410/1BFF5E?text=LD-01+%2F%2F+TOP-DOWN+LAYOUT',
-            caption: '01 — [Replace with top-down map showing golden path, flanking loops, and chokepoints].',
-          },
-          {
-            src: 'https://placehold.co/960x540/101914/1BFF5E?text=LD-01+%2F%2F+V1+VS+V2+COMPARISON',
-            caption: '02 — [Replace with v1 vs v2 comparison fixing broken sightlines or dead space].',
-          },
-          {
-            src: 'https://placehold.co/960x540/0B120E/1BFF5E?text=LD-01+%2F%2F+WALKTHROUGH+CLIP',
-            caption: '03 — [Replace with in-engine greybox screenshot or short walkthrough video].',
-          },
-        ],
-        problem:
-          '[Fill in: Reviewing the original v1 university build revealed specific spatial issues—e.g. dominant sightlines, unclear traversal framing, or dead-end pacing.]',
-        process:
-          'Audited the v1 greybox metrics, then executed a targeted v2 iteration—reworking cover angles, tightening traversal distances, and adding lighting/architectural leading lines without relying on UI markers.',
-        outcome:
-          '[Fill in: Summarize how the v2 pass improved navigation clarity, encounter flow, and first-time player readability.]',
-        // Optional deep-dive content shown when switching to FULL mode
-        fullBreakdown: {
-          metrics: [
-            { label: 'ITERATION PASS', value: 'V1 → V2 AUDIT' },
-            { label: 'SCOPE', value: 'GREYBOX LEVEL' },
-            { label: 'ENGINE', value: 'UNREAL ENGINE 5' },
-          ],
-          sections: [
-            {
-              heading: '01 // V1 CRITICAL AUDIT',
-              body: '[Fill in: List the 2–3 key spatial weaknesses spotted when reviewing your original university build—e.g. overly long sightlines, ambiguous player framing, or uneven cover spacing.]',
-            },
-            {
-              heading: '02 // V2 SPATIAL & SIGHTLINE REWORK',
-              body: '[Fill in: Explain the concrete layout changes made in v2—tightening traversal metrics, breaking dominant lanes, and introducing non-verbal leading lines through architecture and lighting.]',
-              image: {
-                src: 'https://placehold.co/1200x600/101914/1BFF5E?text=DEEP+DIVE+%2F%2F+V1+VS+V2+TOP-DOWN+MAP',
-                caption: 'Annotated v1 vs v2 top-down layout comparison (click to zoom).',
-              },
-            },
-            {
-              heading: '03 // PLAYTEST RESULTS & TAKEAWAYS',
-              body: '[Fill in: Document how the v2 pass improved first-time player navigation, combat pacing, and key lessons you now apply from blockout day one.]',
-            },
-          ],
-        },
-        tools: ['Unreal Engine', 'Blender', 'Miro'],
-        links: [
-          { label: 'PLAYABLE BUILD', url: '' },
-          { label: 'LEVEL BREAKDOWN (PDF)', url: '' },
-        ],
-      },
-      {
-        id: 'ld-overdose-tfg',
-        category: 'level-design',
-        featured: false,
-        title: 'OVERDOSE — COMBAT LEVEL (BACHELOR THESIS / TFG)',
-        year: '2026 - 2027',
-        teamBadge: 'SOLO · TFG',
-        roles: ['LEVEL DESIGNER'],
-        summary:
-          'Production-ready combat level designed for Overdose as my U-Tad Bachelor Thesis, using spatial layout, cover pacing, and sightlines to reinforce mid-fight medicine mixing.',
-        cover: 'https://placehold.co/960x540/0D1410/1BFF5E?text=LD-02+%2F%2F+OVERDOSE+LEVEL+(TFG)',
-        gallery: [
-          {
-            src: 'https://placehold.co/960x540/0D1410/1BFF5E?text=LD-02+%2F%2F+2D+TOP-DOWN+BLUEPRINT',
-            caption: '01 — [Replace with annotated 2D top-down map: golden path, encounter zones, and sightlines].',
-          },
-          {
-            src: 'https://placehold.co/960x540/101914/1BFF5E?text=LD-02+%2F%2F+UNITY+BLOCKOUT+%26+PACING',
-            caption: '02 — [Replace with Unity greybox/blockout screenshots showing cover spacing and framing].',
-          },
-          {
-            src: 'https://placehold.co/960x540/0B120E/1BFF5E?text=LD-02+%2F%2F+PLAYTEST+HEATMAP+%26+ITERATION',
-            caption: '03 — [Replace with playtest iteration notes, death/mixing hotspots, or short walkthrough clip].',
-          },
-        ],
-        problem:
-          '[Fill in: Core TFG design hypothesis—e.g. how to structure arena geometry, sightlines, and cover pressure so players naturally mix medicines mid-combat without breaking flow.]',
-        process:
-          '[Fill in: Documented player metrics and combat beats, iterated from 2D paper layout to Unity greybox, and ran structured playtests to tune encounter pacing, flanking routes, and non-verbal guidance.]',
-        outcome:
-          '[Fill in: Summarize validated playtest results and how the level integrated into Overdose’s production pipeline.]',
-        fullBreakdown: {
-          metrics: [
-            { label: 'PROJECT TYPE', value: 'BACHELOR THESIS (TFG)' },
-            { label: 'GAME', value: 'OVERDOSE (STEAM 2027)' },
-            { label: 'ENGINE', value: 'UNITY' },
-          ],
-          sections: [
-            {
-              heading: '01 // DESIGN HYPOTHESIS & PLAYER METRICS',
-              body: '[Fill in: Define the exact spatial problem your TFG solves, player movement metrics, and how the level supports Overdose’s combat & chemical mixing loop.]',
-            },
-            {
-              heading: '02 // 2D LAYOUT, PACING & BLOCKOUT ITERATIONS',
-              body: '[Fill in: Break down your encounter beats, cover rhythm, flanking loops, and how lighting/architecture guide the player without HUD markers.]',
-              image: {
-                src: 'https://placehold.co/1200x600/101914/1BFF5E?text=DEEP+DIVE+%2F%2F+ANNOTATED+LEVEL+FLOW',
-                caption: 'Annotated encounter pacing and sightline breakdown (click to zoom).',
-              },
-            },
-            {
-              heading: '03 // PLAYTEST VALIDATION & FINAL TAKEAWAYS',
-              body: '[Fill in: Share playtest findings, layout adjustments made between iterations, and final validation against your TFG hypothesis.]',
-            },
-          ],
-        },
-        tools: ['Unity', 'Blender', 'Miro', 'Notion'],
-        links: [
-          { label: 'THESIS BREAKDOWN (PDF)', url: '' },
-          { label: 'WALKTHROUGH VIDEO', url: '' },
-        ],
-      },
-
-      // =======================================================================
-      // UI/UX DESIGN CASE STUDIES (2 ENTRIES)
-      // =======================================================================
-      {
-        id: 'ui-overdose-hud',
-        category: 'ui-ux',
-        featured: true,
-        title: 'OVERDOSE — COMBAT HUD & MIXING TANK UI',
-        year: '2025 - 2027',
-        teamBadge: 'TEAM · 6',
-        roles: ['UI/UX DESIGNER'],
-        summary:
-          'Designed and assembled a high-contrast peripheral HUD that communicates tank mixture states, cooldowns, and danger cues in under 0.5 seconds.',
-        cover: 'https://placehold.co/960x540/160D16/FF00E5?text=UI-01+%2F%2F+COMBAT+HUD',
-        gallery: [
-          {
-            src: 'https://placehold.co/960x540/160D16/FF00E5?text=UI-01+%2F%2F+COMBAT+HUD',
-            caption: '01 — Final peripheral HUD layout optimized for instant combat readability.',
-          },
-          {
-            src: 'https://placehold.co/960x540/1B0F1A/FF3BEB?text=UI-01+%2F%2F+WIREFRAMES+%26+STATES',
-            caption: '02 — Figma component states covering normal, warning, critical, and cooldown feedback.',
-          },
-          {
-            src: 'https://placehold.co/960x540/130B14/FF00E5?text=UI-01+%2F%2F+UNITY+IMPLEMENTATION',
-            caption: '03 — Responsive Canvas setup and custom vector iconography implemented in Unity.',
-          },
-        ],
-        problem:
-          'Players needed to track health, chemical mixtures, and overdose risk simultaneously without pulling their eyes away from fast-moving enemies.',
-        process:
-          'Iterated from low-fidelity Figma wireframes to custom Illustrator iconography and Unity UI prefabs, pairing distinct silhouettes with color-blind-safe state transitions.',
-        outcome:
-          'Reduced glance time during playtests and gave the engineering team a clean, modular prefab library ready for live HUD tuning.',
-        tools: ['Figma', 'Photoshop', 'Illustrator', 'Unity'],
-        links: [
-          { label: 'FIGMA PROTOTYPE', url: '' },
-          { label: 'STEAM PAGE', url: '' },
-        ],
-      },
-      {
-        id: 'ui-roblox-modular',
-        category: 'ui-ux',
-        featured: true,
-        title: 'ROBLOX ENSEÑA — MODULAR UI/UX SYSTEMS',
-        year: '2022 - 2024',
-        teamBadge: 'SOLO',
-        roles: ['UI/UX DESIGNER'],
-        summary:
-          'Two-time 1st Place UI/UX architecture guides covering responsive vehicle shops, trading & inventory grids, safe zones, and AAA-inspired feedback states.',
-        cover: 'https://placehold.co/960x540/150E18/FF00E5?text=UI-02+%2F%2F+MODULAR+UI+SYSTEM',
-        gallery: [
-          {
-            src: 'https://placehold.co/960x540/150E18/FF00E5?text=UI-02+%2F%2F+MODULAR+UI+SYSTEM',
-            caption: '01 — Vehicle shop spatial layout and screen safe-zone anatomy (Roblox Enseña 2024).',
-          },
-          {
-            src: 'https://placehold.co/960x540/19101D/FF3BEB?text=UI-02+%2F%2F+INVENTORY+%26+TRADING',
-            caption: '02 — Modular trading and inventory grid hierarchy built for PC and mobile (Roblox Enseña 2022).',
-          },
-        ],
-        problem:
-          'Many live indie and Roblox interfaces suffer from cluttered grids, inconsistent states, and broken scaling across desktop, tablet, and phone screens.',
-        process:
-          'Deconstructed AAA racing and RPG interfaces into reusable layout rules, contrast hierarchies, and interactive hover/confirm/error patterns tailored for Roblox Studio.',
-        outcome:
-          'Recognized twice with 1st Place in Roblox Enseña (2022 & 2024) by Roblox Corporation as a reference guide for community developers.',
-        tools: ['Figma', 'Adobe XD', 'Roblox Studio'],
-        links: [
-          { label: 'ROBLOX ENSEÑA 2024', url: '' },
-          { label: 'ROBLOX ENSEÑA 2022', url: '' },
-        ],
       },
     ];
 
     /**
      * =========================================================================
-     * 2. THEME HELPERS & ICON PATH RESOLUTION
+     * 3. THEME HELPERS, TOOL CHIPS, NEWS TICKER & HOME HERO ANIMATIONS
      * =========================================================================
      */
     function isDarkMode() {
       return document.documentElement.classList.contains('dark');
     }
 
-    function getToolIconSrc(toolName) {
-      const entry = TOOL_ICONS[toolName];
-      if (!entry) return '';
-      return isDarkMode() ? entry.dark : entry.bright;
-    }
-
-    function renderToolChip(toolName) {
-      const entry = TOOL_ICONS[toolName];
-      if (!entry) return '';
-      const src = getToolIconSrc(toolName);
-      return `
-        <span class="inline-flex items-center gap-2 px-2.5 py-1 border border-grid bg-[var(--bg-base)] font-mono text-[10px] font-medium uppercase tracking-wider text-secondary">
-          <img data-tool-icon="${toolName}" src="${src}" alt="${toolName}" loading="lazy"
-            class="w-3.5 h-3.5 object-contain shrink-0"
-            onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';" />
-          <span style="display:none;" class="w-3.5 h-3.5 items-center justify-center font-mono text-[9px] font-bold text-muted">${entry.abbr}</span>
-          <span>${toolName}</span>
-        </span>
-      `;
-    }
-
     function refreshAllThemedIcons() {
-      const mode = isDarkMode() ? 'dark' : 'bright';
-
-      document.querySelectorAll('img[data-tool-icon]').forEach(img => {
-        const toolName = img.getAttribute('data-tool-icon');
-        const nextSrc = getToolIconSrc(toolName);
-        if (!nextSrc) return;
-        img.style.display = '';
-        if (img.nextElementSibling) img.nextElementSibling.style.display = 'none';
-        img.src = nextSrc;
-      });
+      const dark = isDarkMode();
 
       document.querySelectorAll('img[data-social-icon]').forEach(img => {
         const key = img.getAttribute('data-social-icon');
-        const entry = SOCIAL_ICONS[key];
-        if (!entry) return;
+        const info = SOCIAL_ICONS[key];
+        if (!info) return;
         img.style.display = '';
         if (img.nextElementSibling && img.nextElementSibling.tagName === 'svg') {
           img.nextElementSibling.style.display = 'none';
         }
-        img.src = entry[mode];
+        img.src = dark ? info.dark : info.bright;
+      });
+
+      document.querySelectorAll('img[data-tool-icon]').forEach(img => {
+        const key = img.getAttribute('data-tool-icon');
+        const info = TOOL_ICONS[key];
+        if (!info) return;
+        img.style.display = '';
+        if (img.nextElementSibling && img.nextElementSibling.tagName === 'SPAN') {
+          img.nextElementSibling.style.display = 'none';
+        }
+        img.src = dark ? info.dark : info.bright;
       });
     }
 
-    /**
-     * =========================================================================
-     * 3. NEWS TICKER & HOME HERO WORD ANIMATIONS
-     * =========================================================================
-     */
+    function renderToolChip(name) {
+      const info = TOOL_ICONS[name] || {
+        dark: '',
+        bright: '',
+        abbr: name.slice(0, 2).toUpperCase(),
+      };
+      const src = isDarkMode() ? info.dark : info.bright;
+      const iconHtml = src
+        ? `<img data-tool-icon="${name}" src="${src}" alt="" loading="lazy"
+             class="w-3.5 h-3.5 object-contain shrink-0"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />
+           <span style="display:none;" class="font-mono text-[9px] font-bold text-muted">${info.abbr}</span>`
+        : `<span class="font-mono text-[9px] font-bold text-muted">${info.abbr}</span>`;
+
+      return `
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 border border-grid bg-[var(--bg-base)] font-mono text-[10px] font-medium uppercase tracking-wider text-secondary">
+          ${iconHtml}
+          <span>${name}</span>
+        </span>
+      `;
+    }
+
     function renderNewsTicker() {
       const track = document.getElementById('newsTickerTrack');
       if (!track || !NEWS_ITEMS.length) return;
-
-      const unitHtml = NEWS_ITEMS.map(
-        item => `<span class="mx-6">${item}</span><span class="inline-block w-1.5 h-1.5 bg-[var(--accent)] align-middle"></span>`
+      const segment = NEWS_ITEMS.map(item =>
+        `<span class="inline-flex items-center gap-5 px-5"><span>${item}</span><span class="text-muted">///</span></span>`
       ).join('');
-
-      // Repeat enough times so half-track always exceeds wide monitors seamlessly
-      const halfTrack = unitHtml.repeat(10);
-      track.innerHTML = `<div class="inline-flex items-center">${halfTrack}</div><div class="inline-flex items-center" aria-hidden="true">${halfTrack}</div>`;
+      track.innerHTML = segment + segment;
     }
-
-    let homeHeroAnimatedOnce = false;
 
     function playWordAnimation(el, animClass) {
       if (!el) return;
       el.classList.remove(animClass);
-      // Force reflow so animation reliably restarts
       void el.offsetWidth;
       el.classList.add(animClass);
     }
 
-    function setupHeroWordInteractions() {
-      const pairs = [
-        { id: 'heroWordTick', cls: 'anim-tick' },
-        { id: 'heroWordLook', cls: 'anim-look' },
-        { id: 'heroWordFeel', cls: 'anim-feel' },
-      ];
-
-      pairs.forEach(({ id, cls }) => {
-        const el = document.getElementById(id);
-        if (!el) return;
-
-        el.addEventListener('animationend', () => {
-          el.classList.remove(cls);
-        });
-
-        el.addEventListener('mouseenter', () => {
-          playWordAnimation(el, cls);
-        });
-
-        el.addEventListener('click', () => {
-          playWordAnimation(el, cls);
-        });
-      });
-    }
+    let heroIntroPlayed = false;
 
     function triggerHomeHeroAnimationOnce() {
-      if (homeHeroAnimatedOnce) return;
-      homeHeroAnimatedOnce = true;
+      if (heroIntroPlayed) return;
+      heroIntroPlayed = true;
 
       const tickEl = document.getElementById('heroWordTick');
       const lookEl = document.getElementById('heroWordLook');
@@ -2037,26 +1984,41 @@
       setTimeout(() => playWordAnimation(feelEl, 'anim-feel'), 1720);
     }
 
+    function setupHeroWordInteractions() {
+      const map = [
+        { id: 'heroWordTick', cls: 'anim-tick' },
+        { id: 'heroWordLook', cls: 'anim-look' },
+        { id: 'heroWordFeel', cls: 'anim-feel' },
+      ];
+
+      map.forEach(({ id, cls }) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener('animationend', () => el.classList.remove(cls));
+        el.addEventListener('mouseenter', () => playWordAnimation(el, cls));
+        el.addEventListener('click', () => playWordAnimation(el, cls));
+      });
+    }
+
     /**
-     * Subtle 4-point geometric SVG sparkles on FEATURED WORK hover / tap
+     * Subtle 4-point geometric SVG sparkles radiating cleanly to the right of FEATURED WORK
      */
     function setupFeaturedSparkles() {
       const titleEl = document.getElementById('featuredWorkTitle');
       if (!titleEl) return;
 
       const sparklePresets = [
-        { left: '4%',  top: '-8px',  size: 11, dx: -5, dy: -9,  delay: 0 },
-        { left: '30%', top: '-12px', size: 9,  dx: 2,  dy: -11, delay: 75 },
-        { left: '62%', top: '-10px', size: 12, dx: 4,  dy: -10, delay: 40 },
-        { left: '94%', top: '-6px',  size: 10, dx: 7,  dy: -8,  delay: 115 },
-        { left: '78%', top: '65%',   size: 8,  dx: 6,  dy: -6,  delay: 150 },
+        { left: 'calc(100% + 8px)',  top: '14%', size: 11, dx: 6,  dy: -4, delay: 0 },
+        { left: 'calc(100% + 22px)', top: '46%', size: 9,  dx: 9,  dy: 1,  delay: 95 },
+        { left: 'calc(100% + 12px)', top: '72%', size: 8,  dx: 5,  dy: 4,  delay: 165 },
+        { left: 'calc(100% + 34px)', top: '20%', size: 7,  dx: 10, dy: -2, delay: 220 },
       ];
 
       let lastBurstAt = 0;
 
       const spawnSparkles = () => {
         const now = Date.now();
-        if (now - lastBurstAt < 340) return;
+        if (now - lastBurstAt < 420) return;
         lastBurstAt = now;
 
         sparklePresets.forEach(p => {
@@ -2069,8 +2031,8 @@
           span.style.height = `${p.size}px`;
           span.style.setProperty('--sp-dx', `${p.dx}px`);
           span.style.setProperty('--sp-dy', `${p.dy}px`);
-          span.style.setProperty('--sp-dx-end', `${Math.round(p.dx * 1.45)}px`);
-          span.style.setProperty('--sp-dy-end', `${Math.round(p.dy * 1.65)}px`);
+          span.style.setProperty('--sp-dx-end', `${Math.round(p.dx * 1.6)}px`);
+          span.style.setProperty('--sp-dy-end', `${Math.round(p.dy * 1.5)}px`);
           span.style.setProperty('--sp-delay', `${p.delay}ms`);
           span.innerHTML = `<svg viewBox="0 0 24 24" class="w-full h-full fill-current"><path d="M12 0L14.6 9.4L24 12L14.6 14.6L12 24L9.4 14.6L0 12L9.4 9.4Z"/></svg>`;
 
@@ -2092,83 +2054,40 @@
       'ui-ux': false,
     };
 
-    let gdDecodeTimer = null;
-
-    function playGameDesignDecode(el) {
-      if (!el) return;
-      const finalText = 'GAME DESIGN & SYSTEMS';
-      const glyphs = '01/#_X[]';
-      const totalSteps = 14;
-      let step = 0;
-
-      clearInterval(gdDecodeTimer);
-      el.classList.remove('anim-gd-decode');
-
-      gdDecodeTimer = setInterval(() => {
-        step += 1;
-        const progress = step / totalSteps;
-        const lockedCount = Math.floor(progress * finalText.length);
-
-        let rendered = '';
-        for (let i = 0; i < finalText.length; i++) {
-          const ch = finalText[i];
-          if (ch === ' ') {
-            rendered += ' ';
-          } else if (i < lockedCount) {
-            rendered += ch;
-          } else {
-            rendered += glyphs[Math.floor(Math.random() * glyphs.length)];
-          }
-        }
-
-        if (step >= totalSteps) {
-          clearInterval(gdDecodeTimer);
-          gdDecodeTimer = null;
-          el.innerHTML = 'GAME DESIGN <span class="gd-accent-flash">&amp; SYSTEMS</span>';
-          void el.offsetWidth;
-          el.classList.add('anim-gd-decode');
-          setTimeout(() => {
-            el.classList.remove('anim-gd-decode');
-            el.textContent = finalText;
-          }, 520);
-        } else {
-          el.textContent = rendered;
-        }
-      }, 32);
-    }
-
     function playDisciplineTitleAnimation(section) {
       if (section === 'game-design') {
-        playGameDesignDecode(document.getElementById('title-game-design'));
+        playWordAnimation(document.getElementById('title-game-design'), 'anim-gd-assemble');
       } else if (section === 'level-design') {
-        const el = document.getElementById('title-level-design');
-        if (!el) return;
-        playWordAnimation(el, 'anim-ld-scan');
+        playWordAnimation(document.getElementById('title-level-design'), 'anim-ld-measure');
       } else if (section === 'ui-ux') {
-        const el = document.getElementById('title-ui-ux');
-        if (!el) return;
-        playWordAnimation(el, 'anim-ui-lock');
+        playWordAnimation(document.getElementById('title-ui-ux'), 'anim-ui-morph');
       }
     }
 
     function triggerDisciplineTitleOnce(section) {
       if (!(section in disciplineTitlePlayed) || disciplineTitlePlayed[section]) return;
       disciplineTitlePlayed[section] = true;
-      setTimeout(() => playDisciplineTitleAnimation(section), 90);
+      setTimeout(() => playDisciplineTitleAnimation(section), 140);
     }
 
     function setupDisciplineTitleInteractions() {
+      const gdEl = document.getElementById('title-game-design');
       const ldEl = document.getElementById('title-level-design');
       const uiEl = document.getElementById('title-ui-ux');
 
+      if (gdEl) {
+        gdEl.addEventListener('animationend', (e) => {
+          if (e.animationName === 'gdPieceThree') gdEl.classList.remove('anim-gd-assemble');
+        });
+      }
       if (ldEl) {
         ldEl.addEventListener('animationend', (e) => {
-          if (e.animationName === 'ldGridSnap') ldEl.classList.remove('anim-ld-scan');
+          if (e.animationName === 'ldSpatialControl') ldEl.classList.remove('anim-ld-measure');
         });
       }
       if (uiEl) {
         uiEl.addEventListener('animationend', (e) => {
-          if (e.animationName === 'uiTitleLockPulse') uiEl.classList.remove('anim-ui-lock');
+          if (e.animationName === 'uiStyleMorph') uiEl.classList.remove('anim-ui-morph');
         });
       }
 
