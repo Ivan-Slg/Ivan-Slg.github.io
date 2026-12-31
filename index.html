@@ -635,6 +635,22 @@
       display: none;
     }
 
+    /* Subtle directional transition when switching Case Studies via header arrows */
+    @keyframes caseSwitchFromRight {
+      0% { opacity: 0; transform: translateX(18px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes caseSwitchFromLeft {
+      0% { opacity: 0; transform: translateX(-18px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+    .case-switch-next {
+      animation: caseSwitchFromRight 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .case-switch-prev {
+      animation: caseSwitchFromLeft 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
     /* Fullscreen Image Lightbox */
     #imageLightbox {
       transition: opacity 180ms ease;
@@ -989,10 +1005,7 @@
 
       <!-- Honors, Awards & Game Jams -->
       <div class="space-y-4">
-        <div class="flex items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-widest text-muted">
-          <span>// HONORS, AWARDS &amp; GAME JAMS</span>
-          <span class="hidden sm:inline">ISSUED BY ROBLOX CORPORATION</span>
-        </div>
+        <p class="font-mono text-[11px] uppercase tracking-widest text-muted">// HONORS, AWARDS &amp; GAME JAMS</p>
         <div id="awardsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
       </div>
 
@@ -2417,8 +2430,8 @@
                       onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';" />
                     <span style="display:none;" class="w-5 h-5 items-center justify-center font-mono text-[10px] font-bold text-muted">${info.abbr}</span>
                   </div>
-                  <div class="min-w-0">
-                    <p class="font-display font-bold text-sm uppercase tracking-tight text-[var(--text-primary)] truncate">${name}</p>
+                  <div class="min-w-0 space-y-1">
+                    <p class="font-display font-bold text-sm uppercase tracking-tight text-[var(--text-primary)] leading-none truncate">${name}</p>
                     <p class="font-mono text-[10px] uppercase tracking-widest text-muted leading-tight">${info.role}</p>
                   </div>
                 </div>
@@ -2707,7 +2720,6 @@
         } catch (e) {}
       }
 
-      // Sync drawer top accent bar & Share button with project discipline color
       // Sync drawer top accent bar & Share button hover accent with project discipline color
       if (drawerAccentBar) {
         drawerAccentBar.style.backgroundColor = meta.colorVar;
@@ -2725,13 +2737,13 @@
           const prevProject = contextProjects[(currentIdx - 1 + contextProjects.length) % contextProjects.length];
           const nextProject = contextProjects[(currentIdx + 1) % contextProjects.length];
           modalProjectNav.innerHTML = `
-            <button type="button" onclick="openCaseStudy('${prevProject.id}')"
+            <button type="button" onclick="openCaseStudy('${prevProject.id}', { switchDir: -1 })"
               class="h-8 w-8 shrink-0 flex items-center justify-center border border-grid btn-outline font-mono text-xs text-[var(--text-primary)]"
               aria-label="Previous case study" title="Previous: ${prevProject.title}">←</button>
             <span class="font-mono text-[11px] uppercase tracking-wider sm:tracking-widest text-muted px-0.5 sm:px-1 whitespace-nowrap shrink-0">
               ${String(currentIdx + 1).padStart(2, '0')} / ${String(contextProjects.length).padStart(2, '0')}
             </span>
-            <button type="button" onclick="openCaseStudy('${nextProject.id}')"
+            <button type="button" onclick="openCaseStudy('${nextProject.id}', { switchDir: 1 })"
               class="h-8 w-8 shrink-0 flex items-center justify-center border border-grid btn-outline font-mono text-xs text-[var(--text-primary)]"
               aria-label="Next case study" title="Next: ${nextProject.title}">→</button>
           `;
@@ -2852,6 +2864,16 @@
 
         if (hasFullMode) {
           setCaseStudyMode('outline');
+        }
+
+        // Apply subtle directional slide-fade when switching between case studies via arrows
+        if (opts.switchDir) {
+          const innerWrap = document.getElementById('modalInnerWrap');
+          if (innerWrap) {
+            const animClass = opts.switchDir > 0 ? 'case-switch-next' : 'case-switch-prev';
+            innerWrap.classList.add(animClass);
+            innerWrap.addEventListener('animationend', () => innerWrap.classList.remove(animClass), { once: true });
+          }
         }
 
         // Enable touch swipe inside modal carousel
