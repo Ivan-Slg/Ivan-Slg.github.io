@@ -359,6 +359,52 @@
     /* =========================================================================
        5B. FEATURED WORK SPARKLES & DISCIPLINE TITLE SIGNATURE ANIMATIONS
        ========================================================================= */
+    .featured-title-text {
+      display: inline-block;
+      will-change: background-position, filter;
+    }
+
+    @keyframes featuredTextSheen {
+      0% {
+        background-position: 100% 50%;
+      }
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+
+    .featured-title-text.anim-featured-sheen {
+      background-image: linear-gradient(
+        105deg,
+        var(--text-primary) 0%,
+        var(--text-primary) 36%,
+        #FFFFFF 48%,
+        #D6DEFF 52%,
+        var(--text-primary) 64%,
+        var(--text-primary) 100%
+      );
+      background-size: 280% 100%;
+      background-position: 100% 50%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+      animation: featuredTextSheen 760ms cubic-bezier(0.32, 0, 0.2, 1) forwards;
+    }
+
+    html:not(.dark) .featured-title-text.anim-featured-sheen {
+      background-image: linear-gradient(
+        105deg,
+        var(--text-primary) 0%,
+        var(--text-primary) 36%,
+        #8A8A96 48%,
+        #FFFFFF 51%,
+        #8A8A96 54%,
+        var(--text-primary) 64%,
+        var(--text-primary) 100%
+      );
+    }
+
     .featured-sparkle {
       position: absolute;
       pointer-events: none;
@@ -1187,7 +1233,7 @@
         <div class="flex flex-wrap items-end justify-between gap-3 pb-3 border-b border-grid">
           <div class="space-y-1">
             <p class="font-mono text-[11px] uppercase tracking-widest text-muted">// 02 — SELECTED CASE STUDIES</p>
-            <h2 id="featuredWorkTitle" class="relative inline-block cursor-pointer select-none font-display font-bold text-2xl sm:text-3xl uppercase tracking-tight text-[var(--text-primary)]">FEATURED WORK</h2>
+            <h2 id="featuredWorkTitle" class="relative inline-block cursor-pointer select-none font-display font-bold text-2xl sm:text-3xl uppercase tracking-tight text-[var(--text-primary)]"><span id="featuredWorkText" class="featured-title-text">FEATURED WORK</span></h2>
           </div>
           <span class="font-mono text-[11px] uppercase tracking-widest text-muted">CLICK ANY CARD FOR FULL BREAKDOWN</span>
         </div>
@@ -1537,79 +1583,92 @@
 
     const TOOL_ICONS = {
       'Unity': {
-        bases: ['Unity', 'unity'],
+        dark: 'Icons/DarkMode/Unity.png',
+        bright: 'Icons/BrightMode/Unity.webp',
         abbr: 'UN',
         role: 'GAME ENGINE',
         tier: 'core',
       },
       'Roblox Studio': {
-        bases: ['Roblox Studio', 'RobloxStudio', 'Roblox', 'Roblox_Studio', 'Roblox-Studio', 'roblox-studio', 'robloxstudio', 'roblox'],
+        dark: 'Icons/DarkMode/RobloxStudio.webp',
+        bright: 'Icons/BrightMode/RobloxStudio.webp',
         abbr: 'RB',
         role: 'GAME ENGINE',
         tier: 'core',
       },
       'Figma': {
-        bases: ['Figma', 'figma'],
+        dark: 'Icons/DarkMode/Figma.png',
+        bright: 'Icons/BrightMode/Figma.png',
         abbr: 'FG',
         role: 'UI/UX DESIGN',
         tier: 'core',
       },
       'Photoshop': {
-        bases: ['Photoshop', 'Adobe Photoshop', 'AdobePhotoshop', 'PS', 'photoshop'],
+        dark: 'Icons/DarkMode/Photoshop.png',
+        bright: 'Icons/BrightMode/Photoshop.png',
         abbr: 'PS',
         role: '2D ASSETS & UI',
         tier: 'core',
       },
       'Illustrator': {
-        bases: ['Illustrator', 'Adobe Illustrator', 'AdobeIllustrator', 'Adobe_Illustrator', 'Adobe-Illustrator', 'Ilustrator', 'AI', 'Ai', 'illustrator'],
+        dark: 'Icons/DarkMode/Illustrator.webp',
+        bright: 'Icons/BrightMode/Illustrator.webp',
         abbr: 'AI',
         role: 'VECTOR & ICONS',
         tier: 'core',
       },
       'Blender': {
-        bases: ['Blender', 'blender'],
+        dark: 'Icons/DarkMode/Blender.webp',
+        bright: 'Icons/BrightMode/Blender.webp',
         abbr: 'BL',
         role: '3D & ENVIRONMENTS',
         tier: 'core',
       },
       'Notion': {
-        bases: ['Notion', 'notion'],
+        dark: 'Icons/DarkMode/Notion.png',
+        bright: 'Icons/BrightMode/Notion.webp',
         abbr: 'NO',
         role: 'DOCUMENTATION',
         tier: 'core',
       },
       'Miro': {
-        bases: ['Miro', 'miro'],
+        dark: 'Icons/DarkMode/miro.png',
+        bright: 'Icons/BrightMode/miro.png',
         abbr: 'MI',
         role: 'SYSTEMS & FLOW',
         tier: 'core',
       },
       'Unreal Engine': {
-        bases: ['Unreal Engine', 'UnrealEngine', 'Unreal', 'Unreal_Engine', 'Unreal-Engine', 'UE', 'UE5', 'unreal-engine', 'unrealengine', 'unreal'],
+        dark: 'Icons/DarkMode/UnrealEngine5.png',
+        bright: 'Icons/BrightMode/UnrealEngine5.png',
         abbr: 'UE',
         role: 'GAME ENGINE',
         tier: 'working',
       },
       'Adobe XD': {
-        bases: ['Adobe XD', 'AdobeXD', 'AdobeXd', 'XD', 'Xd', 'Adobe_XD', 'Adobe-XD', 'adobe-xd', 'adobexd', 'xd'],
+        dark: 'Icons/DarkMode/AdobeXD.webp',
+        bright: 'Icons/BrightMode/AdobeXD.webp',
         abbr: 'XD',
         role: 'UI/UX PROTOTYPING',
         tier: 'working',
       },
       'Maya': {
-        bases: ['Maya', 'Autodesk Maya', 'maya'],
+        dark: 'Icons/DarkMode/Maya.png',
+        bright: 'Icons/BrightMode/Maya.png',
         abbr: 'MY',
         role: '3D ANIMATION',
         tier: 'working',
       },
       'Jira': {
-        bases: ['Jira', 'jira'],
+        dark: 'Icons/DarkMode/Jira.png',
+        bright: 'Icons/BrightMode/Jira.png',
         abbr: 'JR',
         role: 'PROJECT MANAGEMENT',
         tier: 'working',
       },
       'GitHub': {
-        bases: ['Github', 'GitHub', 'github'],
+        dark: 'Icons/DarkMode/Github.png',
+        bright: 'Icons/BrightMode/Github.png',
         abbr: 'GH',
         role: 'VERSION CONTROL',
         tier: 'working',
@@ -2104,36 +2163,52 @@
       return document.documentElement.classList.contains('dark');
     }
 
-    function getToolIconCandidates(name) {
+    function getToolIconSrc(name) {
       const info = TOOL_ICONS[name];
-      if (!info || !Array.isArray(info.bases) || !info.bases.length) return [];
-      const primaryFolder = isDarkMode() ? 'Icons/DarkMode' : 'Icons/BrightMode';
-      const fallbackFolder = isDarkMode() ? 'Icons/BrightMode' : 'Icons/DarkMode';
-      const exts = ['png', 'webp', 'svg'];
-      const list = [];
-      for (const folder of [primaryFolder, fallbackFolder]) {
-        for (const ext of exts) {
-          for (const base of info.bases) {
-            list.push(`${folder}/${base}.${ext}`);
-          }
-        }
-      }
-      return list;
+      if (!info) return '';
+      return isDarkMode() ? info.dark : info.bright;
+    }
+
+    function preloadIcons() {
+      const mode = isDarkMode() ? 'dark' : 'bright';
+      const otherMode = mode === 'dark' ? 'bright' : 'dark';
+      const uniqueUrls = new Set();
+
+      Object.values(SOCIAL_ICONS).forEach(info => {
+        if (info[mode]) uniqueUrls.add(info[mode]);
+      });
+      Object.values(TOOL_ICONS).forEach(info => {
+        if (info[mode]) uniqueUrls.add(info[mode]);
+      });
+
+      // Immediately preload active theme icons
+      uniqueUrls.forEach(url => {
+        const img = new Image();
+        img.decoding = 'async';
+        img.src = url;
+      });
+
+      // Quietly warm opposite theme icons in the background for instant theme toggling
+      setTimeout(() => {
+        const secondaryUrls = new Set();
+        Object.values(SOCIAL_ICONS).forEach(info => {
+          if (info[otherMode] && !uniqueUrls.has(info[otherMode])) secondaryUrls.add(info[otherMode]);
+        });
+        Object.values(TOOL_ICONS).forEach(info => {
+          if (info[otherMode] && !uniqueUrls.has(info[otherMode])) secondaryUrls.add(info[otherMode]);
+        });
+        secondaryUrls.forEach(url => {
+          const img = new Image();
+          img.decoding = 'async';
+          img.src = url;
+        });
+      }, 600);
     }
 
     function handleToolIconError(img) {
-      const key = img.getAttribute('data-tool-icon');
-      const candidates = getToolIconCandidates(key);
-      const nextIdx = Number(img.dataset.candidateIdx || '0') + 1;
-
-      if (nextIdx < candidates.length) {
-        img.dataset.candidateIdx = String(nextIdx);
-        img.src = candidates[nextIdx];
-      } else {
-        img.style.display = 'none';
-        if (img.nextElementSibling) {
-          img.nextElementSibling.style.display = img.dataset.fallbackDisplay || 'inline';
-        }
+      img.style.display = 'none';
+      if (img.nextElementSibling) {
+        img.nextElementSibling.style.display = img.dataset.fallbackDisplay || 'inline';
       }
     }
 
@@ -2144,35 +2219,37 @@
         const key = img.getAttribute('data-social-icon');
         const info = SOCIAL_ICONS[key];
         if (!info) return;
+        const targetSrc = dark ? info.dark : info.bright;
         img.style.display = '';
         if (img.nextElementSibling && img.nextElementSibling.tagName === 'svg') {
           img.nextElementSibling.style.display = 'none';
         }
-        img.src = dark ? info.dark : info.bright;
+        if (img.getAttribute('src') !== targetSrc) {
+          img.src = targetSrc;
+        }
       });
 
       document.querySelectorAll('img[data-tool-icon]').forEach(img => {
         const key = img.getAttribute('data-tool-icon');
-        const candidates = getToolIconCandidates(key);
-        if (!candidates.length) return;
+        const targetSrc = getToolIconSrc(key);
+        if (!targetSrc) return;
         img.style.display = '';
-        img.dataset.candidateIdx = '0';
         if (img.nextElementSibling && img.nextElementSibling.tagName === 'SPAN') {
           img.nextElementSibling.style.display = 'none';
         }
-        img.src = candidates[0];
+        if (img.getAttribute('src') !== targetSrc) {
+          img.src = targetSrc;
+        }
       });
     }
 
     function renderToolChip(name) {
       const info = TOOL_ICONS[name] || {
-        files: [],
         abbr: name.slice(0, 2).toUpperCase(),
       };
-      const candidates = getToolIconCandidates(name);
-      const src = candidates[0] || '';
+      const src = getToolIconSrc(name);
       const iconHtml = src
-        ? `<img data-tool-icon="${name}" data-candidate-idx="0" data-fallback-display="inline" src="${src}" alt="" loading="lazy"
+        ? `<img data-tool-icon="${name}" data-fallback-display="inline" src="${src}" alt="" decoding="async"
              class="w-3.5 h-3.5 object-contain shrink-0"
              onerror="handleToolIconError(this)" />
            <span style="display:none;" class="font-mono text-[9px] font-bold text-muted">${info.abbr}</span>`
@@ -2236,10 +2313,11 @@
     }
 
     /**
-     * Subtle 4-point geometric SVG sparkles radiating cleanly to the right of FEATURED WORK
+     * Subtle 4-point geometric SVG sparkles + gleaming text sheen on FEATURED WORK
      */
     function setupFeaturedSparkles() {
       const titleEl = document.getElementById('featuredWorkTitle');
+      const textEl = document.getElementById('featuredWorkText');
       if (!titleEl) return;
 
       const sparklePresets = [
@@ -2251,10 +2329,20 @@
 
       let lastBurstAt = 0;
 
-      const spawnSparkles = () => {
+      if (textEl) {
+        textEl.addEventListener('animationend', () => {
+          textEl.classList.remove('anim-featured-sheen');
+        });
+      }
+
+      const triggerFeaturedGleam = () => {
         const now = Date.now();
         if (now - lastBurstAt < 420) return;
         lastBurstAt = now;
+
+        if (textEl) {
+          playWordAnimation(textEl, 'anim-featured-sheen');
+        }
 
         sparklePresets.forEach(p => {
           const span = document.createElement('span');
@@ -2276,8 +2364,9 @@
         });
       };
 
-      titleEl.addEventListener('mouseenter', spawnSparkles);
-      titleEl.addEventListener('click', spawnSparkles);
+      titleEl.addEventListener('mouseenter', triggerFeaturedGleam);
+      titleEl.addEventListener('click', triggerFeaturedGleam);
+      titleEl.addEventListener('touchstart', triggerFeaturedGleam, { passive: true });
     }
 
     /**
@@ -2899,13 +2988,13 @@
               <!-- Compact Metadata, Description & Roles -->
               <div class="p-4 space-y-2.5">
                 <div class="space-y-0.5">
-                  <p class="font-mono text-[9px] uppercase tracking-widest text-muted truncate">${jam.jam}</p>
-                  <h3 class="font-display font-bold text-base uppercase tracking-tight text-[var(--text-primary)] truncate">${jam.title}</h3>
-                </div>
-                ${jam.description ? `<p class="text-xs text-secondary leading-relaxed">${jam.description}</p>` : ''}
+              <!-- Compact Title, Role Tags & Description -->
+              <div class="p-4 space-y-2.5">
+                <h3 class="font-display font-bold text-base uppercase tracking-tight text-[var(--text-primary)] truncate">${jam.title}</h3>
                 <div class="flex flex-wrap gap-1.5">
                   ${rolesHtml}
                 </div>
+                ${jam.description ? `<p class="text-xs text-secondary leading-relaxed">${jam.description}</p>` : ''}
               </div>
             </div>
 
@@ -3003,12 +3092,11 @@
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             ${group.items.map(([name, info]) => {
-              const candidates = getToolIconCandidates(name);
-              const src = candidates[0] || '';
+              const src = getToolIconSrc(name);
               return `
                 <div class="border border-grid surface p-4 flex items-center gap-3.5 cursor-default select-none">
                   <div class="w-9 h-9 border border-grid bg-[var(--bg-base)] flex items-center justify-center shrink-0">
-                    <img data-tool-icon="${name}" data-candidate-idx="0" data-fallback-display="inline-flex" src="${src}" alt="${name}" loading="lazy"
+                    <img data-tool-icon="${name}" data-fallback-display="inline-flex" src="${src}" alt="${name}" decoding="async"
                       class="w-5 h-5 object-contain"
                       onerror="handleToolIconError(this)" />
                     <span style="display:none;" class="w-5 h-5 items-center justify-center font-mono text-[10px] font-bold text-muted">${info.abbr}</span>
@@ -3907,6 +3995,7 @@
       } catch (e) {}
 
       applyTheme(savedTheme !== 'light');
+      preloadIcons();
       renderNewsTicker();
       setupHeroWordInteractions();
       setupFeaturedSparkles();
