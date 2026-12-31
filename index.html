@@ -357,6 +357,140 @@
     }
 
     /* =========================================================================
+       5B. FEATURED WORK SPARKLES & DISCIPLINE TITLE SIGNATURE ANIMATIONS
+       ========================================================================= */
+    .featured-sparkle {
+      position: absolute;
+      pointer-events: none;
+      color: var(--text-primary);
+      opacity: 0;
+      will-change: transform, opacity;
+      animation: featuredSparklePop 620ms cubic-bezier(0.22, 1, 0.36, 1) var(--sp-delay, 0ms) forwards;
+    }
+
+    @keyframes featuredSparklePop {
+      0% {
+        opacity: 0;
+        transform: translate(0, 4px) scale(0.25) rotate(0deg);
+      }
+      38% {
+        opacity: 0.95;
+        transform: translate(var(--sp-dx, 0px), var(--sp-dy, -8px)) scale(1.1) rotate(45deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--sp-dx-end, 0px), var(--sp-dy-end, -16px)) scale(0.45) rotate(90deg);
+      }
+    }
+
+    .discipline-title {
+      position: relative;
+      display: inline-block;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    /* Game Design: System Decode subtle electric blue flash */
+    @keyframes gdDecodePulse {
+      0% { color: var(--col-gd-text); }
+      75% { color: var(--col-gd-text); }
+      100% { color: var(--text-primary); }
+    }
+    .discipline-title.anim-gd-decode .gd-accent-flash {
+      animation: gdDecodePulse 480ms ease forwards;
+    }
+
+    /* Level Design: Blueprint Scanline + Grid Snap tracking */
+    .discipline-title-ld {
+      overflow: visible;
+    }
+    .discipline-title-ld::after {
+      content: '';
+      position: absolute;
+      top: -6px;
+      bottom: -6px;
+      left: 0;
+      width: 2px;
+      background-color: var(--col-ld);
+      box-shadow: 0 0 12px var(--col-ld);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(0);
+    }
+    @keyframes ldGridSnap {
+      0% { letter-spacing: 0.04em; color: var(--col-ld-text); }
+      55% { letter-spacing: 0.025em; color: var(--col-ld-text); }
+      100% { letter-spacing: -0.025em; color: var(--text-primary); }
+    }
+    @keyframes ldScanSweep {
+      0% { left: 0%; opacity: 0; }
+      15% { opacity: 1; }
+      85% { opacity: 1; }
+      100% { left: 100%; opacity: 0; }
+    }
+    .discipline-title-ld.anim-ld-scan {
+      animation: ldGridSnap 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .discipline-title-ld.anim-ld-scan::after {
+      animation: ldScanSweep 500ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* UI/UX: Figma / HUD Lock-On corner brackets */
+    .discipline-title-ui {
+      padding: 2px 0;
+    }
+    .ui-bracket {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-color: var(--col-ui);
+      opacity: 0;
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+    .ui-bracket-tl { top: -8px; left: -12px; border-top: 2px solid var(--col-ui); border-left: 2px solid var(--col-ui); }
+    .ui-bracket-tr { top: -8px; right: -12px; border-top: 2px solid var(--col-ui); border-right: 2px solid var(--col-ui); }
+    .ui-bracket-bl { bottom: -8px; left: -12px; border-bottom: 2px solid var(--col-ui); border-left: 2px solid var(--col-ui); }
+    .ui-bracket-br { bottom: -8px; right: -12px; border-bottom: 2px solid var(--col-ui); border-right: 2px solid var(--col-ui); }
+
+    @keyframes uiLockTL {
+      0% { opacity: 0; transform: translate(-10px, -10px); }
+      35% { opacity: 1; transform: translate(0, 0); }
+      75% { opacity: 1; transform: translate(0, 0); }
+      100% { opacity: 0; transform: translate(2px, 2px); }
+    }
+    @keyframes uiLockTR {
+      0% { opacity: 0; transform: translate(10px, -10px); }
+      35% { opacity: 1; transform: translate(0, 0); }
+      75% { opacity: 1; transform: translate(0, 0); }
+      100% { opacity: 0; transform: translate(-2px, 2px); }
+    }
+    @keyframes uiLockBL {
+      0% { opacity: 0; transform: translate(-10px, 10px); }
+      35% { opacity: 1; transform: translate(0, 0); }
+      75% { opacity: 1; transform: translate(0, 0); }
+      100% { opacity: 0; transform: translate(2px, -2px); }
+    }
+    @keyframes uiLockBR {
+      0% { opacity: 0; transform: translate(10px, 10px); }
+      35% { opacity: 1; transform: translate(0, 0); }
+      75% { opacity: 1; transform: translate(0, 0); }
+      100% { opacity: 0; transform: translate(-2px, -2px); }
+    }
+    @keyframes uiTitleLockPulse {
+      0% { color: var(--text-primary); }
+      40% { color: var(--col-ui-text); }
+      100% { color: var(--text-primary); }
+    }
+    .discipline-title-ui.anim-ui-lock {
+      animation: uiTitleLockPulse 620ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .discipline-title-ui.anim-ui-lock .ui-bracket-tl { animation: uiLockTL 620ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .discipline-title-ui.anim-ui-lock .ui-bracket-tr { animation: uiLockTR 620ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .discipline-title-ui.anim-ui-lock .ui-bracket-bl { animation: uiLockBL 620ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .discipline-title-ui.anim-ui-lock .ui-bracket-br { animation: uiLockBR 620ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    /* =========================================================================
        6. INTERACTIVE CARDS (SEAMLESS EXTRUDED SHADOW & RIBBON CAROUSEL)
        ========================================================================= */
     .discipline-card,
@@ -836,7 +970,7 @@
         <div class="flex flex-wrap items-end justify-between gap-3 pb-3 border-b border-grid">
           <div class="space-y-1">
             <p class="font-mono text-[11px] uppercase tracking-widest text-muted">// 02 — SELECTED CASE STUDIES</p>
-            <h2 class="font-display font-bold text-2xl sm:text-3xl uppercase tracking-tight text-[var(--text-primary)]">FEATURED WORK</h2>
+            <h2 id="featuredWorkTitle" class="relative inline-block cursor-pointer select-none font-display font-bold text-2xl sm:text-3xl uppercase tracking-tight text-[var(--text-primary)]">FEATURED WORK</h2>
           </div>
           <span class="font-mono text-[11px] uppercase tracking-widest text-muted">CLICK ANY CARD FOR FULL BREAKDOWN</span>
         </div>
@@ -847,7 +981,7 @@
     <!-- ======================= 01: GAME DESIGN VIEW ======================= -->
     <section id="sec-game-design" class="hidden space-y-10">
       <div class="space-y-4 pb-6 border-b-2 accent-border">
-        <h1 class="font-display font-bold text-4xl sm:text-5xl uppercase tracking-tight text-[var(--text-primary)]">GAME DESIGN &amp; SYSTEMS</h1>
+        <h1 id="title-game-design" data-discipline-title="game-design" aria-label="GAME DESIGN &amp; SYSTEMS" class="discipline-title font-display font-bold text-4xl sm:text-5xl uppercase tracking-tight text-[var(--text-primary)]">GAME DESIGN &amp; SYSTEMS</h1>
         <p class="text-base text-secondary max-w-2xl leading-relaxed">
           Combat loops, player-facing mechanics, and live iteration. I use rapid prototyping to validate feel and rules early, then refine through structured playtesting and clear engineering specs.
         </p>
@@ -858,7 +992,7 @@
     <!-- ======================= 02: LEVEL DESIGN VIEW ======================= -->
     <section id="sec-level-design" class="hidden space-y-10">
       <div class="space-y-4 pb-6 border-b-2 accent-border">
-        <h1 class="font-display font-bold text-4xl sm:text-5xl uppercase tracking-tight text-[var(--text-primary)]">LEVEL DESIGN &amp; SPACES</h1>
+        <h1 id="title-level-design" data-discipline-title="level-design" class="discipline-title discipline-title-ld font-display font-bold text-4xl sm:text-5xl uppercase tracking-tight text-[var(--text-primary)]">LEVEL DESIGN &amp; SPACES</h1>
         <p class="text-base text-secondary max-w-2xl leading-relaxed">
           Encounter arenas, spatial flow, and greybox prototyping. Focused on sightlines, verticality, cover pacing, and non-verbal environmental guidance.
         </p>
@@ -869,7 +1003,13 @@
     <!-- ======================= 03: UI/UX DESIGN VIEW ======================= -->
     <section id="sec-ui-ux" class="hidden space-y-10">
       <div class="space-y-4 pb-6 border-b-2 accent-border">
-        <h1 class="font-display font-bold text-4xl sm:text-5xl uppercase tracking-tight text-[var(--text-primary)]">UI/UX &amp; HUD DESIGN</h1>
+        <h1 id="title-ui-ux" data-discipline-title="ui-ux" class="discipline-title discipline-title-ui font-display font-bold text-4xl sm:text-5xl uppercase tracking-tight text-[var(--text-primary)]">
+          <span>UI/UX &amp; HUD DESIGN</span>
+          <span class="ui-bracket ui-bracket-tl" aria-hidden="true"></span>
+          <span class="ui-bracket ui-bracket-tr" aria-hidden="true"></span>
+          <span class="ui-bracket ui-bracket-bl" aria-hidden="true"></span>
+          <span class="ui-bracket ui-bracket-br" aria-hidden="true"></span>
+        </h1>
         <p class="text-base text-secondary max-w-2xl leading-relaxed">
           End-to-end game interfaces—from Figma wireframes and custom vector iconography to responsive in-engine implementation built for instant combat readability.
         </p>
@@ -1895,6 +2035,148 @@
       setTimeout(() => playWordAnimation(tickEl, 'anim-tick'), 200);
       setTimeout(() => playWordAnimation(lookEl, 'anim-look'), 760);
       setTimeout(() => playWordAnimation(feelEl, 'anim-feel'), 1720);
+    }
+
+    /**
+     * Subtle 4-point geometric SVG sparkles on FEATURED WORK hover / tap
+     */
+    function setupFeaturedSparkles() {
+      const titleEl = document.getElementById('featuredWorkTitle');
+      if (!titleEl) return;
+
+      const sparklePresets = [
+        { left: '4%',  top: '-8px',  size: 11, dx: -5, dy: -9,  delay: 0 },
+        { left: '30%', top: '-12px', size: 9,  dx: 2,  dy: -11, delay: 75 },
+        { left: '62%', top: '-10px', size: 12, dx: 4,  dy: -10, delay: 40 },
+        { left: '94%', top: '-6px',  size: 10, dx: 7,  dy: -8,  delay: 115 },
+        { left: '78%', top: '65%',   size: 8,  dx: 6,  dy: -6,  delay: 150 },
+      ];
+
+      let lastBurstAt = 0;
+
+      const spawnSparkles = () => {
+        const now = Date.now();
+        if (now - lastBurstAt < 340) return;
+        lastBurstAt = now;
+
+        sparklePresets.forEach(p => {
+          const span = document.createElement('span');
+          span.className = 'featured-sparkle';
+          span.setAttribute('aria-hidden', 'true');
+          span.style.left = p.left;
+          span.style.top = p.top;
+          span.style.width = `${p.size}px`;
+          span.style.height = `${p.size}px`;
+          span.style.setProperty('--sp-dx', `${p.dx}px`);
+          span.style.setProperty('--sp-dy', `${p.dy}px`);
+          span.style.setProperty('--sp-dx-end', `${Math.round(p.dx * 1.45)}px`);
+          span.style.setProperty('--sp-dy-end', `${Math.round(p.dy * 1.65)}px`);
+          span.style.setProperty('--sp-delay', `${p.delay}ms`);
+          span.innerHTML = `<svg viewBox="0 0 24 24" class="w-full h-full fill-current"><path d="M12 0L14.6 9.4L24 12L14.6 14.6L12 24L9.4 14.6L0 12L9.4 9.4Z"/></svg>`;
+
+          titleEl.appendChild(span);
+          span.addEventListener('animationend', () => span.remove(), { once: true });
+        });
+      };
+
+      titleEl.addEventListener('mouseenter', spawnSparkles);
+      titleEl.addEventListener('click', spawnSparkles);
+    }
+
+    /**
+     * Signature animations for Game Design, Level Design & UI/UX section titles
+     */
+    const disciplineTitlePlayed = {
+      'game-design': false,
+      'level-design': false,
+      'ui-ux': false,
+    };
+
+    let gdDecodeTimer = null;
+
+    function playGameDesignDecode(el) {
+      if (!el) return;
+      const finalText = 'GAME DESIGN & SYSTEMS';
+      const glyphs = '01/#_X[]';
+      const totalSteps = 14;
+      let step = 0;
+
+      clearInterval(gdDecodeTimer);
+      el.classList.remove('anim-gd-decode');
+
+      gdDecodeTimer = setInterval(() => {
+        step += 1;
+        const progress = step / totalSteps;
+        const lockedCount = Math.floor(progress * finalText.length);
+
+        let rendered = '';
+        for (let i = 0; i < finalText.length; i++) {
+          const ch = finalText[i];
+          if (ch === ' ') {
+            rendered += ' ';
+          } else if (i < lockedCount) {
+            rendered += ch;
+          } else {
+            rendered += glyphs[Math.floor(Math.random() * glyphs.length)];
+          }
+        }
+
+        if (step >= totalSteps) {
+          clearInterval(gdDecodeTimer);
+          gdDecodeTimer = null;
+          el.innerHTML = 'GAME DESIGN <span class="gd-accent-flash">&amp; SYSTEMS</span>';
+          void el.offsetWidth;
+          el.classList.add('anim-gd-decode');
+          setTimeout(() => {
+            el.classList.remove('anim-gd-decode');
+            el.textContent = finalText;
+          }, 520);
+        } else {
+          el.textContent = rendered;
+        }
+      }, 32);
+    }
+
+    function playDisciplineTitleAnimation(section) {
+      if (section === 'game-design') {
+        playGameDesignDecode(document.getElementById('title-game-design'));
+      } else if (section === 'level-design') {
+        const el = document.getElementById('title-level-design');
+        if (!el) return;
+        playWordAnimation(el, 'anim-ld-scan');
+      } else if (section === 'ui-ux') {
+        const el = document.getElementById('title-ui-ux');
+        if (!el) return;
+        playWordAnimation(el, 'anim-ui-lock');
+      }
+    }
+
+    function triggerDisciplineTitleOnce(section) {
+      if (!(section in disciplineTitlePlayed) || disciplineTitlePlayed[section]) return;
+      disciplineTitlePlayed[section] = true;
+      setTimeout(() => playDisciplineTitleAnimation(section), 90);
+    }
+
+    function setupDisciplineTitleInteractions() {
+      const ldEl = document.getElementById('title-level-design');
+      const uiEl = document.getElementById('title-ui-ux');
+
+      if (ldEl) {
+        ldEl.addEventListener('animationend', (e) => {
+          if (e.animationName === 'ldGridSnap') ldEl.classList.remove('anim-ld-scan');
+        });
+      }
+      if (uiEl) {
+        uiEl.addEventListener('animationend', (e) => {
+          if (e.animationName === 'uiTitleLockPulse') uiEl.classList.remove('anim-ui-lock');
+        });
+      }
+
+      document.querySelectorAll('[data-discipline-title]').forEach(el => {
+        const sec = el.getAttribute('data-discipline-title');
+        el.addEventListener('mouseenter', () => playDisciplineTitleAnimation(sec));
+        el.addEventListener('click', () => playDisciplineTitleAnimation(sec));
+      });
     }
 
     /**
@@ -3139,6 +3421,8 @@
 
       if (section === 'home') {
         triggerHomeHeroAnimationOnce();
+      } else {
+        triggerDisciplineTitleOnce(section);
       }
 
       setMobileMenuOpen(false);
@@ -3304,6 +3588,8 @@
       applyTheme(savedTheme !== 'light');
       renderNewsTicker();
       setupHeroWordInteractions();
+      setupFeaturedSparkles();
+      setupDisciplineTitleInteractions();
       renderAllGrids();
       renderExperience();
       renderAwards();
