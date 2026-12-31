@@ -965,10 +965,10 @@
         <div id="awardsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
       </div>
 
-      <!-- Playable Game Jams (Horizontal Scrollable Row) -->
+      <!-- Game Jam Releases (Horizontal Scrollable Row) -->
       <div class="space-y-4">
         <div class="flex items-center justify-between gap-4">
-          <p class="font-mono text-[11px] uppercase tracking-widest text-muted">// PLAYABLE GAME JAMS</p>
+          <p class="font-mono text-[11px] uppercase tracking-widest text-muted">// GAME JAM RELEASES</p>
           <div class="flex items-center gap-2">
             <span class="hidden sm:inline font-mono text-[10px] uppercase tracking-widest text-muted mr-1">SCROLL OR USE ARROWS</span>
             <button type="button" onclick="scrollGameJams(-1)"
@@ -2001,11 +2001,11 @@
       if (!grid) return;
 
       grid.innerHTML = AWARDS.map(award => {
-        let badgeStyle = 'border border-grid text-secondary bg-transparent';
+        let badgeStyle = 'bg-[#C68642]/15 border border-[#C68642]/60 text-[#8F561E] dark:bg-[#D99B58]/15 dark:border-[#D99B58]/55 dark:text-[#E8B376]';
         if (award.tier === 'gold') {
           badgeStyle = 'bg-[#FFB800] text-[#0A0A0C]';
         } else if (award.tier === 'primary') {
-          badgeStyle = 'bg-[var(--text-primary)] text-[var(--bg-base)]';
+          badgeStyle = 'bg-[#D6DFEC] text-[#0A0A0C] border border-[#9FAEC4] border-l-[3px] border-l-[#FFB800] dark:bg-[#CFD8E6] dark:text-[#0A0A0C] dark:border-white/30 dark:border-l-[3px] dark:border-l-[#FFB800]';
         }
 
         const linkHtml = award.link && award.link.url
@@ -2076,17 +2076,17 @@
         return `
           <article class="jam-card w-[290px] sm:w-[330px] shrink-0 flex flex-col justify-between overflow-hidden">
             <div>
-              <!-- Compact Thumbnail + Duration & Team Badges -->
+              <!-- Compact Thumbnail + Team (Left) & Duration (Right) Badges -->
               <div class="relative aspect-video w-full overflow-hidden border-b border-grid bg-[var(--bg-elevated)]">
                 <img src="${jam.cover}" alt="${jam.title}" loading="lazy"
                   class="w-full h-full object-cover"
                   onerror="this.src='https://placehold.co/640x360/121216/9898A6?text=${encodeURIComponent(jam.title)}'" />
-                <span class="absolute top-2.5 left-2.5 px-2 py-0.5 bg-black/85 text-white border border-white/20 font-mono text-[9px] font-bold uppercase tracking-wider">
-                  ${jam.duration}
-                </span>
-                <span class="absolute top-2.5 right-2.5 inline-flex items-center gap-1 px-2 py-0.5 bg-[var(--text-primary)] text-[var(--bg-base)] font-mono text-[9px] font-bold uppercase tracking-wider">
+                <span class="absolute top-2.5 left-2.5 inline-flex items-center gap-1 px-2 py-0.5 bg-[var(--text-primary)] text-[var(--bg-base)] font-mono text-[9px] font-bold uppercase tracking-wider">
                   ${teamIcon}
                   <span>${teamText}</span>
+                </span>
+                <span class="absolute top-2.5 right-2.5 px-2 py-0.5 bg-black/85 text-white border border-white/20 font-mono text-[9px] font-bold uppercase tracking-wider">
+                  ${jam.duration}
                 </span>
               </div>
 
