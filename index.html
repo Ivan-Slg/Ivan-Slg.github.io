@@ -489,6 +489,36 @@
       border-left: 3px solid var(--accent);
     }
 
+    /* Horizontal Playable Game Jams Strip */
+    .jams-scroll {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+    }
+    .jams-scroll::-webkit-scrollbar {
+      display: none;
+    }
+    .jam-card {
+      scroll-snap-align: start;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      transition:
+        transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 180ms ease;
+    }
+    @media (hover: hover) {
+      .jam-card:hover {
+        border-color: var(--accent);
+        transform: translate(-3px, -3px);
+        box-shadow:
+          1px 1px 0px var(--accent),
+          2px 2px 0px var(--accent),
+          3px 3px 0px var(--accent);
+      }
+    }
+
     /* =========================================================================
        7. SCROLL PROGRESS BAR & ANIMATED MOBILE MENU / HAMBURGER STATE
        ========================================================================= */
@@ -935,6 +965,23 @@
         <div id="awardsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
       </div>
 
+      <!-- Playable Game Jams (Horizontal Scrollable Row) -->
+      <div class="space-y-4">
+        <div class="flex items-center justify-between gap-4">
+          <p class="font-mono text-[11px] uppercase tracking-widest text-muted">// PLAYABLE GAME JAMS</p>
+          <div class="flex items-center gap-2">
+            <span class="hidden sm:inline font-mono text-[10px] uppercase tracking-widest text-muted mr-1">SCROLL OR USE ARROWS</span>
+            <button type="button" onclick="scrollGameJams(-1)"
+              class="h-7 w-7 flex items-center justify-center border border-grid btn-outline font-mono text-xs text-[var(--text-primary)]"
+              aria-label="Scroll game jams left">←</button>
+            <button type="button" onclick="scrollGameJams(1)"
+              class="h-7 w-7 flex items-center justify-center border border-grid btn-outline font-mono text-xs text-[var(--text-primary)]"
+              aria-label="Scroll game jams right">→</button>
+          </div>
+        </div>
+        <div id="gameJamsRow" class="jams-scroll flex gap-4 overflow-x-auto pb-2 pt-1 pl-1"></div>
+      </div>
+
       <!-- Software Toolkit -->
       <div class="space-y-4">
         <p class="font-mono text-[11px] uppercase tracking-widest text-muted">// SOFTWARE TOOLKIT</p>
@@ -1217,10 +1264,6 @@
           'Participated as a QA Tester on external projects, delivering actionable feedback from a Game Designer perspective.',
           'Developed a strong grasp of player psychology and visual feedback through community playtesting and live game analytics.',
         ],
-        games: [
-          { label: 'TRIPLECAST', url: 'https://www.roblox.com/' },
-          { label: 'THE PERFECT GIFT', url: 'https://www.roblox.com/' },
-        ],
       },
     ];
 
@@ -1264,6 +1307,30 @@
           label: 'VIEW DEVFORUM POST',
           url: 'https://devforum.roblox.com/t/roblox-developer-dream-jam-follow-up-community-voting/1739637',
         },
+      },
+    ];
+
+    // Compact horizontal cards for playable Game Jam entries (easy to extend)
+    const GAME_JAMS = [
+      {
+        title: 'TRIPLE CAST',
+        jam: 'ROBLOX DEVELOPER DREAM JAM · 2022',
+        duration: '10-DAY JAM',
+        teamBadge: 'TEAM · 4',
+        roles: ['UI/UX DESIGNER', '3D ENVIRONMENT'],
+        cover: 'https://placehold.co/640x360/121218/F4F4F6?text=TRIPLE+CAST+%2F%2F+10-DAY+JAM',
+        linkLabel: 'PLAY ON ROBLOX',
+        url: '', // Paste your Roblox game URL here when ready
+      },
+      {
+        title: 'THE PERFECT GIFT',
+        jam: 'HOLIDAY DEVELOPER CHALLENGE · 2023',
+        duration: '3-DAY JAM',
+        teamBadge: 'TEAM · 4',
+        roles: ['UI/UX DESIGNER', 'ENVIRONMENT & PUZZLES'],
+        cover: 'https://placehold.co/640x360/12151C/F4F4F6?text=THE+PERFECT+GIFT+%2F%2F+3-DAY+JAM',
+        linkLabel: 'PLAY ON ROBLOX',
+        url: '', // Paste your Roblox game URL here when ready
       },
     ];
 
@@ -1982,6 +2049,74 @@
       }).join('');
     }
 
+    function renderGameJams() {
+      const row = document.getElementById('gameJamsRow');
+      if (!row) return;
+
+      row.innerHTML = GAME_JAMS.map(jam => {
+        const teamText = jam.teamBadge || 'SOLO';
+        const isSolo = teamText.toUpperCase().includes('SOLO');
+        const teamIcon = isSolo
+          ? `<svg class="w-3 h-3 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-4.42 0-8 2.24-8 5v2h16v-2c0-2.76-3.58-5-8-5z"/></svg>`
+          : `<svg class="w-3 h-3 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm7 1a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM9 14c-3.87 0-7 1.94-7 4.33V20h14v-1.67C16 15.94 12.87 14 9 14zm7.5 1c-.62 0-1.21.08-1.76.22 1.4 1 2.26 2.34 2.26 3.78V20h5v-1.5c0-2.06-2.46-3.5-5.5-3.5z"/></svg>`;
+
+        const rolesHtml = (jam.roles || []).map(getRoleTagHtml).join('');
+        const actionBtn = jam.url
+          ? `<a href="${jam.url}" target="_blank" rel="noopener noreferrer"
+               class="w-full py-2 px-3 accent-bg btn-primary inline-flex items-center justify-center gap-2 font-mono text-[10px] font-bold uppercase tracking-wider">
+               <span>${jam.linkLabel || 'PLAY'}</span>
+               <span>↗</span>
+             </a>`
+          : `<button type="button" onclick="showToast('GAME LINK COMING SOON')"
+               class="w-full py-2 px-3 border border-grid bg-[var(--bg-elevated)] btn-outline inline-flex items-center justify-center gap-2 font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--text-primary)]">
+               <span>${jam.linkLabel || 'PLAY'}</span>
+               <span>↗</span>
+             </button>`;
+
+        return `
+          <article class="jam-card w-[290px] sm:w-[330px] shrink-0 flex flex-col justify-between overflow-hidden">
+            <div>
+              <!-- Compact Thumbnail + Duration & Team Badges -->
+              <div class="relative aspect-video w-full overflow-hidden border-b border-grid bg-[var(--bg-elevated)]">
+                <img src="${jam.cover}" alt="${jam.title}" loading="lazy"
+                  class="w-full h-full object-cover"
+                  onerror="this.src='https://placehold.co/640x360/121216/9898A6?text=${encodeURIComponent(jam.title)}'" />
+                <span class="absolute top-2.5 left-2.5 px-2 py-0.5 bg-black/85 text-white border border-white/20 font-mono text-[9px] font-bold uppercase tracking-wider">
+                  ${jam.duration}
+                </span>
+                <span class="absolute top-2.5 right-2.5 inline-flex items-center gap-1 px-2 py-0.5 bg-[var(--text-primary)] text-[var(--bg-base)] font-mono text-[9px] font-bold uppercase tracking-wider">
+                  ${teamIcon}
+                  <span>${teamText}</span>
+                </span>
+              </div>
+
+              <!-- Compact Metadata & Roles -->
+              <div class="p-4 space-y-2.5">
+                <div class="space-y-0.5">
+                  <p class="font-mono text-[9px] uppercase tracking-widest text-muted truncate">${jam.jam}</p>
+                  <h3 class="font-display font-bold text-base uppercase tracking-tight text-[var(--text-primary)] truncate">${jam.title}</h3>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                  ${rolesHtml}
+                </div>
+              </div>
+            </div>
+
+            <!-- Play Link Footer -->
+            <div class="px-4 pb-4 pt-1">
+              ${actionBtn}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function scrollGameJams(direction) {
+      const row = document.getElementById('gameJamsRow');
+      if (!row) return;
+      row.scrollBy({ left: direction * 340, behavior: 'smooth' });
+    }
+
     function renderAboutToolkit() {
       const grid = document.getElementById('aboutToolkitGrid');
       if (!grid) return;
@@ -2646,6 +2781,7 @@
       renderAllGrids();
       renderExperience(0);
       renderAwards();
+      renderGameJams();
       renderAboutToolkit();
       navigateToHash();
       updateScrollProgress();
