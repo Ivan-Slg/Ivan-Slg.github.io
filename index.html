@@ -549,19 +549,19 @@
       100% { opacity: 0; clip-path: inset(0 0% 0 0); transform: translate(0, 0); }
     }
     .discipline-title-ld.anim-ld-measure .ld-layer-sketch {
-      animation: ldWipeSketch 1650ms linear forwards;
+      animation: ldWipeSketch 1350ms linear forwards;
     }
     .discipline-title-ld.anim-ld-measure .ld-layer-layout {
-      animation: ldWipeLayout 1650ms linear forwards;
+      animation: ldWipeLayout 1350ms linear forwards;
     }
     .discipline-title-ld.anim-ld-measure .ld-layer-blockout {
-      animation: ldWipeBlockout 1650ms linear forwards;
+      animation: ldWipeBlockout 1350ms linear forwards;
     }
     .discipline-title-ld.anim-ld-measure .ld-pass-beam {
-      animation: ldPassSweep 1650ms linear forwards;
+      animation: ldPassSweep 1350ms linear forwards;
     }
 
-    /* UI/UX: Rapid Documentary Match-Cut Montage (6 Contrasting Mobile-Safe Styles -> Final, 1650ms) */
+    /* UI/UX: Rapid Documentary Match-Cut Montage (6 Contrasting Mobile-Safe Styles -> Final, 1350ms) */
     .discipline-title-ui {
       display: inline-block;
       line-height: 1.08;
@@ -647,7 +647,7 @@
       }
     }
     .discipline-title-ui.anim-ui-morph {
-      animation: uiStyleExplore 1650ms steps(1, end) forwards;
+      animation: uiStyleExplore 1350ms steps(1, end) forwards;
     }
 
     /* =========================================================================
@@ -657,10 +657,25 @@
     .project-card {
       background-color: var(--bg-surface);
       border: 1px solid var(--border-color);
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
       transition:
         transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
         box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1),
         border-color 180ms ease;
+    }
+
+    /* Tactile press feedback on mobile & touchscreens */
+    .discipline-card:active,
+    .project-card:active,
+    .discipline-card.is-card-tapped,
+    .project-card.is-card-tapped {
+      border-color: var(--card-accent, var(--accent));
+      transform: translate(-2px, -2px) scale(0.985);
+      box-shadow:
+        1px 1px 0px var(--card-accent, var(--accent)),
+        2px 2px 0px var(--card-accent, var(--accent)),
+        3px 3px 0px var(--card-accent, var(--accent));
     }
 
     @media (hover: hover) {
@@ -929,48 +944,53 @@
       display: none;
     }
 
-    /* Layered Printer / Copy Reveal Transition when switching Case Studies */
-    .case-print-stage {
+    /* Horizontal Swipe Deck Transition when switching Case Studies */
+    .case-swipe-stage {
       position: relative;
       width: 100%;
+      overflow: hidden;
     }
-    .case-print-ghost {
+    .case-swipe-old {
       position: absolute;
       inset: 0;
-      z-index: 1;
-      pointer-events: none;
-      opacity: 0.35;
-      overflow: hidden;
-      user-select: none;
-    }
-    .case-print-fresh {
-      position: relative;
       z-index: 2;
       background-color: var(--bg-surface);
-      will-change: clip-path;
-      animation: casePrintReveal 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-    .case-print-beam {
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: 0;
-      height: 2px;
-      z-index: 3;
-      background-color: var(--modal-accent, var(--accent));
-      box-shadow: 0 0 12px var(--modal-accent, var(--accent));
       pointer-events: none;
-      will-change: top, opacity;
-      animation: casePrintBeamScan 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      user-select: none;
+      will-change: transform, opacity;
     }
-    @keyframes casePrintReveal {
-      0% { clip-path: inset(0 0 100% 0); }
-      100% { clip-path: inset(0 0 0% 0); }
+    .case-swipe-new {
+      position: relative;
+      z-index: 1;
+      will-change: transform, opacity;
     }
-    @keyframes casePrintBeamScan {
-      0% { top: 0%; opacity: 1; }
-      92% { top: 100%; opacity: 1; }
-      100% { top: 100%; opacity: 0; }
+    .case-swipe-out-right {
+      animation: caseSwipeOutRight 380ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .case-swipe-out-left {
+      animation: caseSwipeOutLeft 380ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .case-swipe-in-from-left {
+      animation: caseSwipeInFromLeft 380ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .case-swipe-in-from-right {
+      animation: caseSwipeInFromRight 380ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes caseSwipeOutRight {
+      0% { transform: translateX(0); opacity: 1; }
+      100% { transform: translateX(104%); opacity: 0.25; }
+    }
+    @keyframes caseSwipeOutLeft {
+      0% { transform: translateX(0); opacity: 1; }
+      100% { transform: translateX(-104%); opacity: 0.25; }
+    }
+    @keyframes caseSwipeInFromLeft {
+      0% { transform: translateX(-28px) scale(0.985); opacity: 0.4; }
+      100% { transform: translateX(0) scale(1); opacity: 1; }
+    }
+    @keyframes caseSwipeInFromRight {
+      0% { transform: translateX(28px) scale(0.985); opacity: 0.4; }
+      100% { transform: translateX(0) scale(1); opacity: 1; }
     }
 
     /* Fullscreen Image Lightbox */
@@ -1493,11 +1513,6 @@
 
     const NEWS_ITEMS = [
       'WORK IN PROGRESS',
-      'PORTFOLIO UNDER ACTIVE DEVELOPMENT',
-      'CO-DEVELOPING OVERDOSE (STEAM · SUMMER 2027)',
-      'GAME DESIGN · LEVEL DESIGN · UI/UX',
-      '2× 1ST PLACE ROBLOX ENSEÑA UI/UX WINNER',
-      'SPAIN (CET) · REMOTE / HYBRID / RELOCATION',
     ];
 
     const SOCIAL_ICONS = {
@@ -1513,92 +1528,79 @@
 
     const TOOL_ICONS = {
       'Unity': {
-        dark: 'Icons/DarkMode/Unity.png',
-        bright: 'Icons/BrightMode/Unity.png',
+        files: ['Unity.png', 'unity.png', 'Unity.svg'],
         abbr: 'UN',
         role: 'GAME ENGINE',
         tier: 'core',
       },
       'Roblox Studio': {
-        dark: 'Icons/DarkMode/RobloxStudio.png',
-        bright: 'Icons/BrightMode/RobloxStudio.png',
+        files: ['Roblox Studio.png', 'Roblox.png', 'RobloxStudio.png', 'Robloxstudio.png', 'Roblox_Studio.png', 'Roblox Studio.svg', 'RobloxStudio.svg', 'Roblox.svg'],
         abbr: 'RB',
         role: 'GAME ENGINE',
         tier: 'core',
       },
       'Figma': {
-        dark: 'Icons/DarkMode/Figma.png',
-        bright: 'Icons/BrightMode/Figma.png',
+        files: ['Figma.png', 'figma.png', 'Figma.svg'],
         abbr: 'FG',
         role: 'UI/UX DESIGN',
         tier: 'core',
       },
       'Photoshop': {
-        dark: 'Icons/DarkMode/Photoshop.png',
-        bright: 'Icons/BrightMode/Photoshop.png',
+        files: ['Photoshop.png', 'Adobe Photoshop.png', 'AdobePhotoshop.png', 'PS.png', 'Photoshop.svg'],
         abbr: 'PS',
         role: '2D ASSETS & UI',
         tier: 'core',
       },
       'Illustrator': {
-        dark: 'Icons/DarkMode/Illustrator.png',
-        bright: 'Icons/BrightMode/Illustrator.png',
+        files: ['Adobe Illustrator.png', 'AdobeIllustrator.png', 'Illustrator.png', 'illustrator.png', 'AI.png', 'Illustrator.svg', 'Adobe Illustrator.svg'],
         abbr: 'AI',
         role: 'VECTOR & ICONS',
         tier: 'core',
       },
       'Blender': {
-        dark: 'Icons/DarkMode/Blender.png',
-        bright: 'Icons/BrightMode/Blender.png',
+        files: ['Blender.png', 'blender.png', 'Blender.svg', 'blender.svg', 'Blender.webp'],
         abbr: 'BL',
         role: '3D & ENVIRONMENTS',
         tier: 'core',
       },
       'Notion': {
-        dark: 'Icons/DarkMode/Notion.png',
-        bright: 'Icons/BrightMode/Notion.png',
+        files: ['Notion.png', 'notion.png', 'Notion.svg'],
         abbr: 'NO',
         role: 'DOCUMENTATION',
         tier: 'core',
       },
       'Miro': {
-        dark: 'Icons/DarkMode/Miro.png',
-        bright: 'Icons/BrightMode/Miro.png',
+        files: ['Miro.png', 'miro.png', 'Miro.svg', 'miro.svg', 'Miro.webp'],
         abbr: 'MI',
         role: 'SYSTEMS & FLOW',
         tier: 'core',
       },
       'Unreal Engine': {
-        dark: 'Icons/DarkMode/UnrealEngine.png',
-        bright: 'Icons/BrightMode/UnrealEngine.png',
+        files: ['Unreal Engine.png', 'Unreal.png', 'UnrealEngine.png', 'Unrealengine.png', 'Unreal_Engine.png', 'UE.png', 'UE5.png', 'Unreal Engine.svg', 'UnrealEngine.svg', 'Unreal.svg'],
         abbr: 'UE',
         role: 'GAME ENGINE',
         tier: 'working',
       },
       'Adobe XD': {
-        dark: 'Icons/DarkMode/AdobeXD.png',
-        bright: 'Icons/BrightMode/AdobeXD.png',
+        files: ['Adobe XD.png', 'XD.png', 'AdobeXD.png', 'AdobeXd.png', 'Adobexd.png', 'Adobe_XD.png', 'Adobe XD.svg', 'AdobeXD.svg', 'XD.svg'],
         abbr: 'XD',
         role: 'UI/UX PROTOTYPING',
         tier: 'working',
       },
       'Maya': {
-        dark: 'Icons/DarkMode/Maya.png',
-        bright: 'Icons/BrightMode/Maya.png',
+        files: ['Maya.png', 'maya.png', 'Autodesk Maya.png', 'Maya.svg'],
         abbr: 'MY',
         role: '3D ANIMATION',
         tier: 'working',
       },
       'Jira': {
-        dark: 'Icons/DarkMode/Jira.png',
-        bright: 'Icons/BrightMode/Jira.png',
+        files: ['Jira.png', 'jira.png', 'Jira.svg'],
         abbr: 'JR',
         role: 'PROJECT MANAGEMENT',
         tier: 'working',
       },
       'GitHub': {
-        dark: 'Icons/DarkMode/GitHub.png',
-        bright: 'Icons/BrightMode/GitHub.png',
+        files: ['Github.png', 'GitHub.png', 'github.png', 'Github.svg', 'GitHub.svg'],
         abbr: 'GH',
         role: 'VERSION CONTROL',
         tier: 'working',
@@ -2021,7 +2023,7 @@
         jam: 'ROBLOX DEVELOPER DREAM JAM · TOP 10',
         duration: '10 DAYS',
         teamBadge: 'TEAM · 3',
-        roles: ['UI/UX DESIGNER', '3D ENVIRONMENT', 'GAME DESIGNER'],
+        roles: ['GAME DESIGNER', 'UI/UX DESIGNER', '3D ENVIRONMENT'],
         cover: 'https://placehold.co/640x360/121216/9898A6?text=TRIPLE+CAST',
         url: '',
         linkLabel: 'PLAY ON ROBLOX',
@@ -2036,26 +2038,6 @@
         url: '',
         linkLabel: 'PLAY ON ROBLOX',
       },
-      {
-        title: 'GAME JAM TITLE 03',
-        jam: 'ROBLOX GAME JAM',
-        duration: '48 HOURS',
-        teamBadge: 'TEAM',
-        roles: ['GAME DESIGNER', 'UI/UX DESIGNER'],
-        cover: 'https://placehold.co/640x360/121216/9898A6?text=GAME+JAM+03',
-        url: '',
-        linkLabel: 'PLAY ON ROBLOX',
-      },
-      {
-        title: 'GAME JAM TITLE 04',
-        jam: 'ROBLOX GAME JAM',
-        duration: '72 HOURS',
-        teamBadge: 'SOLO',
-        roles: ['UI/UX DESIGNER', 'BUILDER'],
-        cover: 'https://placehold.co/640x360/121216/9898A6?text=GAME+JAM+04',
-        url: '',
-        linkLabel: 'PLAY ON ROBLOX',
-      },
     ];
 
     /**
@@ -2065,6 +2047,33 @@
      */
     function isDarkMode() {
       return document.documentElement.classList.contains('dark');
+    }
+
+    function getToolIconCandidates(name) {
+      const info = TOOL_ICONS[name];
+      if (!info || !Array.isArray(info.files) || !info.files.length) return [];
+      const primaryFolder = isDarkMode() ? 'Icons/DarkMode' : 'Icons/BrightMode';
+      const fallbackFolder = isDarkMode() ? 'Icons/BrightMode' : 'Icons/DarkMode';
+      return [
+        ...info.files.map(f => `${primaryFolder}/${f}`),
+        ...info.files.map(f => `${fallbackFolder}/${f}`),
+      ];
+    }
+
+    function handleToolIconError(img) {
+      const key = img.getAttribute('data-tool-icon');
+      const candidates = getToolIconCandidates(key);
+      const nextIdx = Number(img.dataset.candidateIdx || '0') + 1;
+
+      if (nextIdx < candidates.length) {
+        img.dataset.candidateIdx = String(nextIdx);
+        img.src = candidates[nextIdx];
+      } else {
+        img.style.display = 'none';
+        if (img.nextElementSibling) {
+          img.nextElementSibling.style.display = img.dataset.fallbackDisplay || 'inline';
+        }
+      }
     }
 
     function refreshAllThemedIcons() {
@@ -2083,27 +2092,28 @@
 
       document.querySelectorAll('img[data-tool-icon]').forEach(img => {
         const key = img.getAttribute('data-tool-icon');
-        const info = TOOL_ICONS[key];
-        if (!info) return;
+        const candidates = getToolIconCandidates(key);
+        if (!candidates.length) return;
         img.style.display = '';
+        img.dataset.candidateIdx = '0';
         if (img.nextElementSibling && img.nextElementSibling.tagName === 'SPAN') {
           img.nextElementSibling.style.display = 'none';
         }
-        img.src = dark ? info.dark : info.bright;
+        img.src = candidates[0];
       });
     }
 
     function renderToolChip(name) {
       const info = TOOL_ICONS[name] || {
-        dark: '',
-        bright: '',
+        files: [],
         abbr: name.slice(0, 2).toUpperCase(),
       };
-      const src = isDarkMode() ? info.dark : info.bright;
+      const candidates = getToolIconCandidates(name);
+      const src = candidates[0] || '';
       const iconHtml = src
-        ? `<img data-tool-icon="${name}" src="${src}" alt="" loading="lazy"
+        ? `<img data-tool-icon="${name}" data-candidate-idx="0" data-fallback-display="inline" src="${src}" alt="" loading="lazy"
              class="w-3.5 h-3.5 object-contain shrink-0"
-             onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />
+             onerror="handleToolIconError(this)" />
            <span style="display:none;" class="font-mono text-[9px] font-bold text-muted">${info.abbr}</span>`
         : `<span class="font-mono text-[9px] font-bold text-muted">${info.abbr}</span>`;
 
@@ -2118,10 +2128,12 @@
     function renderNewsTicker() {
       const track = document.getElementById('newsTickerTrack');
       if (!track || !NEWS_ITEMS.length) return;
-      const segment = NEWS_ITEMS.map(item =>
+      const repeatCount = NEWS_ITEMS.length < 4 ? 8 : 2;
+      const baseSegment = NEWS_ITEMS.map(item =>
         `<span class="inline-flex items-center gap-5 px-5"><span>${item}</span><span class="text-muted">///</span></span>`
       ).join('');
-      track.innerHTML = segment + segment;
+      const half = baseSegment.repeat(repeatCount);
+      track.innerHTML = half + half;
     }
 
     function playWordAnimation(el, animClass) {
@@ -2217,19 +2229,23 @@
     };
 
     function playDisciplineTitleAnimation(section) {
-      if (section === 'game-design') {
-        playWordAnimation(document.getElementById('title-game-design'), 'anim-gd-assemble');
-      } else if (section === 'level-design') {
-        playWordAnimation(document.getElementById('title-level-design'), 'anim-ld-measure');
-      } else if (section === 'ui-ux') {
-        playWordAnimation(document.getElementById('title-ui-ux'), 'anim-ui-morph');
-      }
+      const map = {
+        'game-design': { id: 'title-game-design', cls: 'anim-gd-assemble' },
+        'level-design': { id: 'title-level-design', cls: 'anim-ld-measure' },
+        'ui-ux': { id: 'title-ui-ux', cls: 'anim-ui-morph' },
+      };
+      const entry = map[section];
+      if (!entry) return;
+      const el = document.getElementById(entry.id);
+      if (!el || el.dataset.animating === '1') return;
+
+      el.dataset.animating = '1';
+      playWordAnimation(el, entry.cls);
     }
 
     function triggerDisciplineTitleOnce(section) {
       if (!(section in disciplineTitlePlayed) || disciplineTitlePlayed[section]) return;
       disciplineTitlePlayed[section] = true;
-      // Start immediately so there is no pre-animation static flash
       playDisciplineTitleAnimation(section);
     }
 
@@ -2240,24 +2256,33 @@
 
       if (gdEl) {
         gdEl.addEventListener('animationend', (e) => {
-          if (e.animationName === 'gdPieceRotate') gdEl.classList.remove('anim-gd-assemble');
+          if (e.animationName === 'gdPieceRotate') {
+            gdEl.classList.remove('anim-gd-assemble');
+            gdEl.dataset.animating = '0';
+          }
         });
       }
       if (ldEl) {
         ldEl.addEventListener('animationend', (e) => {
-          if (e.animationName === 'ldPassSweep') ldEl.classList.remove('anim-ld-measure');
+          if (e.animationName === 'ldPassSweep') {
+            ldEl.classList.remove('anim-ld-measure');
+            ldEl.dataset.animating = '0';
+          }
         });
       }
       if (uiEl) {
         uiEl.addEventListener('animationend', (e) => {
-          if (e.animationName === 'uiStyleExplore') uiEl.classList.remove('anim-ui-morph');
+          if (e.animationName === 'uiStyleExplore') {
+            uiEl.classList.remove('anim-ui-morph');
+            uiEl.dataset.animating = '0';
+          }
         });
       }
 
+      // After first automatic entry, re-trigger only on hover
       document.querySelectorAll('[data-discipline-title]').forEach(el => {
         const sec = el.getAttribute('data-discipline-title');
         el.addEventListener('mouseenter', () => playDisciplineTitleAnimation(sec));
-        el.addEventListener('click', () => playDisciplineTitleAnimation(sec));
       });
     }
 
@@ -2325,7 +2350,39 @@
         event.stopPropagation();
         return;
       }
+      if (card && window.matchMedia && window.matchMedia('(hover: none)').matches) {
+        card.classList.add('is-card-tapped');
+        setTimeout(() => {
+          card.classList.remove('is-card-tapped');
+          openCaseStudy(projectId);
+        }, 120);
+        return;
+      }
       openCaseStudy(projectId);
+    }
+
+    function renderCardSlideHtml(slide, projectTitle, fallbackLabel) {
+      if (slide.type === 'video') {
+        return `
+          <div class="relative w-full h-full shrink-0 overflow-hidden bg-black">
+            <video src="${slide.src}" ${slide.thumb ? `poster="${slide.thumb}"` : ''} autoplay loop muted playsinline
+              class="w-full h-full object-cover pointer-events-none"></video>
+            <span class="absolute bottom-3 right-3 px-1.5 py-0.5 bg-black/80 text-white font-mono text-[9px] uppercase tracking-wider border border-white/20">VIDEO</span>
+          </div>
+        `;
+      }
+      const imgSrc = slide.type === 'youtube' ? slide.thumb : slide.src;
+      const ytTag = slide.type === 'youtube'
+        ? `<span class="absolute bottom-3 right-3 px-2 py-0.5 bg-black/85 text-white font-mono text-[9px] font-bold uppercase tracking-wider border border-white/20">▶ YOUTUBE</span>`
+        : '';
+      return `
+        <div class="relative w-full h-full shrink-0 overflow-hidden">
+          <img src="${imgSrc}" alt="${projectTitle}" loading="lazy"
+            class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02] pointer-events-none"
+            onerror="this.src='https://placehold.co/960x540/121216/9898A6?text=${encodeURIComponent(fallbackLabel)}'" />
+          ${ytTag}
+        </div>
+      `;
     }
 
     function renderProjectCard(project) {
@@ -2335,29 +2392,14 @@
         : [normalizeSlide(project.cover)];
       const galleryCount = gallerySlides.length;
 
-      const slidesTrackHtml = gallerySlides.map(slide => {
-        if (slide.type === 'video') {
-          return `
-            <div class="relative w-full h-full shrink-0 overflow-hidden bg-black">
-              <video src="${slide.src}" ${slide.thumb ? `poster="${slide.thumb}"` : ''} autoplay loop muted playsinline
-                class="w-full h-full object-cover pointer-events-none"></video>
-              <span class="absolute bottom-3 right-3 px-1.5 py-0.5 bg-black/80 text-white font-mono text-[9px] uppercase tracking-wider border border-white/20">VIDEO</span>
-            </div>
-          `;
-        }
-        const imgSrc = slide.type === 'youtube' ? slide.thumb : slide.src;
-        const ytTag = slide.type === 'youtube'
-          ? `<span class="absolute bottom-3 right-3 px-2 py-0.5 bg-black/85 text-white font-mono text-[9px] font-bold uppercase tracking-wider border border-white/20">▶ YOUTUBE</span>`
-          : '';
-        return `
-          <div class="relative w-full h-full shrink-0 overflow-hidden">
-            <img src="${imgSrc}" alt="${project.title}" loading="lazy"
-              class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02] pointer-events-none"
-              onerror="this.src='https://placehold.co/960x540/121216/9898A6?text=${encodeURIComponent(meta.label)}'" />
-            ${ytTag}
-          </div>
-        `;
-      }).join('');
+      // Clone edge slides when multiple slides exist for true seamless infinite loop
+      const trackSlides = galleryCount > 1
+        ? [gallerySlides[galleryCount - 1], ...gallerySlides, gallerySlides[0]]
+        : gallerySlides;
+
+      const slidesTrackHtml = trackSlides
+        .map(slide => renderCardSlideHtml(slide, project.title, meta.label))
+        .join('');
 
       const galleryBadge = galleryCount > 1
         ? `<span data-card-badge class="absolute top-3 right-3 px-2 py-0.5 bg-black/80 text-white font-mono text-[10px] font-bold uppercase tracking-wider border border-white/15">
@@ -2383,9 +2425,9 @@
           tabindex="0"
           onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCaseStudy('${project.id}');}">
           <div>
-            <!-- Cover Media Ribbon (Supports Desktop Hover Auto-Slide & Mobile Touch Swipe) -->
+            <!-- Cover Media Ribbon (Supports Seamless Infinite Loop on Hover & Mobile Swipe) -->
             <div data-card-media class="relative aspect-video w-full overflow-hidden border-b border-grid bg-[var(--bg-elevated)] touch-pan-y select-none">
-              <div data-card-track class="carousel-track">
+              <div data-card-track class="carousel-track" style="${galleryCount > 1 ? 'transform: translateX(-100%);' : ''}">
                 ${slidesTrackHtml}
               </div>
               <div class="absolute top-3 left-3 flex items-center gap-2 pointer-events-none">
@@ -2433,41 +2475,75 @@
         const bars = card.querySelectorAll('[data-bar-idx]');
         if (!trackEl) return;
 
+        const count = slides.length;
         let initialTimer = null;
         let cycleInterval = null;
-        let slideIdx = 0;
+        let trackIdx = 1; // 1..count are real slides; 0 = cloneLast, count+1 = cloneFirst
+        let isSnapping = false;
 
-        const showSlide = (idx) => {
-          slideIdx = (idx + slides.length) % slides.length;
-          trackEl.style.transform = `translateX(-${slideIdx * 100}%)`;
-
+        const updateIndicators = (realIdx) => {
           if (badgeEl) {
-            badgeEl.textContent = `${String(slideIdx + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+            badgeEl.textContent = `${String(realIdx + 1).padStart(2, '0')} / ${String(count).padStart(2, '0')}`;
           }
           bars.forEach(bar => {
-            const isCurrent = Number(bar.getAttribute('data-bar-idx')) === slideIdx;
+            const isCurrent = Number(bar.getAttribute('data-bar-idx')) === realIdx;
             bar.classList.toggle('bg-[var(--card-accent)]', isCurrent);
             bar.classList.toggle('bg-white/35', !isCurrent);
           });
         };
+
+        const setTrackInstant = (idx) => {
+          trackEl.style.transition = 'none';
+          trackIdx = idx;
+          trackEl.style.transform = `translateX(-${trackIdx * 100}%)`;
+          void trackEl.offsetWidth;
+          trackEl.style.transition = '';
+        };
+
+        const stepSlide = (delta) => {
+          if (isSnapping) return;
+          trackIdx += delta;
+          if (trackIdx < 0) trackIdx = 0;
+          if (trackIdx > count + 1) trackIdx = count + 1;
+
+          trackEl.style.transform = `translateX(-${trackIdx * 100}%)`;
+          const realIdx = (trackIdx - 1 + count) % count;
+          updateIndicators(realIdx);
+
+          if (trackIdx === 0 || trackIdx === count + 1) {
+            isSnapping = true;
+          }
+        };
+
+        trackEl.addEventListener('transitionend', (e) => {
+          if (e.propertyName !== 'transform') return;
+          if (trackIdx === count + 1) {
+            setTrackInstant(1);
+          } else if (trackIdx === 0) {
+            setTrackInstant(count);
+          }
+          isSnapping = false;
+        });
 
         const stopCycle = () => {
           clearTimeout(initialTimer);
           clearInterval(cycleInterval);
           initialTimer = null;
           cycleInterval = null;
-          showSlide(0);
+          isSnapping = false;
+          setTrackInstant(1);
+          updateIndicators(0);
         };
 
-        // Desktop hover auto-cycle
+        // Desktop hover auto-cycle (seamless infinite forward loop)
         card.addEventListener('mouseenter', () => {
           if (window.matchMedia && window.matchMedia('(hover: none)').matches) return;
           clearTimeout(initialTimer);
           clearInterval(cycleInterval);
           initialTimer = setTimeout(() => {
-            showSlide(slideIdx + 1);
+            stepSlide(1);
             cycleInterval = setInterval(() => {
-              showSlide(slideIdx + 1);
+              stepSlide(1);
             }, 2200);
           }, 900);
         });
@@ -2508,11 +2584,25 @@
               card.dataset.justSwiped = '1';
               setTimeout(() => { card.dataset.justSwiped = '0'; }, 380);
 
-              if (dx < 0) showSlide(slideIdx + 1);
-              else showSlide(slideIdx - 1);
+              if (dx < 0) stepSlide(1);
+              else stepSlide(-1);
             }
           }, { passive: true });
         }
+      });
+    }
+
+    function setupMobileDisciplineTapFeedback() {
+      document.querySelectorAll('.discipline-card').forEach(card => {
+        card.addEventListener('touchstart', () => {
+          card.classList.add('is-card-tapped');
+        }, { passive: true });
+        card.addEventListener('touchend', () => {
+          setTimeout(() => card.classList.remove('is-card-tapped'), 160);
+        }, { passive: true });
+        card.addEventListener('touchcancel', () => {
+          card.classList.remove('is-card-tapped');
+        }, { passive: true });
       });
     }
 
@@ -2550,17 +2640,27 @@
       const outlineBtn = document.getElementById('bioOutlineBtn');
       if (!fullEl || !outlineEl || !fullBtn || !outlineBtn) return;
 
-      const isOutline = mode === 'outline';
-      fullEl.classList.toggle('hidden', isOutline);
-      outlineEl.classList.toggle('hidden', !isOutline);
+      const isFull = mode === 'full';
+      fullEl.classList.toggle('hidden', !isFull);
+      outlineEl.classList.toggle('hidden', isFull);
 
-      fullBtn.className = isOutline
-        ? 'px-3.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-wider transition-colors text-muted hover:text-[var(--text-primary)]'
-        : 'px-3.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-wider transition-colors accent-bg';
+      fullBtn.classList.toggle('accent-bg', isFull);
+      fullBtn.classList.toggle('text-muted', !isFull);
+      outlineBtn.classList.toggle('accent-bg', !isFull);
+      outlineBtn.classList.toggle('text-muted', isFull);
+    }
 
-      outlineBtn.className = isOutline
-        ? 'px-3.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-wider transition-colors accent-bg'
-        : 'px-3.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-wider transition-colors text-muted hover:text-[var(--text-primary)]';
+    function sortRolesByPriority(roles) {
+      const priorityMap = {
+        'GAME DESIGNER': 1,
+        'LEVEL DESIGNER': 2,
+        'UI/UX DESIGNER': 3,
+      };
+      return [...(roles || [])].sort((a, b) => {
+        const pa = priorityMap[a.toUpperCase()] || 99;
+        const pb = priorityMap[b.toUpperCase()] || 99;
+        return pa - pb;
+      });
     }
 
     function getRoleTagHtml(role) {
@@ -2588,7 +2688,7 @@
       if (!listEl || !EXPERIENCE.length) return;
 
       listEl.innerHTML = EXPERIENCE.map(exp => {
-        const rolesHtml = (exp.roles || []).map(getRoleTagHtml).join('');
+        const rolesHtml = sortRolesByPriority(exp.roles).map(getRoleTagHtml).join('');
         const highlightsHtml = (exp.highlights || []).map(item => `
           <li class="flex items-start gap-2.5 text-sm text-secondary leading-relaxed">
             <span class="mt-2 w-1.5 h-1.5 bg-[var(--text-primary)] shrink-0"></span>
@@ -2706,7 +2806,7 @@
           ? `<svg class="w-3 h-3 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-4.42 0-8 2.24-8 5v2h16v-2c0-2.76-3.58-5-8-5z"/></svg>`
           : `<svg class="w-3 h-3 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm7 1a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM9 14c-3.87 0-7 1.94-7 4.33V20h14v-1.67C16 15.94 12.87 14 9 14zm7.5 1c-.62 0-1.21.08-1.76.22 1.4 1 2.26 2.34 2.26 3.78V20h5v-1.5c0-2.06-2.46-3.5-5.5-3.5z"/></svg>`;
 
-        const rolesHtml = (jam.roles || []).map(getRoleTagHtml).join('');
+        const rolesHtml = sortRolesByPriority(jam.roles).map(getRoleTagHtml).join('');
         const actionBtn = jam.url
           ? `<a href="${jam.url}" target="_blank" rel="noopener noreferrer"
                class="w-full py-2 px-3 accent-bg btn-primary inline-flex items-center justify-center gap-2 font-mono text-[10px] font-bold uppercase tracking-wider">
@@ -2842,13 +2942,14 @@
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             ${group.items.map(([name, info]) => {
-              const src = isDarkMode() ? info.dark : info.bright;
+              const candidates = getToolIconCandidates(name);
+              const src = candidates[0] || '';
               return `
                 <div class="border border-grid surface p-4 flex items-center gap-3.5 cursor-default select-none">
                   <div class="w-9 h-9 border border-grid bg-[var(--bg-base)] flex items-center justify-center shrink-0">
-                    <img data-tool-icon="${name}" src="${src}" alt="${name}" loading="lazy"
+                    <img data-tool-icon="${name}" data-candidate-idx="0" data-fallback-display="inline-flex" src="${src}" alt="${name}" loading="lazy"
                       class="w-5 h-5 object-contain"
-                      onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';" />
+                      onerror="handleToolIconError(this)" />
                     <span style="display:none;" class="w-5 h-5 items-center justify-center font-mono text-[10px] font-bold text-muted">${info.abbr}</span>
                   </div>
                   <div class="min-w-0 space-y-1">
@@ -2873,6 +2974,8 @@
     let activeCaseMeta = null;
     let activeModalSlides = [];
     let activeModalSlideIdx = 0;
+    let activeModalTrackIdx = 0;
+    let isModalCarouselSnapping = false;
     let sectionBeforeModal = 'home';
     let lightboxSlides = [];
     let activeLightboxIdx = 0;
@@ -2884,38 +2987,54 @@
         const featured = PROJECTS.filter(p => p.featured);
         if (featured.some(p => p.id === project.id)) return featured;
       }
-      const sameCategory = PROJECTS.filter(p => p.category === project.category);
-      return sameCategory.length ? sameCategory : [project];
+      return PROJECTS.filter(p => p.category === project.category);
     }
 
     function stopModalMediaPlayback() {
-      const body = document.getElementById('modalBody');
-      if (!body) return;
-      body.querySelectorAll('video').forEach(v => {
+      const modalBody = document.getElementById('modalBody');
+      if (!modalBody) return;
+      modalBody.querySelectorAll('video').forEach(v => {
         try { v.pause(); } catch (e) {}
       });
-      body.querySelectorAll('iframe[data-yt-iframe]').forEach(iframe => {
+      modalBody.querySelectorAll('iframe[data-yt-iframe]').forEach(iframe => {
         const baseSrc = iframe.getAttribute('data-src');
-        if (baseSrc && iframe.src === baseSrc) {
-          iframe.src = baseSrc;
-        }
+        if (baseSrc) iframe.src = baseSrc;
       });
     }
 
-    function updateModalCarousel(newIdx) {
+    function updateModalCarousel(target, isStep = false) {
       if (!activeModalSlides.length) return;
-      stopModalMediaPlayback();
-      activeModalSlideIdx = (newIdx + activeModalSlides.length) % activeModalSlides.length;
-
+      const count = activeModalSlides.length;
       const track = document.getElementById('modalCarouselTrack');
       const caption = document.getElementById('modalCarouselCaption');
       const counter = document.getElementById('modalCarouselCounter');
+
+      if (count === 1) return;
+      if (isModalCarouselSnapping) return;
+
+      stopModalMediaPlayback();
+
+      if (isStep) {
+        activeModalTrackIdx += target;
+        if (activeModalTrackIdx < 0) activeModalTrackIdx = 0;
+        if (activeModalTrackIdx > count + 1) activeModalTrackIdx = count + 1;
+      } else {
+        const clampedReal = ((target % count) + count) % count;
+        activeModalTrackIdx = clampedReal + 1;
+      }
+
+      activeModalSlideIdx = (activeModalTrackIdx - 1 + count) % count;
       const current = activeModalSlides[activeModalSlideIdx];
 
-      if (track) track.style.transform = `translateX(-${activeModalSlideIdx * 100}%)`;
+      if (track) {
+        track.style.transform = `translateX(-${activeModalTrackIdx * 100}%)`;
+        if (activeModalTrackIdx === 0 || activeModalTrackIdx === count + 1) {
+          isModalCarouselSnapping = true;
+        }
+      }
       if (caption) caption.textContent = current.caption || '';
       if (counter) {
-        counter.textContent = `${String(activeModalSlideIdx + 1).padStart(2, '0')} / ${String(activeModalSlides.length).padStart(2, '0')}`;
+        counter.textContent = `${String(activeModalSlideIdx + 1).padStart(2, '0')} / ${String(count).padStart(2, '0')}`;
       }
 
       document.querySelectorAll('[data-modal-dot]').forEach(dot => {
@@ -3178,16 +3297,26 @@
         ? project.gallery.map(normalizeSlide).filter(s => s.src)
         : [normalizeSlide(project.cover)];
       activeModalSlideIdx = 0;
-
       const hasMultipleSlides = activeModalSlides.length > 1;
+      activeModalTrackIdx = hasMultipleSlides ? 1 : 0;
+      isModalCarouselSnapping = false;
+
+      const modalTrackSlides = hasMultipleSlides
+        ? [
+            { slide: activeModalSlides[activeModalSlides.length - 1], realIdx: activeModalSlides.length - 1 },
+            ...activeModalSlides.map((slide, idx) => ({ slide, realIdx: idx })),
+            { slide: activeModalSlides[0], realIdx: 0 },
+          ]
+        : [{ slide: activeModalSlides[0], realIdx: 0 }];
+
       const firstSlide = activeModalSlides[0] || { caption: '' };
 
       const sideArrowsHtml = hasMultipleSlides
         ? `
-          <button type="button" onclick="updateModalCarousel(activeModalSlideIdx - 1)"
+          <button type="button" onclick="updateModalCarousel(-1, true)"
             class="hidden sm:flex absolute left-3 top-1/2 -translate-y-1/2 z-10 h-10 w-10 items-center justify-center bg-black/80 text-white border border-white/25 hover:border-white hover:bg-black active:scale-95 font-mono text-sm transition-all"
             aria-label="Previous slide">←</button>
-          <button type="button" onclick="updateModalCarousel(activeModalSlideIdx + 1)"
+          <button type="button" onclick="updateModalCarousel(1, true)"
             class="hidden sm:flex absolute right-3 top-1/2 -translate-y-1/2 z-10 h-10 w-10 items-center justify-center bg-black/80 text-white border border-white/25 hover:border-white hover:bg-black active:scale-95 font-mono text-sm transition-all"
             aria-label="Next slide">→</button>
         `
@@ -3203,7 +3332,7 @@
             ${hasMultipleSlides ? `
               <div class="flex gap-1.5">
                 ${activeModalSlides.map((_, idx) => `
-                  <button type="button" data-modal-dot="${idx}" onclick="updateModalCarousel(${idx})"
+                  <button type="button" data-modal-dot="${idx}" onclick="updateModalCarousel(${idx}, false)"
                     style="background-color: ${idx === 0 ? 'var(--modal-accent)' : 'var(--border-strong)'};"
                     class="h-[3px] flex-1 cursor-pointer transition-colors"
                     aria-label="Go to slide ${idx + 1}"></button>
@@ -3215,7 +3344,7 @@
         : '';
 
       if (modalBody) {
-        // Capture current Case Study markup as a frozen ghost sheet for layered printer transition
+        // Capture current Case Study markup as a swiping sheet when navigating via arrows
         let previousSheetHtml = '';
         if (opts.switchDir) {
           const prevWrap = document.getElementById('modalInnerWrap');
@@ -3228,7 +3357,7 @@
           }
         }
 
-        const projectRolesHtml = (project.roles || []).map(getRoleTagHtml).join('');
+        const projectRolesHtml = sortRolesByPriority(project.roles).map(getRoleTagHtml).join('');
         const teamBadgeText = project.teamBadge || 'SOLO';
         const isSoloProject = teamBadgeText.toUpperCase().includes('SOLO');
         const teamBadgeIcon = isSoloProject
@@ -3253,11 +3382,11 @@
               ${projectRolesHtml ? `<div class="flex flex-wrap gap-2">${projectRolesHtml}</div>` : ''}
             </div>
 
-            <!-- Media Carousel (Images, GIFs, MP4/WebM & YouTube | Desktop Side Arrows, Mobile Swipe) -->
+            <!-- Media Carousel (Seamless Infinite Loop | Desktop Side Arrows, Mobile Swipe) -->
             <div id="modalCarouselWrap" class="border border-grid overflow-hidden bg-[var(--bg-elevated)]">
               <div class="relative aspect-video w-full overflow-hidden">
-                <div id="modalCarouselTrack" class="carousel-track">
-                  ${activeModalSlides.map((slide, idx) => renderModalSlideItem(slide, idx, project.title, meta.label)).join('')}
+                <div id="modalCarouselTrack" class="carousel-track" style="${hasMultipleSlides ? 'transform: translateX(-100%);' : ''}">
+                  ${modalTrackSlides.map(({ slide, realIdx }) => renderModalSlideItem(slide, realIdx, project.title, meta.label)).join('')}
                 </div>
                 ${sideArrowsHtml}
               </div>
@@ -3297,21 +3426,20 @@
         `;
 
         if (previousSheetHtml) {
+          const outClass = opts.switchDir > 0 ? 'case-swipe-out-right' : 'case-swipe-out-left';
+          const inClass = opts.switchDir > 0 ? 'case-swipe-in-from-left' : 'case-swipe-in-from-right';
           modalBody.innerHTML = `
-            <div id="casePrintStage" class="case-print-stage">
-              <div id="casePrintGhost" class="case-print-ghost" aria-hidden="true">${previousSheetHtml}</div>
-              <div id="casePrintFresh" class="case-print-fresh">${freshSheetHtml}</div>
-              <div id="casePrintBeam" class="case-print-beam" aria-hidden="true"></div>
+            <div id="caseSwipeStage" class="case-swipe-stage">
+              <div id="caseSwipeNew" class="case-swipe-new ${inClass}">${freshSheetHtml}</div>
+              <div id="caseSwipeOld" class="case-swipe-old ${outClass}" aria-hidden="true">${previousSheetHtml}</div>
             </div>
           `;
-          const freshEl = document.getElementById('casePrintFresh');
-          if (freshEl) {
-            freshEl.addEventListener('animationend', () => {
-              const ghost = document.getElementById('casePrintGhost');
-              const beam = document.getElementById('casePrintBeam');
-              if (ghost) ghost.remove();
-              if (beam) beam.remove();
-              freshEl.classList.remove('case-print-fresh');
+          const oldEl = document.getElementById('caseSwipeOld');
+          const newEl = document.getElementById('caseSwipeNew');
+          if (oldEl) {
+            oldEl.addEventListener('animationend', () => {
+              oldEl.remove();
+              if (newEl) newEl.classList.remove(inClass);
             }, { once: true });
           }
         } else {
@@ -3320,6 +3448,29 @@
 
         if (hasFullMode) {
           setCaseStudyMode('outline');
+        }
+
+        // Seamless infinite loop snap on modal carousel track
+        const modalTrack = document.getElementById('modalCarouselTrack');
+        if (modalTrack && hasMultipleSlides) {
+          modalTrack.addEventListener('transitionend', (e) => {
+            if (e.propertyName !== 'transform') return;
+            const count = activeModalSlides.length;
+            if (activeModalTrackIdx === count + 1) {
+              modalTrack.style.transition = 'none';
+              activeModalTrackIdx = 1;
+              modalTrack.style.transform = 'translateX(-100%)';
+              void modalTrack.offsetWidth;
+              modalTrack.style.transition = '';
+            } else if (activeModalTrackIdx === 0) {
+              modalTrack.style.transition = 'none';
+              activeModalTrackIdx = count;
+              modalTrack.style.transform = `translateX(-${count * 100}%)`;
+              void modalTrack.offsetWidth;
+              modalTrack.style.transition = '';
+            }
+            isModalCarouselSnapping = false;
+          });
         }
 
         // Enable touch swipe inside modal carousel
@@ -3333,8 +3484,8 @@
             if (!e.changedTouches.length) return;
             const dx = e.changedTouches[0].clientX - mStartX;
             if (Math.abs(dx) > 35) {
-              if (dx < 0) updateModalCarousel(activeModalSlideIdx + 1);
-              else updateModalCarousel(activeModalSlideIdx - 1);
+              if (dx < 0) updateModalCarousel(1, true);
+              else updateModalCarousel(-1, true);
             }
           }, { passive: true });
         }
@@ -3677,8 +3828,8 @@
 
       if (!activeProjectId) return;
       if (e.key === 'Escape') closeCaseStudy();
-      else if (e.key === 'ArrowRight' && activeModalSlides.length > 1) updateModalCarousel(activeModalSlideIdx + 1);
-      else if (e.key === 'ArrowLeft' && activeModalSlides.length > 1) updateModalCarousel(activeModalSlideIdx - 1);
+      else if (e.key === 'ArrowRight' && activeModalSlides.length > 1) updateModalCarousel(1, true);
+      else if (e.key === 'ArrowLeft' && activeModalSlides.length > 1) updateModalCarousel(-1, true);
     });
 
     /**
@@ -3697,6 +3848,7 @@
       setupHeroWordInteractions();
       setupFeaturedSparkles();
       setupDisciplineTitleInteractions();
+      setupMobileDisciplineTapFeedback();
       renderAllGrids();
       renderExperience();
       renderAwards();
