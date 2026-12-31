@@ -1254,15 +1254,15 @@
         period: '2018 - PRESENT',
         org: 'ROBLOX STUDIO // LIVE EXPERIENCES',
         title: 'INDEPENDENT ROBLOX DEVELOPER',
-        subtitle: 'Game · Map · 3D · UI · Graphic Designer',
-        roles: ['GAME DESIGNER', 'MAP DESIGNER', '3D ARTIST', 'UI DESIGNER', 'GRAPHIC DESIGNER'],
+        subtitle: 'UI/UX · 3D & Environment Artist · Playtester & QA',
+        roles: ['UI/UX DESIGNER', '3D & ENVIRONMENT ARTIST', 'BUILDER', 'PLAYTESTER & QA'],
         summary:
-          'Started developing games in Roblox in 2018, managing full production cycles of independent projects from initial Game Design to technical implementation.',
+          'Hands-on game development in Roblox Studio since 2018 across long-term indie productions, contracted UI work, rapid Game Jams, and live community playtesting.',
         highlights: [
-          'Designed and built 3D environments and modular assets within Roblox Studio and Blender.',
-          'Created and implemented live user interfaces using Figma and Adobe XD, iterating on visual hierarchy and feedback states.',
-          'Participated as a QA Tester on external projects, delivering actionable feedback from a Game Designer perspective.',
-          'Developed a strong grasp of player psychology and visual feedback through community playtesting and live game analytics.',
+          'Contributed full-time to a shipped independent Roblox title as 3D/Environment Artist and UI Designer, collaborating on gameplay ideas and iterating from live player feedback.',
+          'Delivered contracted UI/UX work for external shipped Roblox projects, adapting visual hierarchy and responsive layouts to client briefs.',
+          'Shipped multiple playable Game Jam entries (48h to 10-day jams), earning Top 10 / 3,000+ in Roblox Developer Dream Jam and an Honorable Mention in the Holiday Developer Challenge.',
+          'Conducted structured playtest audits for external dev teams, translating player friction into actionable design presentations.',
         ],
       },
     ];
@@ -1375,11 +1375,14 @@
     ];
 
     const PROJECTS = [
+      // =======================================================================
+      // GAME DESIGN CASE STUDIES (3 ENTRIES)
+      // =======================================================================
       {
         id: 'gd-overdose-medicine',
         category: 'game-design',
         featured: true,
-        title: 'COMBAT & MEDICINE MIXING SYSTEM',
+        title: 'OVERDOSE — COMBAT & MEDICINE MIXING SYSTEM',
         year: '2025 - 2027',
         teamBadge: 'TEAM · 6',
         roles: ['GAME DESIGNER', 'SYSTEMS & PLAYTESTING'],
@@ -1413,47 +1416,128 @@
         ],
       },
       {
+        id: 'gd-combat-balance',
+        category: 'game-design',
+        featured: false,
+        title: 'COMBAT & UNIT BALANCE PROTOTYPE',
+        year: '2025',
+        teamBadge: 'SOLO',
+        roles: ['GAME DESIGNER', 'COMBAT & BALANCING'],
+        summary:
+          'Playable combat balancing prototype designed to test unit archetypes, rock-paper-scissors counters, and cost-to-value curves.',
+        cover: 'https://placehold.co/960x540/0E1018/2B59FF?text=GD-02+%2F%2F+UNIT+BALANCE+PROTOTYPE',
+        gallery: [
+          {
+            src: 'https://placehold.co/960x540/0E1018/2B59FF?text=GD-02+%2F%2F+UNIT+BALANCE+PROTOTYPE',
+            caption: '01 — [Replace with gameplay screenshot or short GIF showing unit encounters].',
+          },
+          {
+            src: 'https://placehold.co/960x540/101320/5C80FF?text=GD-02+%2F%2F+STATS+%26+COUNTER+MATRIX',
+            caption: '02 — [Replace with unit stats spreadsheet, DPS/HP ratios, and counter matrix].',
+          },
+          {
+            src: 'https://placehold.co/960x540/0D111A/2B59FF?text=GD-02+%2F%2F+ITERATION+TUNING',
+            caption: '03 — [Replace with before/after tuning notes from match testing].',
+          },
+        ],
+        problem:
+          '[Fill in: What balance issue or dominant strategy were you trying to solve—e.g. cheap spam units overpowering high-tier units, or unclear counter roles?]',
+        process:
+          'Owned all unit rules, stat curves, and matchup design. Built a rapid playable prototype (using AI-assisted scaffolding for temp code and placeholder UI) to validate DPS, TTK, and counter interactions in real matches.',
+        outcome:
+          '[Fill in: What changed after testing—e.g. adjusted unit costs/cooldowns to eliminate dominant strategies and create distinct tactical roles.]',
+        tools: ['Unity', 'Miro', 'Notion'],
+        links: [
+          { label: 'PLAYABLE PROTOTYPE', url: '' },
+          { label: 'BALANCE SHEET (PDF)', url: '' },
+        ],
+      },
+      {
+        id: 'gd-playtest-audit',
+        category: 'game-design',
+        featured: false,
+        title: 'PLAYTEST & GAME DESIGN AUDIT',
+        year: '2026',
+        teamBadge: 'SOLO',
+        roles: ['GAME DESIGNER', 'PLAYTESTER & QA'],
+        summary:
+          'Structured player-experience and systems audit delivered to an external Roblox dev team, turning gameplay friction into actionable design fixes.',
+        cover: 'https://placehold.co/960x540/0E1018/2B59FF?text=GD-03+%2F%2F+DESIGN+%26+PLAYTEST+AUDIT',
+        gallery: [
+          {
+            src: 'https://placehold.co/960x540/0E1018/2B59FF?text=GD-03+%2F%2F+DESIGN+%26+PLAYTEST+AUDIT',
+            caption: '01 — [Replace with cover slide or executive summary of your playtest presentation].',
+          },
+          {
+            src: 'https://placehold.co/960x540/101320/5C80FF?text=GD-03+%2F%2F+FRICTION+BREAKDOWN',
+            caption: '02 — [Replace with annotated gameplay slide highlighting a core friction point].',
+          },
+          {
+            src: 'https://placehold.co/960x540/0D111A/2B59FF?text=GD-03+%2F%2F+PROPOSED+SOLUTIONS',
+            caption: '03 — [Replace with concrete low-scope design solutions proposed to the team].',
+          },
+        ],
+        problem:
+          'Published with the development team’s permission. During hands-on playtesting of a live build, several pacing, onboarding, and feedback bottlenecks were hurting clarity beyond simple technical bugs.',
+        process:
+          'Evaluated the game from a Game Designer perspective—documenting each friction point with player-impact analysis and prioritized, low-scope solutions packaged into a structured slide deck.',
+        outcome:
+          'Presented the audit directly to the dev team; they validated the findings and are actively implementing the proposed design adjustments for an upcoming update.',
+        tools: ['Roblox Studio', 'Miro', 'Notion'],
+        links: [
+          { label: 'AUDIT PRESENTATION (PDF)', url: '' },
+        ],
+      },
+
+      // =======================================================================
+      // LEVEL DESIGN CASE STUDIES (1 MAIN ENTRY — v1 -> v2 ITERATION)
+      // =======================================================================
+      {
         id: 'ld-vertical-arena',
         category: 'level-design',
         featured: true,
-        title: 'VERTICAL EXTRACTION GREYBOX ARENA',
+        title: 'GREYBOX LEVEL — V1 TO V2 ITERATION',
         year: '2025',
         teamBadge: 'SOLO',
         roles: ['LEVEL DESIGNER'],
         summary:
-          'Multi-tiered combat greybox engineered around controlled sightlines, high-ground risk/reward, and non-verbal golden path framing.',
-        cover: 'https://placehold.co/960x540/0D1410/1BFF5E?text=LD-01+%2F%2F+GREYBOX+ARENA',
+          'Playable university greybox refined through a critical v1 → v2 design pass to tighten sightlines, pacing, cover spacing, and non-verbal guidance.',
+        cover: 'https://placehold.co/960x540/0D1410/1BFF5E?text=LD-01+%2F%2F+GREYBOX+V1+TO+V2',
         gallery: [
           {
-            src: 'https://placehold.co/960x540/0D1410/1BFF5E?text=LD-01+%2F%2F+GREYBOX+ARENA',
-            caption: '01 — Top-down layout showing primary golden path, flanking loops, and chokepoints.',
+            src: 'https://placehold.co/960x540/0D1410/1BFF5E?text=LD-01+%2F%2F+TOP-DOWN+LAYOUT',
+            caption: '01 — [Replace with top-down map showing golden path, flanking loops, and chokepoints].',
           },
           {
-            src: 'https://placehold.co/960x540/101914/1BFF5E?text=LD-01+%2F%2F+SIGHTLINE+CONTROL',
-            caption: '02 — Sightline and cover spacing pass breaking long-range spawn stalemates.',
+            src: 'https://placehold.co/960x540/101914/1BFF5E?text=LD-01+%2F%2F+V1+VS+V2+COMPARISON',
+            caption: '02 — [Replace with v1 vs v2 comparison fixing broken sightlines or dead space].',
           },
           {
-            src: 'https://placehold.co/960x540/0B120E/1BFF5E?text=LD-01+%2F%2F+VERTICAL+FLOW',
-            caption: '03 — Vertical drop-downs and sightline anchors guiding players toward extraction.',
+            src: 'https://placehold.co/960x540/0B120E/1BFF5E?text=LD-01+%2F%2F+WALKTHROUGH+CLIP',
+            caption: '03 — [Replace with in-engine greybox screenshot or short walkthrough video].',
           },
         ],
         problem:
-          'Initial blockouts suffered from dominant sniper lanes and unclear vertical traversal routes, causing testers to stall at the perimeter.',
+          '[Fill in: Reviewing the original v1 university build revealed specific spatial issues—e.g. dominant sightlines, unclear traversal framing, or dead-end pacing.]',
         process:
-          'Built modular greybox metrics in Unreal Engine 5, broke long sightlines with angled cover islands, and used lighting contrast plus architectural leading lines to telegraph flank routes without UI markers.',
+          'Audited the v1 greybox metrics, then executed a targeted v2 iteration—reworking cover angles, tightening traversal distances, and adding lighting/architectural leading lines without relying on UI markers.',
         outcome:
-          'Playtesters navigated the vertical loop naturally on their first run, producing faster mid-arena rotations and balanced high-ground contestation.',
+          '[Fill in: Summarize how the v2 pass improved navigation clarity, encounter flow, and first-time player readability.]',
         tools: ['Unreal Engine', 'Blender', 'Miro'],
         links: [
           { label: 'PLAYABLE BUILD', url: '' },
-          { label: 'LEVEL LAYOUT (PDF)', url: '' },
+          { label: 'LEVEL BREAKDOWN (PDF)', url: '' },
         ],
       },
+
+      // =======================================================================
+      // UI/UX DESIGN CASE STUDIES (2 ENTRIES)
+      // =======================================================================
       {
         id: 'ui-overdose-hud',
         category: 'ui-ux',
         featured: true,
-        title: 'COMBAT HUD & MIXING TANK UI',
+        title: 'OVERDOSE — COMBAT HUD & MIXING TANK UI',
         year: '2025 - 2027',
         teamBadge: 'TEAM · 6',
         roles: ['UI/UX DESIGNER'],
@@ -1490,21 +1574,21 @@
         id: 'ui-roblox-modular',
         category: 'ui-ux',
         featured: true,
-        title: 'MODULAR SHOP & INVENTORY UI ARCHITECTURE',
-        year: '2024',
+        title: 'ROBLOX ENSEÑA — MODULAR UI/UX SYSTEMS',
+        year: '2022 - 2024',
         teamBadge: 'SOLO',
         roles: ['UI/UX DESIGNER'],
         summary:
-          'Award-winning UI/UX breakdown and modular system covering responsive grids, safe zones, and AAA-inspired feedback states for live games.',
+          'Two-time 1st Place UI/UX architecture guides covering responsive vehicle shops, trading & inventory grids, safe zones, and AAA-inspired feedback states.',
         cover: 'https://placehold.co/960x540/150E18/FF00E5?text=UI-02+%2F%2F+MODULAR+UI+SYSTEM',
         gallery: [
           {
             src: 'https://placehold.co/960x540/150E18/FF00E5?text=UI-02+%2F%2F+MODULAR+UI+SYSTEM',
-            caption: '01 — Vehicle shop spatial layout and screen safe-zone anatomy.',
+            caption: '01 — Vehicle shop spatial layout and screen safe-zone anatomy (Roblox Enseña 2024).',
           },
           {
             src: 'https://placehold.co/960x540/19101D/FF3BEB?text=UI-02+%2F%2F+INVENTORY+%26+TRADING',
-            caption: '02 — Modular trading and inventory grid hierarchy built for PC and mobile.',
+            caption: '02 — Modular trading and inventory grid hierarchy built for PC and mobile (Roblox Enseña 2022).',
           },
         ],
         problem:
@@ -1515,7 +1599,8 @@
           'Recognized twice with 1st Place in Roblox Enseña (2022 & 2024) by Roblox Corporation as a reference guide for community developers.',
         tools: ['Figma', 'Adobe XD', 'Roblox Studio'],
         links: [
-          { label: 'CASE BREAKDOWN (PDF)', url: '' },
+          { label: 'ROBLOX ENSEÑA 2024', url: '' },
+          { label: 'ROBLOX ENSEÑA 2022', url: '' },
         ],
       },
     ];
