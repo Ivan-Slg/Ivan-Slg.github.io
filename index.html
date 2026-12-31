@@ -1439,6 +1439,141 @@
 
     const PROJECTS = [
       // =======================================================================
+      // GAME DESIGN CASE STUDIES (3 ENTRIES)
+      // =======================================================================
+      {
+        id: 'gd-overdose-medicine',
+        category: 'game-design',
+        featured: true,
+        title: 'OVERDOSE — COMBAT & MEDICINE MIXING SYSTEM',
+        year: '2025 - 2027',
+        teamBadge: 'TEAM · 6',
+        roles: ['GAME DESIGNER', 'UI/UX DESIGNER'],
+        summary:
+          'Core combat and order-free chemical medicine-mixing loop engineered to reward aggressive decision-making under pressure.',
+        cover: 'https://placehold.co/960x540/0E1324/2B59FF?text=GD-01+%2F%2F+OVERDOSE+COMBAT+LOOP',
+        gallery: [
+          {
+            src: 'https://placehold.co/960x540/0E1324/2B59FF?text=GD-01+%2F%2F+OVERDOSE+COMBAT+LOOP',
+            caption: '01 — Core combat loop balancing aggressive chemical collection with overdose risk.',
+          },
+          {
+            src: 'https://placehold.co/960x540/10172E/5C80FF?text=GD-01+%2F%2F+MIXING+MATRIX',
+            caption: '02 — Order-free reagent combination matrix designed for instant mid-fight readability.',
+          },
+          {
+            src: 'https://placehold.co/960x540/0B1020/2B59FF?text=GD-01+%2F%2F+PLAYTEST+ITERATION',
+            caption: '03 — Playtest-driven pacing adjustments to prevent menu hesitation during combat.',
+          },
+        ],
+        problem:
+          'Early prototypes punished players who tried to mix healing or buff recipes mid-combat, creating friction between fast action and recipe memorization.',
+        process:
+          'Redesigned the mixing rules into an order-free reagent system with clear risk/reward thresholds, documented state transitions for engineering, and iterated through structured team playtests.',
+        outcome:
+          'Players shifted from defensive kiting to aggressive mid-fight mixing, cutting input hesitation and establishing Overdose’s signature combat identity for its Steam 2027 release.',
+        fullBreakdown: {
+          metrics: [
+            { label: 'TEAM SIZE', value: '6 DEVELOPERS' },
+            { label: 'RELEASE TARGET', value: 'STEAM · SUMMER 2027' },
+            { label: 'ENGINE', value: 'UNITY' },
+          ],
+          sections: [
+            {
+              heading: '01 // CORE LOOP & FRICTION DIAGNOSIS',
+              body: '[Fill in: Detail the exact friction observed in early playtests—why strict recipe ordering broke combat momentum and forced players into passive kiting.]',
+            },
+            {
+              heading: '02 // ORDER-FREE MIXING ARCHITECTURE',
+              body: '[Fill in: Break down how the order-free reagent matrix works, how overdose thresholds create risk/reward tension, and how you documented edge cases for programmers.]',
+              image: {
+                src: 'https://placehold.co/1200x600/10172E/5C80FF?text=DEEP+DIVE+%2F%2F+REAGENT+SYSTEM+FLOWCHART',
+                caption: 'System flowchart & reagent combination matrix (click to zoom).',
+              },
+            },
+            {
+              heading: '03 // PLAYTEST VALIDATION & LIVE TUNING',
+              body: '[Fill in: Share specific parameter changes made after playtests (cooldowns, overdose decay, reagent drop rates) and how player behavior improved.]',
+            },
+          ],
+        },
+        tools: ['Unity', 'Miro', 'Notion', 'Figma'],
+        links: [
+          { label: 'STEAM PAGE', url: '' },
+          { label: 'SYSTEM SPEC (PDF)', url: '' },
+        ],
+      },
+      {
+        id: 'gd-combat-balance',
+        category: 'game-design',
+        featured: false,
+        title: 'COMBAT & UNIT BALANCE PROTOTYPE',
+        year: '2025',
+        teamBadge: 'SOLO',
+        roles: ['GAME DESIGNER'],
+        summary:
+          'Rapidly prototyped tactical combat sandbox focused on unit roles, cost-to-value spreadsheets, hard/soft counters, and iterative balance tuning.',
+        cover: 'https://placehold.co/960x540/0E1324/2B59FF?text=GD-02+%2F%2F+COMBAT+BALANCE+PROTOTYPE',
+        gallery: [
+          {
+            src: 'https://placehold.co/960x540/0E1324/2B59FF?text=GD-02+%2F%2F+UNIT+ROLES+%26+COUNTERS',
+            caption: '01 — [Replace with counter triangle / unit role breakdown diagram].',
+          },
+          {
+            src: 'https://placehold.co/960x540/10172E/5C80FF?text=GD-02+%2F%2F+BALANCE+SPREADSHEET',
+            caption: '02 — [Replace with unit stats spreadsheet: HP, DPS, cost, range, and TTK formulas].',
+          },
+          {
+            src: 'https://placehold.co/960x540/0B1020/2B59FF?text=GD-02+%2F%2F+PROTOTYPE+SIMULATION',
+            caption: '03 — [Replace with short gameplay clip showing unit interactions and counterplay].',
+          },
+        ],
+        problem:
+          '[Fill in: Define the combat balance challenge—e.g. preventing dominant unit spam while ensuring every unit archetype has a clear tactical niche and counterplay.]',
+        process:
+          'Authored the complete unit roster, stat formulas, and counter matrix, then used an AI-assisted code/UI testbed under my design direction to rapidly simulate matchups and iterate on edge cases.',
+        outcome:
+          '[Fill in: Highlight 2–3 concrete balance adjustments discovered during testing—e.g. tuning attack speed, cost, or AoE radius to eliminate dominant strategies.]',
+        tools: ['Unity', 'Miro', 'Notion'],
+        links: [
+          { label: 'BALANCE SHEET', url: '' },
+          { label: 'PLAYABLE PROTOTYPE', url: '' },
+        ],
+      },
+      {
+        id: 'gd-playtest-audit',
+        category: 'game-design',
+        featured: false,
+        title: 'PLAYTEST & GAME DESIGN AUDIT',
+        year: '2025 - 2026',
+        teamBadge: 'EXTERNAL AUDIT',
+        roles: ['GAME DESIGNER', 'PLAYTESTER & QA'],
+        summary:
+          'Structured Game Design and UX audit delivered for an external development team (shared with permission), translating player friction into actionable fixes currently in implementation.',
+        cover: 'https://placehold.co/960x540/0E1324/2B59FF?text=GD-03+%2F%2F+PLAYTEST+%26+DESIGN+AUDIT',
+        gallery: [
+          {
+            src: 'https://placehold.co/960x540/0E1324/2B59FF?text=GD-03+%2F%2F+FRICTION+BREAKDOWN',
+            caption: '01 — [Replace with annotated slide summarizing top player friction points].',
+          },
+          {
+            src: 'https://placehold.co/960x540/10172E/5C80FF?text=GD-03+%2F%2F+PROPOSED+SOLUTIONS',
+            caption: '02 — [Replace with before/after design proposal slide from your presentation].',
+          },
+        ],
+        problem:
+          '[Fill in: Describe the live/in-development game’s key onboarding, pacing, or feedback bottlenecks identified during blind playtesting.]',
+        process:
+          'Conducted structured playtest sessions, categorized usability and loop issues by player impact vs. dev effort, and presented prioritized, actionable redesign proposals directly to the dev team.',
+        outcome:
+          'Shared with the studio’s permission; multiple core recommendations from the audit were approved by the team and are actively being implemented into the live game.',
+        tools: ['Notion', 'Miro', 'Figma'],
+        links: [
+          { label: 'AUDIT PRESENTATION (PDF)', url: '' },
+        ],
+      },
+
+      // =======================================================================
       // LEVEL DESIGN CASE STUDIES (2 ENTRIES)
       // =======================================================================
       {
