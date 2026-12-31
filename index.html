@@ -1332,6 +1332,46 @@
         linkLabel: 'PLAY ON ROBLOX',
         url: '', // Paste your Roblox game URL here when ready
       },
+      {
+        title: 'DISCONNECTED',
+        jam: 'PUZZLE GAME JAM',
+        duration: 'GAME JAM',
+        teamBadge: 'TEAM',
+        roles: ['UI/UX DESIGNER', 'BUILDER'],
+        cover: 'https://placehold.co/640x360/14121A/F4F4F6?text=DISCONNECTED+%2F%2F+PUZZLE+JAM',
+        linkLabel: 'PLAY ON ROBLOX',
+        url: '', // Paste your Roblox game URL here when ready
+      },
+      {
+        title: 'DING REACTION',
+        jam: 'PUZZLE GAME JAM',
+        duration: 'GAME JAM',
+        teamBadge: 'TEAM',
+        roles: ['UI/UX DESIGNER', 'PUZZLE DESIGN'],
+        cover: 'https://placehold.co/640x360/12161A/F4F4F6?text=DING+REACTION+%2F%2F+PUZZLE+JAM',
+        linkLabel: 'PLAY ON ROBLOX',
+        url: '', // Paste your Roblox game URL here when ready
+      },
+      {
+        title: 'SNOW SURFERS',
+        jam: 'GAME JAM',
+        duration: 'GAME JAM',
+        teamBadge: 'TEAM',
+        roles: ['UI/UX DESIGNER'],
+        cover: 'https://placehold.co/640x360/101820/F4F4F6?text=SNOW+SURFERS+%2F%2F+GAME+JAM',
+        linkLabel: 'PLAY ON ROBLOX',
+        url: '', // Paste your Roblox game URL here when ready
+      },
+      {
+        title: 'WINTER SLAYERS',
+        jam: 'GAME JAM',
+        duration: 'GAME JAM',
+        teamBadge: 'TEAM',
+        roles: ['GAME DESIGNER', 'UI/UX DESIGNER'],
+        cover: 'https://placehold.co/640x360/13141E/F4F4F6?text=WINTER+SLAYERS+%2F%2F+GAME+JAM',
+        linkLabel: 'PLAY ON ROBLOX',
+        url: '', // Paste your Roblox game URL here when ready
+      },
     ];
 
     const PROJECTS = [
@@ -1339,149 +1379,144 @@
         id: 'gd-overdose-medicine',
         category: 'game-design',
         featured: true,
-        year: '2025 – 2027',
         title: 'COMBAT & MEDICINE MIXING SYSTEM',
+        year: '2025 - 2027',
         teamBadge: 'TEAM · 6',
         roles: ['GAME DESIGNER', 'SYSTEMS & PLAYTESTING'],
-        role: 'GAME DESIGNER · SYSTEMS & PLAYTESTING',
-        team: 'OVERDOSE (6-PERSON TEAM · STEAM)',
         summary:
-          'Redesigned an underused consumable healing loop into an order-free chemical mixing tank that drives aggressive combat decisions.',
-        cover: 'https://placehold.co/960x540/0E1018/2B59FF?text=OVERDOSE+%2F%2F+MEDICINE+SYSTEM',
+          'Redesigned an underused consumable healing loop into an order-free chemical mixing tank that rewards aggressive combat positioning.',
+        cover: 'https://placehold.co/960x540/0E1018/2B59FF?text=GD-01+%2F%2F+MEDICINE+SYSTEM',
         gallery: [
           {
-            src: 'https://placehold.co/960x540/0E1018/2B59FF?text=OVERDOSE+%2F%2F+MEDICINE+SYSTEM',
-            caption: '01 — Core mixing tank loop: combining chemical charges mid-combat.',
+            src: 'https://placehold.co/960x540/0E1018/2B59FF?text=GD-01+%2F%2F+MEDICINE+SYSTEM',
+            caption: '01 — Core combat-to-mixing loop diagram and risk/reward cadence.',
           },
           {
-            src: 'https://placehold.co/960x540/101422/5C80FF?text=SYSTEM+FLOW+%2F%2F+ORDER-FREE+RECIPES',
-            caption: '02 — Order-free recipe matrix designed to eliminate cognitive friction under pressure.',
+            src: 'https://placehold.co/960x540/101320/5C80FF?text=GD-01+%2F%2F+ORDER-FREE+RECIPES',
+            caption: '02 — Order-free chemical reagent combinations designed for split-second readability.',
           },
           {
-            src: 'https://placehold.co/960x540/0C111C/2B59FF?text=PLAYTEST+ITERATION+%2F%2F+TELEMETRY',
-            caption: '03 — Playtest tuning passes balancing risk-reward thresholds and cooldown windows.',
+            src: 'https://placehold.co/960x540/0D111A/2B59FF?text=GD-01+%2F%2F+PLAYTEST+ITERATION',
+            caption: '03 — Playtest telemetry showing increased mid-fight healing engagement.',
           },
         ],
-        tools: ['Unity', 'Miro', 'Notion'],
+        problem:
+          'Early playtests of Overdose showed players hoarding healing items or dying while fumbling through strict recipe orders under heavy combat pressure.',
+        process:
+          'Prototyped an order-free reagent tank in Unity where any two chemicals combine automatically into predictable effects, then tuned cooldowns, toxicity thresholds, and enemy pressure across iterative playtests.',
+        outcome:
+          'Players integrated healing and buffs directly into active combat loops instead of retreating, cutting menu hesitation and reinforcing the game’s aggressive pacing.',
+        tools: ['Unity', 'Miro', 'Notion', 'Jira'],
         links: [
           { label: 'STEAM PAGE', url: '' },
           { label: 'DESIGN SPEC (PDF)', url: '' },
         ],
+      },
+      {
+        id: 'ld-vertical-arena',
+        category: 'level-design',
+        featured: true,
+        title: 'VERTICAL EXTRACTION GREYBOX ARENA',
+        year: '2025',
+        teamBadge: 'SOLO',
+        roles: ['LEVEL DESIGNER'],
+        summary:
+          'Multi-tiered combat greybox engineered around controlled sightlines, high-ground risk/reward, and non-verbal golden path framing.',
+        cover: 'https://placehold.co/960x540/0D1410/1BFF5E?text=LD-01+%2F%2F+GREYBOX+ARENA',
+        gallery: [
+          {
+            src: 'https://placehold.co/960x540/0D1410/1BFF5E?text=LD-01+%2F%2F+GREYBOX+ARENA',
+            caption: '01 — Top-down layout showing primary golden path, flanking loops, and chokepoints.',
+          },
+          {
+            src: 'https://placehold.co/960x540/101914/1BFF5E?text=LD-01+%2F%2F+SIGHTLINE+CONTROL',
+            caption: '02 — Sightline and cover spacing pass breaking long-range spawn stalemates.',
+          },
+          {
+            src: 'https://placehold.co/960x540/0B120E/1BFF5E?text=LD-01+%2F%2F+VERTICAL+FLOW',
+            caption: '03 — Vertical drop-downs and sightline anchors guiding players toward extraction.',
+          },
+        ],
         problem:
-          'Early playtests showed players hoarding healing items until critical health and ignoring secondary buffs because multi-step recipes felt too slow during fast-paced firefights.',
+          'Initial blockouts suffered from dominant sniper lanes and unclear vertical traversal routes, causing testers to stall at the perimeter.',
         process:
-          'Replaced fixed-order crafting with an order-free dual-reagent tank. Players inject charges on the move and trigger immediate combat effects—turning recovery into an offensive tempo decision.',
+          'Built modular greybox metrics in Unreal Engine 5, broke long sightlines with angled cover islands, and used lighting contrast plus architectural leading lines to telegraph flank routes without UI markers.',
         outcome:
-          'Playtest usage of secondary mixtures rose significantly, and engineering implementation stayed clean thanks to a compact state-table specification.',
+          'Playtesters navigated the vertical loop naturally on their first run, producing faster mid-arena rotations and balanced high-ground contestation.',
+        tools: ['Unreal Engine', 'Blender', 'Miro'],
+        links: [
+          { label: 'PLAYABLE BUILD', url: '' },
+          { label: 'LEVEL LAYOUT (PDF)', url: '' },
+        ],
       },
       {
         id: 'ui-overdose-hud',
         category: 'ui-ux',
         featured: true,
-        year: '2025 – 2027',
         title: 'COMBAT HUD & MIXING TANK UI',
+        year: '2025 - 2027',
         teamBadge: 'TEAM · 6',
-        roles: ['UI/UX DESIGNER', 'END-TO-END IMPLEMENTATION'],
-        role: 'UI/UX DESIGNER · END-TO-END IMPLEMENTATION',
-        team: 'OVERDOSE (6-PERSON TEAM · STEAM)',
+        roles: ['UI/UX DESIGNER'],
         summary:
           'Designed and assembled a high-contrast peripheral HUD that communicates tank mixture states, cooldowns, and danger cues in under 0.5 seconds.',
-        cover: 'https://placehold.co/960x540/160D16/FF00E5?text=OVERDOSE+%2F%2F+COMBAT+HUD',
+        cover: 'https://placehold.co/960x540/160D16/FF00E5?text=UI-01+%2F%2F+COMBAT+HUD',
         gallery: [
           {
-            src: 'https://placehold.co/960x540/160D16/FF00E5?text=OVERDOSE+%2F%2F+COMBAT+HUD',
-            caption: '01 — High-contrast combat HUD layout anchored to peripheral safe zones.',
+            src: 'https://placehold.co/960x540/160D16/FF00E5?text=UI-01+%2F%2F+COMBAT+HUD',
+            caption: '01 — Final peripheral HUD layout optimized for instant combat readability.',
           },
           {
-            src: 'https://placehold.co/960x540/1C0E1C/FF3BEB?text=ICONOGRAPHY+%2F%2F+STATE+FEEDBACK',
-            caption: '02 — Custom vector iconography and color-blind-safe shape differentiation.',
+            src: 'https://placehold.co/960x540/1B0F1A/FF3BEB?text=UI-01+%2F%2F+WIREFRAMES+%26+STATES',
+            caption: '02 — Figma component states covering normal, warning, critical, and cooldown feedback.',
           },
           {
-            src: 'https://placehold.co/960x540/140B14/FF00E5?text=UNITY+PREFAB+%2F%2F+RESPONSIVE+SCALING',
-            caption: '03 — Final Unity Canvas hierarchy tested across 16:9 and ultrawide viewports.',
+            src: 'https://placehold.co/960x540/130B14/FF00E5?text=UI-01+%2F%2F+UNITY+IMPLEMENTATION',
+            caption: '03 — Responsive Canvas setup and custom vector iconography implemented in Unity.',
           },
         ],
+        problem:
+          'Players needed to track health, chemical mixtures, and overdose risk simultaneously without pulling their eyes away from fast-moving enemies.',
+        process:
+          'Iterated from low-fidelity Figma wireframes to custom Illustrator iconography and Unity UI prefabs, pairing distinct silhouettes with color-blind-safe state transitions.',
+        outcome:
+          'Reduced glance time during playtests and gave the engineering team a clean, modular prefab library ready for live HUD tuning.',
         tools: ['Figma', 'Photoshop', 'Illustrator', 'Unity'],
         links: [
           { label: 'FIGMA PROTOTYPE', url: '' },
           { label: 'STEAM PAGE', url: '' },
         ],
-        problem:
-          'Players needed instant awareness of two active chemical slots, health thresholds, and weapon status without taking their eyes off the center reticle.',
-        process:
-          'Iterated from low-fidelity wireframes in Figma to custom vector glyphs in Illustrator, then built modular Canvas prefabs in Unity with clear silhouette and color-state transitions.',
-        outcome:
-          'Reduced visual clutter by consolidating status indicators into a single readable cluster that holds up across dark and bright arena lighting.',
       },
       {
-        id: 'ld-greybox-arena',
-        category: 'level-design',
-        featured: false,
-        year: '2025',
-        title: 'VERTICAL COMBAT ARENA GREYBOX',
-        teamBadge: 'SOLO',
-        roles: ['LEVEL DESIGNER', 'BLOCKOUT & PACING'],
-        role: 'LEVEL DESIGNER · BLOCKOUT & PACING',
-        team: 'SOLO LEVEL DESIGN STUDY',
-        summary:
-          'Built a multi-elevation shooter encounter focused on sightline control, flanking loops, and non-verbal landmark navigation.',
-        cover: 'https://placehold.co/960x540/0D1710/1BFF5E?text=GREYBOX+%2F%2F+COMBAT+ARENA',
-        gallery: [
-          {
-            src: 'https://placehold.co/960x540/0D1710/1BFF5E?text=GREYBOX+%2F%2F+COMBAT+ARENA',
-            caption: '01 — Overhead layout showing primary golden path and vertical flanking routes.',
-          },
-          {
-            src: 'https://placehold.co/960x540/0E1C12/1BFF5E?text=SIGHTLINES+%2F%2F+COVER+PACING',
-            caption: '02 — Cover spacing and sightline breaks calibrated for mid-range engagements.',
-          },
-        ],
-        tools: ['Unreal Engine', 'Blender', 'Miro'],
-        links: [
-          { label: 'WALKTHROUGH VIDEO', url: '' },
-          { label: 'LEVEL LAYOUT DOC', url: '' },
-        ],
-        problem:
-          'Initial blockout layouts funneled players into a single central choke point, stalling combat flow and making high ground overly dominant.',
-        process:
-          'Introduced two asymmetrical flanking ramps, broken sightlines at spawn entries, and a central architectural landmark to orient players immediately upon entering the arena.',
-        outcome:
-          'Playtesters naturally rotated between elevations without UI waypoints, creating faster, more dynamic encounter pacing.',
-      },
-      {
-        id: 'ui-roblox-trading',
+        id: 'ui-roblox-modular',
         category: 'ui-ux',
-        featured: false,
-        year: '2024',
+        featured: true,
         title: 'MODULAR SHOP & INVENTORY UI ARCHITECTURE',
+        year: '2024',
         teamBadge: 'SOLO',
-        roles: ['UI/UX DESIGNER', 'SYSTEMS & TUTORIALS'],
-        role: 'UI/UX DESIGNER · SYSTEMS & TUTORIALS',
-        team: 'ROBLOX ENSEÑA (1ST PLACE WINNER)',
+        roles: ['UI/UX DESIGNER'],
         summary:
-          'Award-winning modular UI framework covering spatial vehicle shop layouts, responsive inventory grids, and clear transaction feedback states.',
-        cover: 'https://placehold.co/960x540/170F19/FF00E5?text=ROBLOX+%2F%2F+MODULAR+UI+SYSTEM',
+          'Award-winning UI/UX breakdown and modular system covering responsive grids, safe zones, and AAA-inspired feedback states for live games.',
+        cover: 'https://placehold.co/960x540/150E18/FF00E5?text=UI-02+%2F%2F+MODULAR+UI+SYSTEM',
         gallery: [
           {
-            src: 'https://placehold.co/960x540/170F19/FF00E5?text=ROBLOX+%2F%2F+MODULAR+UI+SYSTEM',
-            caption: '01 — Safe-zone layout and visual hierarchy breakdown for in-game vehicle shops.',
+            src: 'https://placehold.co/960x540/150E18/FF00E5?text=UI-02+%2F%2F+MODULAR+UI+SYSTEM',
+            caption: '01 — Vehicle shop spatial layout and screen safe-zone anatomy.',
           },
           {
-            src: 'https://placehold.co/960x540/1E1021/FF3BEB?text=TRADING+FLOW+%2F%2F+FEEDBACK+STATES',
-            caption: '02 — Interactive hover, confirmation, and error feedback states for trading flows.',
+            src: 'https://placehold.co/960x540/19101D/FF3BEB?text=UI-02+%2F%2F+INVENTORY+%26+TRADING',
+            caption: '02 — Modular trading and inventory grid hierarchy built for PC and mobile.',
           },
         ],
-        tools: ['Figma', 'Roblox Studio', 'Photoshop'],
-        links: [
-          { label: 'DEVFORUM TUTORIAL', url: '' },
-          { label: 'PLAYABLE DEMO', url: '' },
-        ],
         problem:
-          'Many live community games suffer from cluttered menus, inconsistent scaling across mobile/desktop, and unclear confirmation states during high-stakes item trades.',
+          'Many live indie and Roblox interfaces suffer from cluttered grids, inconsistent states, and broken scaling across desktop, tablet, and phone screens.',
         process:
-          'Deconstructed AAA racing and RPG interfaces into reusable layout grids, clear typography scales, and explicit state feedback—implemented directly in Roblox Studio.',
+          'Deconstructed AAA racing and RPG interfaces into reusable layout rules, contrast hierarchies, and interactive hover/confirm/error patterns tailored for Roblox Studio.',
         outcome:
-          'Awarded 1st Place twice by Roblox Corporation in the official Roblox Enseña UI/UX track (2022 & 2024).',
+          'Recognized twice with 1st Place in Roblox Enseña (2022 & 2024) by Roblox Corporation as a reference guide for community developers.',
+        tools: ['Figma', 'Adobe XD', 'Roblox Studio'],
+        links: [
+          { label: 'CASE BREAKDOWN (PDF)', url: '' },
+        ],
       },
     ];
 
@@ -2005,7 +2040,7 @@
         if (award.tier === 'gold') {
           badgeStyle = 'bg-[#FFB800] text-[#0A0A0C]';
         } else if (award.tier === 'primary') {
-          badgeStyle = 'bg-[#D6DFEC] text-[#0A0A0C] border border-[#9FAEC4] border-l-[3px] border-l-[#FFB800] dark:bg-[#CFD8E6] dark:text-[#0A0A0C] dark:border-white/30 dark:border-l-[3px] dark:border-l-[#FFB800]';
+          badgeStyle = 'bg-[#E2E6EE] text-[#11131A] border border-[#9DA6B8] dark:bg-[#252A36] dark:text-[#EEF2FA] dark:border-[#7B869E]';
         }
 
         const linkHtml = award.link && award.link.url
