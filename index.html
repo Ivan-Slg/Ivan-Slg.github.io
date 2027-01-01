@@ -560,37 +560,37 @@
     }
 
     @keyframes ldPassSweep {
-      /* Pass 1 wipe: 0% -> 28% */
+      /* Pass 1 wipe: 2% -> 29% (eased) */
       0% { left: 0%; opacity: 0; }
-      2% { left: 0%; opacity: 1; }
-      28% { left: 100%; opacity: 1; }
-      31% { left: 100%; opacity: 0; }
-      32% { left: 0%; opacity: 0; }
-      /* Pass 2 wipe: 33% -> 61% */
-      34% { left: 0%; opacity: 1; }
-      61% { left: 100%; opacity: 1; }
-      64% { left: 100%; opacity: 0; }
-      65% { left: 0%; opacity: 0; }
-      /* Pass 3 wipe: 66% -> 92% */
-      67% { left: 0%; opacity: 1; }
-      92% { left: 100%; opacity: 1; }
-      96%, 100% { left: 100%; opacity: 0; }
+      2% { left: 0%; opacity: 1; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+      29% { left: 100%; opacity: 1; }
+      32% { left: 100%; opacity: 0; }
+      33% { left: 0%; opacity: 0; }
+      /* Pass 2 wipe: 35% -> 62% (eased) */
+      35% { left: 0%; opacity: 1; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+      62% { left: 100%; opacity: 1; }
+      65% { left: 100%; opacity: 0; }
+      66% { left: 0%; opacity: 0; }
+      /* Pass 3 wipe: 68% -> 93% (eased) */
+      68% { left: 0%; opacity: 1; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+      93% { left: 100%; opacity: 1; }
+      97%, 100% { left: 100%; opacity: 0; }
     }
     @keyframes ldWipeSketch {
-      0% { opacity: 1; clip-path: inset(0 100% 0 0); }
-      28% { opacity: 1; clip-path: inset(0 0% 0 0); }
-      62% { opacity: 1; clip-path: inset(0 0% 0 0); }
-      65%, 100% { opacity: 0; clip-path: inset(0 0% 0 0); }
+      0%, 2% { opacity: 1; clip-path: inset(0 100% 0 0); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+      29% { opacity: 1; clip-path: inset(0 0% 0 0); }
+      63% { opacity: 1; clip-path: inset(0 0% 0 0); }
+      66%, 100% { opacity: 0; clip-path: inset(0 0% 0 0); }
     }
     @keyframes ldWipeLayout {
-      0%, 33% { opacity: 1; clip-path: inset(0 100% 0 0); }
-      61% { opacity: 1; clip-path: inset(0 0% 0 0); }
-      92% { opacity: 1; clip-path: inset(0 0% 0 0); }
-      96%, 100% { opacity: 0; clip-path: inset(0 0% 0 0); }
+      0%, 35% { opacity: 1; clip-path: inset(0 100% 0 0); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+      62% { opacity: 1; clip-path: inset(0 0% 0 0); }
+      93% { opacity: 1; clip-path: inset(0 0% 0 0); }
+      97%, 100% { opacity: 0; clip-path: inset(0 0% 0 0); }
     }
     @keyframes ldWipeBlockout {
-      0%, 66% { opacity: 1; clip-path: inset(0 100% 0 0); transform: translate(-3px, -3px); }
-      90% { opacity: 1; clip-path: inset(0 0% 0 0); transform: translate(-3px, -3px); }
+      0%, 68% { opacity: 1; clip-path: inset(0 100% 0 0); transform: translate(-3px, -3px); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+      93% { opacity: 1; clip-path: inset(0 0% 0 0); transform: translate(-3px, -3px); animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
       97% { opacity: 0.9; clip-path: inset(0 0% 0 0); transform: translate(0, 0); }
       100% { opacity: 0; clip-path: inset(0 0% 0 0); transform: translate(0, 0); }
     }
@@ -831,6 +831,36 @@
     .btn-outline:active:not(:disabled) {
       transform: translate(1px, 1px) scale(0.96);
       box-shadow: none;
+    }
+
+    /* Unified Mobile Tactile Press Feedback for ALL Buttons & Controls */
+    .tap-btn {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      transition:
+        transform 120ms cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 140ms ease,
+        border-color 140ms ease,
+        color 140ms ease,
+        opacity 120ms ease;
+    }
+    .tap-btn:active,
+    .tap-btn.is-pressed,
+    .btn-primary.is-pressed,
+    .btn-outline.is-pressed {
+      transform: translate(1px, 1px) scale(0.95) !important;
+      box-shadow: none !important;
+      opacity: 0.86;
+    }
+
+    /* Bio FULL / OUTLINE Toggle Contrast Safety (Prevents Sticky Mobile Hover) */
+    .bio-toggle-btn:not(.accent-bg):hover {
+      color: var(--text-primary);
+    }
+    .bio-toggle-btn.accent-bg,
+    .bio-toggle-btn.accent-bg:hover {
+      background-color: var(--accent);
+      color: var(--accent-contrast);
     }
 
     /* Mobile-safe tactile tap animation for Case Study link buttons */
@@ -1137,7 +1167,7 @@
 
         <!-- Mobile Menu Button (Animated Hamburger <-> X State) -->
         <button id="mobileMenuBtn" type="button"
-          class="md:hidden h-9 w-9 flex flex-col items-center justify-center gap-[4px] border border-grid text-[var(--text-primary)] transition-colors"
+          class="tap-btn md:hidden h-9 w-9 flex flex-col items-center justify-center gap-[4px] border border-grid text-[var(--text-primary)] transition-colors"
           aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileMenu">
           <span class="menu-bar menu-bar-top"></span>
           <span class="menu-bar menu-bar-mid"></span>
@@ -1150,15 +1180,15 @@
     <div id="mobileMenu" class="mobile-menu-panel md:hidden border-grid surface">
       <div class="mobile-menu-inner">
         <div class="px-4 py-4 space-y-1.5">
-          <a href="#home" data-nav="home" class="mobile-nav-tab block px-3 py-2.5 font-mono text-xs font-medium uppercase tracking-wider">00 // Home</a>
-          <a href="#game-design" data-nav="game-design" class="mobile-nav-tab block px-3 py-2.5 font-mono text-xs font-medium uppercase tracking-wider">01 // Game Design</a>
-          <a href="#level-design" data-nav="level-design" class="mobile-nav-tab block px-3 py-2.5 font-mono text-xs font-medium uppercase tracking-wider">02 // Level Design</a>
-          <a href="#ui-ux" data-nav="ui-ux" class="mobile-nav-tab block px-3 py-2.5 font-mono text-xs font-medium uppercase tracking-wider">03 // UI/UX</a>
-          <a href="#about" data-nav="about" class="mobile-nav-tab block px-3 py-2.5 font-mono text-xs font-medium uppercase tracking-wider">04 // About</a>
+          <a href="#home" data-nav="home" class="tap-btn mobile-nav-tab block px-3 py-2.5 font-mono text-xs font-medium uppercase tracking-wider">00 // Home</a>
+          <a href="#game-design" data-nav="game-design" class="tap-btn mobile-nav-tab block px-3 py-2.5 font-mono text-xs font-medium uppercase tracking-wider">01 // Game Design</a>
+          <a href="#level-design" data-nav="level-design" class="tap-btn mobile-nav-tab block px-3 py-2.5 font-mono text-xs font-medium uppercase tracking-wider">02 // Level Design</a>
+          <a href="#ui-ux" data-nav="ui-ux" class="tap-btn mobile-nav-tab block px-3 py-2.5 font-mono text-xs font-medium uppercase tracking-wider">03 // UI/UX</a>
+          <a href="#about" data-nav="about" class="tap-btn mobile-nav-tab block px-3 py-2.5 font-mono text-xs font-medium uppercase tracking-wider">04 // About</a>
           <div class="pt-3 mt-3 border-t border-grid grid grid-cols-3 gap-2">
-            <button type="button" onclick="handleCVDownload()" class="py-2.5 px-2 accent-bg font-mono text-[11px] font-bold uppercase tracking-wider text-center">CV ↓</button>
-            <a id="mobLinkedinLink" href="https://www.linkedin.com/in/iv%C3%A1n-salgado-iglesias-359281440/" target="_blank" rel="noopener noreferrer" class="py-2.5 px-2 border border-grid font-mono text-[11px] uppercase tracking-wider text-center">LinkedIn ↗</a>
-            <a id="mobArtstationLink" href="https://www.artstation.com/ivanslg" target="_blank" rel="noopener noreferrer" class="py-2.5 px-2 border border-grid font-mono text-[11px] uppercase tracking-wider text-center">ArtStation ↗</a>
+            <button type="button" onclick="handleCVDownload()" class="tap-btn btn-primary py-2.5 px-2 accent-bg font-mono text-[11px] font-bold uppercase tracking-wider text-center">CV ↓</button>
+            <a id="mobLinkedinLink" href="https://www.linkedin.com/in/iv%C3%A1n-salgado-iglesias-359281440/" target="_blank" rel="noopener noreferrer" class="tap-btn btn-outline py-2.5 px-2 border border-grid font-mono text-[11px] uppercase tracking-wider text-center">LinkedIn ↗</a>
+            <a id="mobArtstationLink" href="https://www.artstation.com/ivanslg" target="_blank" rel="noopener noreferrer" class="tap-btn btn-outline py-2.5 px-2 border border-grid font-mono text-[11px] uppercase tracking-wider text-center">ArtStation ↗</a>
           </div>
         </div>
       </div>
@@ -1299,11 +1329,11 @@
             <!-- FULL / OUTLINE Bio Toggle -->
             <div class="inline-flex border border-grid surface" role="group" aria-label="Bio detail level">
               <button id="bioFullBtn" type="button" onclick="setBioMode('full')"
-                class="px-3.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-wider transition-colors accent-bg">
+                class="tap-btn bio-toggle-btn px-3.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-wider transition-colors accent-bg">
                 FULL
               </button>
               <button id="bioOutlineBtn" type="button" onclick="setBioMode('outline')"
-                class="px-3.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-wider transition-colors text-muted hover:text-[var(--text-primary)]">
+                class="tap-btn bio-toggle-btn px-3.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-wider transition-colors text-muted">
                 OUTLINE
               </button>
             </div>
@@ -1484,11 +1514,11 @@
         <!-- Case Study Depth Toggle (Shown only when project includes fullBreakdown) -->
         <div id="modalModeToggle" class="hidden inline-flex border border-grid surface h-8 shrink-0" role="group" aria-label="Case study detail level">
           <button id="caseOutlineBtn" type="button" onclick="setCaseStudyMode('outline')"
-            class="px-2.5 sm:px-3.5 h-full font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-wider transition-colors whitespace-nowrap focus:outline-none">
+            class="tap-btn px-2.5 sm:px-3.5 h-full font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-wider transition-colors whitespace-nowrap focus:outline-none">
             OUTLINE
           </button>
           <button id="caseFullBtn" type="button" onclick="setCaseStudyMode('full')"
-            class="px-2.5 sm:px-3.5 h-full font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-wider transition-colors whitespace-nowrap focus:outline-none">
+            class="tap-btn px-2.5 sm:px-3.5 h-full font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-wider transition-colors whitespace-nowrap focus:outline-none">
             FULL
           </button>
         </div>
@@ -1520,7 +1550,7 @@
     <div class="flex items-center justify-between gap-4 px-5 sm:px-8 py-4 border-b border-white/15 shrink-0">
       <span id="lightboxCounter" class="font-mono text-xs uppercase tracking-widest text-white/70">01 / 01</span>
       <button id="closeLightboxBtn" type="button" onclick="closeLightbox()"
-        class="h-8 px-3 border border-white/25 text-white/80 hover:border-white hover:text-white active:scale-95 font-mono text-xs uppercase tracking-wider transition-all">
+        class="tap-btn h-8 px-3 border border-white/25 text-white/80 hover:border-white hover:text-white active:scale-95 font-mono text-xs uppercase tracking-wider transition-all">
         ESC / CLOSE ✕
       </button>
     </div>
@@ -2136,7 +2166,7 @@
         duration: 'GAME JAM',
         teamBadge: 'TEAM',
         roles: ['GAME DESIGNER', 'UI/UX DESIGNER'],
-        description: 'Defend your castle against relentless waves of enemies trying to breach the fortress.',
+        description: 'Defend your castle against relentless waves of enemies trying to breach the gates.',
         cover: 'https://placehold.co/640x360/121216/9898A6?text=WINTER+SLASHERS',
         url: '',
         linkLabel: 'PLAY ON ROBLOX',
@@ -2147,7 +2177,7 @@
         duration: 'GAME JAM',
         teamBadge: 'TEAM',
         roles: ['GAME DESIGNER', 'UI/UX DESIGNER'],
-        description: 'Puzzle obby where players wire and connect electrical circuits to power up and restore facility systems.',
+        description: 'Puzzle-platformer obby where you route and connect electrical circuits to power up systems and progress.',
         cover: 'https://placehold.co/640x360/121216/9898A6?text=DING+REACTION',
         url: '',
         linkLabel: 'PLAY ON ROBLOX',
@@ -2156,11 +2186,36 @@
 
     /**
      * =========================================================================
-     * 3. THEME HELPERS, TOOL CHIPS, NEWS TICKER & HOME HERO ANIMATIONS
+     * 3. CORE HELPERS (THEME, ICONS, TICKER & HERO / TITLE ANIMATIONS)
      * =========================================================================
      */
     function isDarkMode() {
       return document.documentElement.classList.contains('dark');
+    }
+
+    /**
+     * Global delegated tactile touch feedback so every button responds immediately on mobile
+     */
+    function setupGlobalMobileButtonFeedback() {
+      const selector = 'button, .tap-btn, .btn-primary, .btn-outline, .mobile-nav-tab';
+      let pressedEl = null;
+
+      const clearPressed = () => {
+        if (!pressedEl) return;
+        const target = pressedEl;
+        pressedEl = null;
+        setTimeout(() => target.classList.remove('is-pressed'), 130);
+      };
+
+      document.addEventListener('touchstart', (e) => {
+        const btn = e.target.closest(selector);
+        if (!btn || btn.disabled) return;
+        pressedEl = btn;
+        btn.classList.add('is-pressed');
+      }, { passive: true });
+
+      document.addEventListener('touchend', clearPressed, { passive: true });
+      document.addEventListener('touchcancel', clearPressed, { passive: true });
     }
 
     function getToolIconSrc(name) {
@@ -2428,11 +2483,11 @@
           }
         });
       }
-
-      // After first automatic entry, re-trigger only on hover
+      // After first automatic entry, re-trigger on hover (desktop) or tap/click (mobile)
       document.querySelectorAll('[data-discipline-title]').forEach(el => {
         const sec = el.getAttribute('data-discipline-title');
         el.addEventListener('mouseenter', () => playDisciplineTitleAnimation(sec));
+        el.addEventListener('click', () => playDisciplineTitleAnimation(sec));
       });
     }
 
@@ -3997,6 +4052,7 @@
       setupFeaturedSparkles();
       setupDisciplineTitleInteractions();
       setupMobileDisciplineTapFeedback();
+      setupGlobalMobileButtonFeedback();
       renderAllGrids();
       renderExperience();
       renderAwards();
